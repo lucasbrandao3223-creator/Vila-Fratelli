@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+ * Identidade visual Vila Fratelli
+ * Creme/branco predominantes, vermelho "rosso" como destaque, tinta marrom-escura no lugar do preto.
+ * O motivo do arco (porta de vila italiana) aparece no logotipo, nas fotos e nos cartões de categoria.
+ */
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+
+  --color-paper: #fffdf8;
+  --color-cream-50: #fdf9f2;
+  --color-cream-100: #f9f2e6;
+  --color-cream-200: #f2e6d3;
+  --color-cream-300: #e6d4b8;
+  --color-cream-400: #d6bf9c;
+
+  --color-rosso-50: #fcefee;
+  --color-rosso-100: #f8dcda;
+  --color-rosso-200: #f0b6b2;
+  --color-rosso-400: #d9534f;
+  --color-rosso-500: #c0262f;
+  --color-rosso-600: #a51f28;
+  --color-rosso-700: #861820;
+  --color-rosso-800: #6b141a;
+
+  --color-ink-900: #2b1d16;
+  --color-ink-800: #3a2a21;
+  --color-ink-700: #4f3e33;
+  --color-ink-600: #655246;
+  --color-ink-500: #6b5a4d;
+  --color-ink-400: #7d6a5c;
+  --color-ink-300: #c2b3a5;
+  --color-ink-200: #e2d8cd;
+
+  --color-basil-50: #eef3ea;
+  --color-basil-600: #4a6a3a;
+  --color-basil-700: #3c5730;
+  --color-amber-500: #d4942a;
+
+  --radius-arch: 999px 999px 1.25rem 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(43 29 22 / 0.04), 0 4px 16px -4px rgb(43 29 22 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(43 29 22 / 0.05), 0 16px 40px -12px rgb(43 29 22 / 0.18);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-cream-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  ::selection { background: var(--color-rosso-100); color: var(--color-rosso-800); }
+  :focus-visible { outline: 2px solid var(--color-rosso-500); outline-offset: 2px; border-radius: 6px; }
+  input, select, textarea { font: inherit; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .container-page { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .container-page { padding-inline: 1.5rem; } }
+
+  .eyebrow {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-rosso-600);
+    display: inline-flex; align-items: center; gap: 0.6rem;
+  }
+  .eyebrow::before { content: ""; width: 1.5rem; height: 1px; background: currentColor; opacity: 0.6; }
+
+  .arch { border-radius: var(--radius-arch); }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-cream-200) 25%, var(--color-cream-100) 50%, var(--color-cream-200) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 0.75rem;
+  }
+
+  .field-input {
+    width: 100%; border-radius: 0.75rem; border: 1px solid var(--color-ink-200); background: var(--color-paper);
+    padding: 0.7rem 0.9rem; font-size: 1rem; color: var(--color-ink-900); transition: border-color .15s, box-shadow .15s;
+  }
+  .field-input::placeholder { color: var(--color-ink-400); }
+  .field-input:hover { border-color: var(--color-ink-300); }
+  .field-input:focus { outline: none; border-color: var(--color-rosso-500); box-shadow: 0 0 0 3px var(--color-rosso-100); }
+  .field-input[aria-invalid="true"] { border-color: var(--color-rosso-500); }
+  .field-input:disabled { background: var(--color-cream-100); color: var(--color-ink-500); }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .prose-vf p { margin: 0 0 1rem; line-height: 1.75; color: var(--color-ink-700); }
+  .prose-vf h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; color: var(--color-ink-900); }
+  .prose-vf ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; color: var(--color-ink-700); line-height: 1.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

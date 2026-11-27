@@ -1,0 +1,26 @@
+import { redirect } from "next/navigation";
+import { SiteHeader } from "@/components/site/header";
+import { SiteFooter } from "@/components/site/footer";
+import { WhatsAppFloat } from "@/components/site/whatsapp-float";
+import { Analytics } from "@/components/site/analytics";
+import { getSettings } from "@/lib/services/settings";
+import { getCurrentUser } from "@/lib/auth/session";
+import { isStaff } from "@/lib/auth/permissions";
+
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const [s, user] = await Promise.all([getSettings(), getCurrentUser()]);
+  // Modo manutenção: equipe continua vendo o site para conferir alterações
+  if (s.maintenance.enabled && !isStaff(user?.role)) redirect("/manutencao");
+  return (
+    <>
+      {s.maintenance.enabled && (
+        <div className="bg-ink-900 px-4 py-2 text-center text-xs font-semibold text-cream-100">Modo manutenção ativo — apenas a equipe está vendo o site.</div>
+      )}
+      <SiteHeader />
+      <main id="conteudo">{children}</main>
+      <SiteFooter />
+      <WhatsAppFloat phone={s.contact.whatsapp} />
+      <Analytics ga4Id={s.analytics.ga4Id} gtmId={s.analytics.gtmId} metaPixelId={s.analytics.metaPixelId} />
+    </>
+  );
+}

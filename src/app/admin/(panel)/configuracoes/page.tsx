@@ -1,0 +1,204 @@
+import Image from "next/image";
+import { requireStaff } from "@/lib/auth/session";
+import { getSettings } from "@/lib/services/settings";
+import { saveSettingsAction } from "../../actions/admin-misc";
+import { ActionForm } from "@/components/admin/action-form";
+import { AdminHeader, Panel } from "@/components/admin/ui";
+import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/field";
+import { Alert, Badge } from "@/components/ui/misc";
+import { mercadoPagoConfigured } from "@/lib/payments/mercadopago";
+import { whatsappCloudConfigured } from "@/lib/services/notifications";
+import { emailConfigured } from "@/lib/services/email";
+import { formatPhone } from "@/lib/utils";
+
+export const metadata = { title: "Configurações" };
+
+function Status({ ok, label }: { ok: boolean; label: string }) {
+  return (
+    <li className="flex items-center justify-between gap-3 rounded-xl bg-cream-50 px-3 py-2 text-sm">
+      <span>{label}</span>
+      <Badge tone={ok ? "green" : "outline"}>{ok ? "Configurado" : "Não configurado"}</Badge>
+    </li>
+  );
+}
+
+export default async function SettingsAdmin() {
+  await requireStaff("settings");
+  const s = await getSettings();
+  const nav = [
+    ["loja", "Loja"],
+    ["contato", "Contato"],
+    ["endereco", "Endereço"],
+    ["pagamentos", "Pagamentos"],
+    ["integracoes", "Integrações"],
+    ["seo", "SEO"],
+    ["legal", "Dados legais"],
+    ["manutencao", "Manutenção"],
+    ["publicacao", "Publicação"],
+  ];
+  return (
+    <div className="space-y-6">
+      <AdminHeader title="Configurações" description="Informações da pizzaria exibidas no site. Campos vazios simplesmente não aparecem — nada é inventado." />
+      <nav className="no-scrollbar flex gap-2 overflow-x-auto" aria-label="Seções">
+        {nav.map(([id, label]) => (
+          <a key={id} href={`#${id}`} className="shrink-0 rounded-full bg-paper px-4 py-2 text-sm font-semibold text-ink-700 ring-1 ring-ink-200 hover:bg-cream-100">
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      <Panel id="loja" title="Loja">
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="store" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Nome completo" htmlFor="name"><Input id="name" name="name" defaultValue={s.store.name} maxLength={80} /></Field>
+            <Field label="Nome curto" htmlFor="shortName"><Input id="shortName" name="shortName" defaultValue={s.store.shortName} maxLength={40} /></Field>
+            <Field label="Slogan" htmlFor="slogan" className="sm:col-span-2"><Input id="slogan" name="slogan" defaultValue={s.store.slogan} maxLength={160} /></Field>
+            <Field label="Descrição curta (rodapé e buscadores)" htmlFor="description" className="sm:col-span-2"><Textarea id="description" name="description" defaultValue={s.store.description} maxLength={600} rows={2} /></Field>
+            <Field label='Título da página "Sobre nós"' htmlFor="aboutTitle"><Input id="aboutTitle" name="aboutTitle" defaultValue={s.store.aboutTitle} maxLength={120} /></Field>
+            <Field label="Ano de fundação" htmlFor="foundedYear" hint="Opcional"><Input id="foundedYear" name="foundedYear" defaultValue={s.store.foundedYear} maxLength={4} inputMode="numeric" /></Field>
+            <Field label='Texto "Sobre nós" (história real da pizzaria)' htmlFor="aboutText" hint="Um parágrafo por linha. Enquanto vazio, o site mostra um texto genérico, sem fatos inventados." className="sm:col-span-2">
+              <Textarea id="aboutText" name="aboutText" defaultValue={s.store.aboutText} maxLength={3000} rows={6} />
+            </Field>
+            <Field label="Logotipo" htmlFor="logo" hint="PNG/WebP com fundo transparente. Sem logotipo, usamos a marca tipográfica padrão.">
+              <input id="logo" name="logo" type="file" accept="image/png,image/webp,image/jpeg" className="text-sm" />
+            </Field>
+            {s.store.logoUrl && (
+              <div className="flex items-center gap-4">
+                <div className="relative h-14 w-40 rounded-xl bg-cream-100">
+                  <Image src={s.store.logoUrl} alt="Logotipo atual" fill className="object-contain p-2" sizes="160px" />
+                </div>
+                <Checkbox name="removeLogo" label="Remover logotipo" />
+              </div>
+            )}
+          </div>
+        </ActionForm>
+      </Panel>
+
+      <Panel id="contato" title="Contato" description="O WhatsApp é usado no botão flutuante e para o cliente enviar o resumo do pedido.">
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="contact" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="WhatsApp (com DDD)" htmlFor="whatsapp"><Input id="whatsapp" name="whatsapp" type="tel" defaultValue={formatPhone(s.contact.whatsapp)} placeholder="(00) 00000-0000" /></Field>
+            <Field label="Telefone" htmlFor="phone"><Input id="phone" name="phone" type="tel" defaultValue={formatPhone(s.contact.phone)} /></Field>
+            <Field label="E-mail" htmlFor="email"><Input id="email" name="email" type="email" defaultValue={s.contact.email} /></Field>
+            <Field label="Instagram" htmlFor="instagram" hint="@usuario ou link"><Input id="instagram" name="instagram" defaultValue={s.contact.instagram} /></Field>
+            <Field label="Facebook (link)" htmlFor="facebook"><Input id="facebook" name="facebook" defaultValue={s.contact.facebook} /></Field>
+          </div>
+        </ActionForm>
+      </Panel>
+
+      <Panel id="endereco" title="Endereço">
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="address" />
+          <div className="grid gap-4 sm:grid-cols-6">
+            <Field label="Rua" htmlFor="street" className="sm:col-span-4"><Input id="street" name="street" defaultValue={s.address.street} /></Field>
+            <Field label="Número" htmlFor="number" className="sm:col-span-2"><Input id="number" name="number" defaultValue={s.address.number} /></Field>
+            <Field label="Complemento" htmlFor="complement" className="sm:col-span-2"><Input id="complement" name="complement" defaultValue={s.address.complement} /></Field>
+            <Field label="Bairro" htmlFor="neighborhood" className="sm:col-span-2"><Input id="neighborhood" name="neighborhood" defaultValue={s.address.neighborhood} /></Field>
+            <Field label="CEP" htmlFor="cep" className="sm:col-span-2"><Input id="cep" name="cep" defaultValue={s.address.cep} maxLength={9} /></Field>
+            <Field label="Cidade" htmlFor="city" className="sm:col-span-3"><Input id="city" name="city" defaultValue={s.address.city} /></Field>
+            <Field label="UF" htmlFor="state" className="sm:col-span-1"><Input id="state" name="state" defaultValue={s.address.state} maxLength={2} className="uppercase" /></Field>
+            <Field label="Link do Google Maps" htmlFor="mapsUrl" className="sm:col-span-2"><Input id="mapsUrl" name="mapsUrl" defaultValue={s.address.mapsUrl} placeholder="https://maps.app.goo.gl/..." /></Field>
+          </div>
+        </ActionForm>
+      </Panel>
+
+      <Panel id="pagamentos" title="Pagamentos e regras de preço">
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="payments" />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="space-y-3">
+              <Checkbox name="cashEnabled" defaultChecked={s.payments.cashEnabled} label="Dinheiro (com opção de troco)" />
+              <Checkbox name="cardOnDeliveryEnabled" defaultChecked={s.payments.cardOnDeliveryEnabled} label="Cartão na entrega/retirada" />
+              <Field label="Bandeiras aceitas (texto para o cliente)" htmlFor="cardBrandsNote"><Input id="cardBrandsNote" name="cardBrandsNote" defaultValue={s.payments.cardBrandsNote} maxLength={160} placeholder="Ex.: Visa, Mastercard, Elo — crédito e débito" /></Field>
+              <Checkbox name="onlineEnabled" defaultChecked={s.payments.onlineEnabled} label="Pagamento online (Mercado Pago)" description={mercadoPagoConfigured() ? "Credenciais encontradas no servidor." : "Requer MERCADOPAGO_ACCESS_TOKEN e MERCADOPAGO_WEBHOOK_SECRET no servidor. Sem elas, a opção não aparece no checkout."} />
+              <Field label="Regra de preço do meio a meio" htmlFor="halfHalfRule">
+                <Select id="halfHalfRule" name="halfHalfRule" defaultValue={s.ordering.halfHalfRule}>
+                  <option value="max">Cobrar pelo sabor mais caro</option>
+                  <option value="average">Cobrar a média dos sabores</option>
+                </Select>
+              </Field>
+            </div>
+            <div className="space-y-3 rounded-2xl bg-cream-50 p-4">
+              <Checkbox name="pixEnabled" defaultChecked={s.payments.pixEnabled} label="Pix (QR Code e copia e cola gerados com o valor do pedido)" description="O dinheiro cai direto na conta da chave abaixo. Confirme o recebimento no pedido." />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Tipo da chave" htmlFor="pixKeyType">
+                  <Select id="pixKeyType" name="pixKeyType" defaultValue={s.payments.pixKeyType}>
+                    <option value="cnpj">CNPJ</option>
+                    <option value="cpf">CPF</option>
+                    <option value="email">E-mail</option>
+                    <option value="phone">Telefone</option>
+                    <option value="random">Chave aleatória</option>
+                  </Select>
+                </Field>
+                <Field label="Chave Pix" htmlFor="pixKey"><Input id="pixKey" name="pixKey" defaultValue={s.payments.pixKey} maxLength={140} /></Field>
+                <Field label="Nome do recebedor" htmlFor="pixMerchantName" hint="Até 25 caracteres, como no banco"><Input id="pixMerchantName" name="pixMerchantName" defaultValue={s.payments.pixMerchantName} maxLength={25} /></Field>
+                <Field label="Cidade do recebedor" htmlFor="pixMerchantCity" hint="Até 15 caracteres"><Input id="pixMerchantCity" name="pixMerchantCity" defaultValue={s.payments.pixMerchantCity} maxLength={15} /></Field>
+              </div>
+            </div>
+          </div>
+        </ActionForm>
+      </Panel>
+
+      <Panel id="integracoes" title="Integrações" description="Credenciais secretas ficam em variáveis de ambiente no servidor (nunca no banco). Aqui você vê o que está ativo e configura identificadores públicos.">
+        <ul className="mb-5 grid gap-2 sm:grid-cols-2">
+          <Status ok={mercadoPagoConfigured()} label="Mercado Pago (pagamento online)" />
+          <Status ok={whatsappCloudConfigured()} label="WhatsApp Cloud API (mensagens automáticas)" />
+          <Status ok={emailConfigured()} label="E-mail SMTP (recuperação de senha e confirmações)" />
+          <Status ok={!!s.contact.whatsapp} label="WhatsApp da loja (envio do pedido pelo cliente)" />
+        </ul>
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="integrations" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Field label="Google Analytics 4" htmlFor="ga4Id" hint="G-XXXXXXX"><Input id="ga4Id" name="ga4Id" defaultValue={s.analytics.ga4Id} /></Field>
+            <Field label="Google Tag Manager" htmlFor="gtmId" hint="GTM-XXXXXX"><Input id="gtmId" name="gtmId" defaultValue={s.analytics.gtmId} /></Field>
+            <Field label="Meta Pixel (Facebook/Instagram Ads)" htmlFor="metaPixelId" hint="Somente números"><Input id="metaPixelId" name="metaPixelId" defaultValue={s.analytics.metaPixelId} /></Field>
+            <Field label="Google Search Console" htmlFor="gsv" hint="Código de verificação (meta tag)"><Input id="gsv" name="googleSiteVerification" defaultValue={s.analytics.googleSiteVerification} /></Field>
+          </div>
+          <p className="text-xs text-ink-500">Ferramentas de medição só são carregadas após o visitante aceitar o aviso de cookies (LGPD).</p>
+          <div className="space-y-2">
+            <Checkbox name="whatsappAutoStatus" defaultChecked={s.notifications.whatsappAutoStatus} label="Enviar status do pedido automaticamente pelo WhatsApp" description="Requer WhatsApp Cloud API configurada e template aprovado pela Meta." />
+            <Checkbox name="emailOrderConfirmation" defaultChecked={s.notifications.emailOrderConfirmation} label="Enviar e-mails de confirmação e status (quando o cliente informa e-mail)" />
+          </div>
+        </ActionForm>
+      </Panel>
+
+      <Panel id="seo" title="SEO" description="Título e descrição exibidos no Google. Deixe em branco para usar o padrão.">
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="seo" />
+          <Field label="Título (até 70 caracteres)" htmlFor="seoTitle"><Input id="seoTitle" name="title" defaultValue={s.seo.title} maxLength={70} placeholder="Vila Fratelli Pizzaria — Pizzaria em [sua cidade]" /></Field>
+          <Field label="Descrição (até 170 caracteres)" htmlFor="seoDesc"><Textarea id="seoDesc" name="description" defaultValue={s.seo.description} maxLength={170} rows={2} /></Field>
+          <Field label="Palavras-chave" htmlFor="seoKw" hint="Separadas por vírgula, ex.: pizzaria em [bairro], pizza delivery [cidade]"><Input id="seoKw" name="keywords" defaultValue={s.seo.keywords} maxLength={300} /></Field>
+        </ActionForm>
+      </Panel>
+
+      <Panel id="legal" title="Dados legais" description="Usados na política de privacidade, termos de uso e rodapé.">
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="legal" />
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Field label="Razão social" htmlFor="companyName"><Input id="companyName" name="companyName" defaultValue={s.legal.companyName} /></Field>
+            <Field label="CNPJ" htmlFor="cnpj"><Input id="cnpj" name="cnpj" defaultValue={s.legal.cnpj} /></Field>
+            <Field label="E-mail para privacidade (LGPD)" htmlFor="privacyEmail"><Input id="privacyEmail" name="privacyEmail" type="email" defaultValue={s.legal.privacyEmail} /></Field>
+          </div>
+        </ActionForm>
+      </Panel>
+
+      <Panel id="manutencao" title="Modo manutenção" description="Visitantes veem uma página de manutenção; a equipe logada continua vendo o site normalmente.">
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="maintenance" />
+          <Checkbox name="enabled" defaultChecked={s.maintenance.enabled} label="Ativar modo manutenção" />
+          <Field label="Mensagem" htmlFor="mmsg"><Input id="mmsg" name="message" defaultValue={s.maintenance.message} maxLength={300} /></Field>
+        </ActionForm>
+      </Panel>
+
+      <Panel id="publicacao" title="Publicação">
+        {s.meta.demoData ? <Alert tone="warning" className="mb-4">O aviso de dados de demonstração está ativo. Revise produtos, preços, bairros, taxas e cupons de exemplo antes de marcar como revisado.</Alert> : <Alert tone="success" className="mb-4">Catálogo marcado como revisado.</Alert>}
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="publish" />
+          <Checkbox name="reviewed" defaultChecked={!s.meta.demoData} label="Revisei o catálogo, preços e taxas — são informações reais da pizzaria" />
+        </ActionForm>
+      </Panel>
+    </div>
+  );
+}
