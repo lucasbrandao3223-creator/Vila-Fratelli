@@ -1,0 +1,37 @@
+import { defineConfig, devices } from "@playwright/test";
+
+/**
+ * Testes ponta a ponta. Usam um banco SEPARADO (E2E_DATABASE_URL), recriado a cada execução
+ * com o seed essencial + dados de demonstração, e o servidor de produção na porta 3100.
+ *   E2E_DATABASE_URL=postgres://... npm run test:e2e
+ */
+const PORT = 3100;
+const DB = process.env.E2E_DATABASE_URL;
+if (!DB) throw new Error("Defina E2E_DATABASE_URL (um banco vazio só para testes — ele será apagado).");
+
+export default defineConfig({
+  testDir: "tests/e2e",
+  globalSetup: "./tests/e2e/global-setup.ts",
+  fullyParallel: false,
+  workers: 1,
+  retries: process.env.CI ? 1 : 0,
+  timeout: 60_000,
+  reporter: [["list"]],
+  use: { baseURL: `http://localhost:${PORT}`, locale: "pt-BR", timezoneId: "America/Sao_Paulo", trace: "off" },
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /\.mobile\.spec\.ts/ },
+    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /\.mobile\.spec\.ts/ },
+  ],
+  webServer: {
+    command: `npm run build && npx next start -p ${PORT}`,
+    url: `http://localhost:${PORT}/api/health`,
+    timeout: 300_000,
+    reuseExistingServer: false,
+    env: {
+      DATABASE_URL: DB,
+      SITE_URL: `http://localhost:${PORT}`,
+      APP_SECRET: "e2e-secret-0123456789abcdef0123456789abcdef",
+      NODE_ENV: "production",
+    },
+  },
+});

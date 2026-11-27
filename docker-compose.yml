@@ -1,0 +1,40 @@
+# Ambiente completo (app + PostgreSQL) para um servidor próprio/VPS.
+# 1) cp .env.example .env  e preencha (DATABASE_URL abaixo já aponta para o serviço "db")
+# 2) docker compose run --rm setup        (migrações + seed essencial + administrador)
+# 3) docker compose up -d app
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vilafratelli
+      POSTGRES_USER: vila
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vila -d vilafratelli"]
+      interval: 5s
+      retries: 10
+
+  setup:
+    build: { context: ., target: builder, args: { SITE_URL: "${SITE_URL}" } }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://vila:${POSTGRES_PASSWORD}@db:5432/vilafratelli
+    command: sh -c "npm run db:migrate && npm run db:seed"
+    depends_on: { db: { condition: service_healthy } }
+    profiles: ["setup"]
+
+  app:
+    build: { context: ., args: { SITE_URL: "${SITE_URL}" } }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://vila:${POSTGRES_PASSWORD}@db:5432/vilafratelli
+    ports: ["3000:3000"]
+    volumes: [uploads:/app/storage/uploads]
+    depends_on: { db: { condition: service_healthy } }
+
+volumes:
+  dbdata:
+  uploads:
