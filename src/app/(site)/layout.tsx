@@ -8,6 +8,10 @@ import { getSettings } from "@/lib/services/settings";
 import { getCurrentUser } from "@/lib/auth/session";
 import { isStaff } from "@/lib/auth/permissions";
 
+// Todo o site depende de dados ao vivo (cardápio, preços, horários, sessão): sempre renderizado na hora,
+// nunca durante o build (o build não precisa nem deve acessar o banco).
+export const dynamic = "force-dynamic";
+
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [s, user] = await Promise.all([getSettings(), getCurrentUser()]);
   // Modo manutenção: equipe continua vendo o site para conferir alterações

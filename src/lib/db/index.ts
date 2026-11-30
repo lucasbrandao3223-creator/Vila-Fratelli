@@ -12,6 +12,8 @@ const client =
   globalForDb.__vfSql ??
   postgres(url || "postgres://not-configured@127.0.0.1:1/none", {
     max: Number(process.env.DATABASE_POOL_MAX ?? 10),
+    connect_timeout: Number(process.env.DATABASE_CONNECT_TIMEOUT ?? 10), // segundos: falha rápido em vez de travar
+    idle_timeout: 20, // libera conexões ociosas (importante em funções serverless)
     ssl: process.env.DATABASE_SSL === "true" ? "require" : undefined,
     prepare: process.env.DATABASE_PREPARE !== "false", // desative com poolers em modo transaction (ex.: Supabase :6543)
   });
