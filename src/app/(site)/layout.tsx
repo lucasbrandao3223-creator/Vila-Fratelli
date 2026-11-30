@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
-import { WhatsAppFloat } from "@/components/site/whatsapp-float";
+import { FloatingActions } from "@/components/site/floating-actions";
+import { assistantEnabled } from "@/lib/services/assistant";
 import { Analytics } from "@/components/site/analytics";
 import { getSettings } from "@/lib/services/settings";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -19,7 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <SiteHeader />
       <main id="conteudo">{children}</main>
       <SiteFooter />
-      <WhatsAppFloat phone={s.contact.whatsapp} />
+      <FloatingActions whatsapp={s.contact.whatsapp} assistant={await assistantEnabled(s)} />
       <Analytics ga4Id={s.analytics.ga4Id} gtmId={s.analytics.gtmId} metaPixelId={s.analytics.metaPixelId} />
     </>
   );

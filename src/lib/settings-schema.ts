@@ -112,6 +112,12 @@ export const settingsSchema = z.object({
       message: str(300),
     })
     .prefault({}),
+  assistant: z
+    .object({
+      enabled: z.boolean().default(true),
+      extraInfo: str(3000),
+    })
+    .prefault({}),
   meta: z.object({ demoData: z.boolean().default(false) }).prefault({}),
   timezone: z.string().default("America/Sao_Paulo"),
 });

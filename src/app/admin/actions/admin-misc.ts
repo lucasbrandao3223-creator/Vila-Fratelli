@@ -115,6 +115,8 @@ export async function saveSettingsAction(_: AdminState, fd: FormData): Promise<A
       const email = str(fd, "privacyEmail", 120);
       if (email && !emailSchema.safeParse(email).success) return { error: "E-mail inválido.", fields: { privacyEmail: "E-mail inválido." } };
       await saveSettings({ legal: { companyName: str(fd, "companyName", 120), cnpj: str(fd, "cnpj", 20), privacyEmail: email } });
+    } else if (section === "assistant") {
+      await saveSettings({ assistant: { enabled: bool(fd, "enabled"), extraInfo: str(fd, "extraInfo", 3000) } });
     } else if (section === "maintenance") {
       await saveSettings({ maintenance: { enabled: bool(fd, "enabled"), message: str(fd, "message", 300) } });
     } else if (section === "publish") {

@@ -9,6 +9,7 @@ import { Alert, Badge } from "@/components/ui/misc";
 import { mercadoPagoConfigured } from "@/lib/payments/mercadopago";
 import { whatsappCloudConfigured } from "@/lib/services/notifications";
 import { emailConfigured } from "@/lib/services/email";
+import { assistantConfigured } from "@/lib/services/assistant";
 import { formatPhone } from "@/lib/utils";
 
 export const metadata = { title: "Configurações" };
@@ -31,6 +32,7 @@ export default async function SettingsAdmin() {
     ["endereco", "Endereço"],
     ["pagamentos", "Pagamentos"],
     ["integracoes", "Integrações"],
+    ["assistente", "Assistente IA"],
     ["seo", "SEO"],
     ["legal", "Dados legais"],
     ["manutencao", "Manutenção"],
@@ -147,6 +149,7 @@ export default async function SettingsAdmin() {
           <Status ok={whatsappCloudConfigured()} label="WhatsApp Cloud API (mensagens automáticas)" />
           <Status ok={emailConfigured()} label="E-mail SMTP (recuperação de senha e confirmações)" />
           <Status ok={!!s.contact.whatsapp} label="WhatsApp da loja (envio do pedido pelo cliente)" />
+          <Status ok={assistantConfigured()} label="Assistente virtual com IA (Anthropic)" />
         </ul>
         <ActionForm action={saveSettingsAction}>
           <input type="hidden" name="section" value="integrations" />
@@ -161,6 +164,29 @@ export default async function SettingsAdmin() {
             <Checkbox name="whatsappAutoStatus" defaultChecked={s.notifications.whatsappAutoStatus} label="Enviar status do pedido automaticamente pelo WhatsApp" description="Requer WhatsApp Cloud API configurada e template aprovado pela Meta." />
             <Checkbox name="emailOrderConfirmation" defaultChecked={s.notifications.emailOrderConfirmation} label="Enviar e-mails de confirmação e status (quando o cliente informa e-mail)" />
           </div>
+        </ActionForm>
+      </Panel>
+
+      <Panel
+        id="assistente"
+        title="Assistente virtual (IA)"
+        description="Chat no site que tira dúvidas sobre cardápio, preços, entrega, horários e pagamento, e indica sabores. Ele responde só com as informações cadastradas no painel e não acessa dados de clientes."
+      >
+        {!assistantConfigured() && (
+          <Alert tone="warning" className="mb-4">
+            Para o chat aparecer no site, é preciso configurar a variável <strong>ANTHROPIC_API_KEY</strong> no servidor (chave da API da Anthropic, com créditos). Veja o README.
+          </Alert>
+        )}
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="assistant" />
+          <Checkbox name="enabled" defaultChecked={s.assistant.enabled} label="Mostrar o assistente no site" />
+          <Field
+            label="Informações extras para o assistente"
+            htmlFor="extraInfo"
+            hint="Opcional. Ex.: perguntas frequentes, se aceitam vale-refeição, política de troca, se a massa tem lactose. Escreva só informações verdadeiras — o assistente vai repassá-las aos clientes."
+          >
+            <Textarea id="extraInfo" name="extraInfo" defaultValue={s.assistant.extraInfo} maxLength={3000} rows={5} />
+          </Field>
         </ActionForm>
       </Panel>
 

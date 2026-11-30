@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp, { type Metadata } from "sharp";
 import { randomToken } from "@/lib/auth/crypto";
+import { logger } from "@/lib/logger";
 
 const MAX_BYTES = 8 * 1024 * 1024;
 const ALLOWED = new Set(["jpeg", "png", "webp", "avif", "gif"]);
@@ -42,12 +43,22 @@ export async function saveImage(file: File, folder: "products" | "brand" | "prom
       forcePathStyle: !!process.env.S3_ENDPOINT,
       credentials: { accessKeyId: process.env.S3_ACCESS_KEY_ID!, secretAccessKey: process.env.S3_SECRET_ACCESS_KEY! },
     });
-    await client.send(new PutObjectCommand({ Bucket: process.env.S3_BUCKET!, Key: name, Body: out, ContentType: "image/webp", CacheControl: "public, max-age=31536000, immutable" }));
+    try {
+      await client.send(new PutObjectCommand({ Bucket: process.env.S3_BUCKET!, Key: name, Body: out, ContentType: "image/webp", CacheControl: "public, max-age=31536000, immutable" }));
+    } catch (e) {
+      logger.error("upload_s3_failed", { error: e });
+      throw new UploadError("Falha ao enviar a imagem para o armazenamento em nuvem. Confira as variáveis S3_* e se o bucket existe e é público.");
+    }
     return `${process.env.S3_PUBLIC_URL!.replace(/\/$/, "")}/${name}`;
   }
 
   const file_ = path.join(uploadDir(), name);
-  await mkdir(path.dirname(file_), { recursive: true });
-  await writeFile(file_, out);
+  try {
+    await mkdir(path.dirname(file_), { recursive: true });
+    await writeFile(file_, out);
+  } catch {
+    // Hospedagens sem disco gravável (ex.: Vercel) precisam do armazenamento em nuvem
+    throw new UploadError("Não foi possível salvar a imagem neste servidor. Configure o armazenamento em nuvem (STORAGE_DRIVER=s3, ex.: Supabase Storage) — veja o README.");
+  }
   return `/media/${name}`;
 }

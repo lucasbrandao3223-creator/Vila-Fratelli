@@ -15,6 +15,7 @@ Site, cardápio, pedidos online, área do cliente, fidelidade e painel administr
 5. [Acesso ao painel administrativo](#acesso-ao-painel-administrativo)
 6. [Variáveis de ambiente e integrações](#variáveis-de-ambiente-e-integrações)
 7. [Publicação (deploy)](#publicação-deploy)
+   - [Assistente virtual com IA](#assistente-virtual-com-ia)
 8. [Testes](#testes)
 9. [Segurança e LGPD](#segurança-e-lgpd)
 10. [Backups](#backups)
@@ -186,6 +187,7 @@ Veja `.env.example` (comentado). **Segredos ficam somente em variáveis de ambie
 | **WhatsApp automático de status (API oficial)** | desativado | conta WhatsApp Business Platform na Meta: `WHATSAPP_CLOUD_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` e um **template aprovado** (padrão `pedido_status`, pt_BR, 3 variáveis: nome, nº do pedido, status). Ative em Configurações → Integrações |
 | **Armazenamento de fotos em nuvem** | fotos gravadas em `./storage/uploads` | `STORAGE_DRIVER=s3` + `S3_*` (AWS S3, Cloudflare R2, Supabase Storage). **Obrigatório em hospedagens sem disco persistente (ex.: Vercel)** |
 | **Google Analytics / Tag Manager / Meta Pixel / Search Console** | não carregados | IDs em Configurações → Integrações (públicos, não são segredos) |
+| **Assistente virtual com IA (chat no site)** | chat oculto | `ANTHROPIC_API_KEY` (chave da API da Anthropic, com créditos). Liga/desliga e informações extras em Configurações → Assistente IA. Veja [Assistente virtual com IA](#assistente-virtual-com-ia) |
 
 > ⚠️ A integração com o Mercado Pago e a API oficial do WhatsApp foram implementadas conforme a documentação dos provedores, mas **não puderam ser testadas com credenciais reais** neste ambiente. Teste em modo sandbox antes de ativar.
 
@@ -193,11 +195,33 @@ Veja `.env.example` (comentado). **Segredos ficam somente em variáveis de ambie
 
 ## Publicação (deploy)
 
-### Opção A — Vercel + banco gerenciado (mais simples)
-1. Crie o banco (Supabase ou Neon) e um bucket S3/R2/Supabase Storage público para as fotos.
-2. Rode as migrações apontando para o banco de produção: `DATABASE_URL=... npm run db:setup`.
-3. Importe o repositório na Vercel; configure as variáveis de ambiente (incluindo `STORAGE_DRIVER=s3`, `S3_*`, `S3_PUBLIC_URL`, `DATABASE_SSL=true`).
-4. Configure o domínio e atualize `SITE_URL`.
+### Opção A — Vercel + Supabase (mais simples, não precisa de servidor próprio)
+1. **Banco (Supabase):** crie o projeto na região **South America (São Paulo)** e desmarque "Enable Data API". Crie as tabelas de um destes jeitos:
+   - com Node.js: `DATABASE_URL=... npm run db:setup` (e opcionalmente `npm run db:seed:demo`);
+   - sem Node.js: cole um arquivo SQL completo (gerado com `pg_dump --inserts` de um banco já migrado e com seed) no **SQL Editor** do Supabase e clique em **Run**.
+2. **Fotos (Supabase Storage):** em **Storage**, crie um bucket **público** (ex.: `imagens`). Em **Storage → Settings → S3 Connection**, crie uma *access key*.
+3. **Vercel:** importe o repositório e cadastre as variáveis:
+
+| Variável | Valor |
+|---|---|
+| `DATABASE_URL` | connection string do **Transaction pooler** (porta **6543**) |
+| `DATABASE_SSL` | `true` |
+| `DATABASE_PREPARE` | `false` (obrigatório com o pooler na porta 6543) |
+| `DATABASE_POOL_MAX` | `3` (funções serverless abrem várias instâncias) |
+| `APP_SECRET` | texto aleatório longo |
+| `SITE_URL` | `https://SEU-PROJETO.vercel.app` (ou seu domínio) |
+| `STORAGE_DRIVER` | `s3` |
+| `S3_ENDPOINT` | `https://SEU_PROJETO.storage.supabase.co/storage/v1/s3` |
+| `S3_REGION` | `sa-east-1` |
+| `S3_BUCKET` | `imagens` |
+| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | a access key criada no passo 2 |
+| `S3_PUBLIC_URL` | `https://SEU_PROJETO.supabase.co/storage/v1/object/public/imagens` |
+| `ANTHROPIC_API_KEY` | opcional — ativa o assistente com IA |
+
+4. Em **Settings → Functions → Function Region**, escolha **São Paulo (gru1)** (perto do banco) e faça *Redeploy*.
+5. Configure o domínio e atualize `SITE_URL` (*Redeploy* depois de mudar variáveis).
+
+> Sem o armazenamento em nuvem (passo 2), o site funciona normalmente, mas o envio de fotos pelo painel mostra um aviso pedindo a configuração: a Vercel não tem disco permanente.
 
 ### Opção B — VPS/servidor próprio com Docker
 ```bash
@@ -224,6 +248,19 @@ npm run start
 ```
 
 Verificação de saúde: `GET /api/health` (retorna 503 se o banco estiver fora).
+
+---
+
+## Assistente virtual com IA
+
+Chat no canto do site (botão **"Dúvidas?"**) que responde clientes sobre cardápio, sabores, ingredientes, tamanhos, preços, bordas, combos, promoções, horários, bairros e taxas de entrega, retirada e formas de pagamento, e indica sabores com link direto para o produto. Usa o modelo **Claude** (Anthropic).
+
+- **Responde só com dados reais:** a cada mensagem, o servidor monta o contexto a partir do que está cadastrado no painel (cardápio, preços, horários, bairros, pagamentos, promoções, situação aberta/fechada) e do campo *Informações extras* em Configurações → Assistente IA. Quando algo não está cadastrado, ele diz que não sabe e indica os canais de contato.
+- **Não faz pedidos e não acessa dados de clientes:** não tem ferramentas nem acesso ao banco além das informações públicas da loja. Orienta o cliente a montar o pedido no cardápio e acompanhar em `/acompanhar`.
+- **Privacidade:** a conversa fica apenas na aba do navegador do cliente (não é gravada no servidor). As mensagens e as informações públicas da loja são enviadas à API da Anthropic para gerar a resposta. O chat avisa para não enviar dados pessoais.
+- **Ativar:** crie uma chave em https://console.anthropic.com (exige créditos pré-pagos), coloque em `ANTHROPIC_API_KEY` e faça *Redeploy*. Para desligar sem remover a chave: Configurações → Assistente IA.
+- **Custo e limites:** modelo padrão `claude-opus-5-5` (configurável em `AI_CHAT_MODEL`), com esforço baixo para respostas rápidas e cache do contexto. Estimativa: alguns centavos de dólar por mensagem (cerca de 3 mil tokens de entrada e algumas centenas de saída). Limites: 25 mensagens a cada 15 minutos por visitante e `AI_CHAT_DAILY_LIMIT` (padrão 500) mensagens por dia no total — ajuste para controlar o gasto, e defina também um limite de gasto mensal no Console da Anthropic.
+- **Segurança:** recusa de segurança é redirecionada automaticamente pela API para o modelo recomendado (*server-side fallbacks*); links nas respostas só são clicáveis quando apontam para páginas do próprio site.
 
 ---
 

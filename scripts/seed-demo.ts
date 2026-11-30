@@ -40,7 +40,7 @@ async function main() {
 
   type P = { slug: string; name: string; cat: string; description: string; ingredients: string[]; img?: string; m?: number; g?: number; price?: number; featured?: boolean; isNew?: boolean; allowHalf?: boolean; prep?: number; tags?: string[] };
   const pizzas: P[] = [
-    { slug: "mussarela", name: "Mussarela", cat: "pizzas-tradicionais", img: "mussarela", m: 4490, g: 5490, featured: true, description: "A clássica: mussarela derretida, tomate fresco e orégano sobre massa de longa fermentação.", ingredients: ["Molho de tomate", "Mussarela", "Tomate", "Orégano"] },
+    { slug: "mussarela", name: "Mussarela", cat: "pizzas-tradicionais", img: "mussarela", m: 4490, g: 5490, featured: true, description: "A clássica: mussarela derretida, tomate fresco e orégano.", ingredients: ["Molho de tomate", "Mussarela", "Tomate", "Orégano"] },
     { slug: "margherita", name: "Margherita", cat: "pizzas-tradicionais", img: "margherita", m: 4790, g: 5790, featured: true, description: "Molho de tomate, mussarela, manjericão fresco e um fio de azeite.", ingredients: ["Molho de tomate", "Mussarela", "Manjericão", "Azeite"], tags: ["vegetariana"] },
     { slug: "calabresa", name: "Calabresa", cat: "pizzas-tradicionais", img: "calabresa", m: 4690, g: 5690, featured: true, description: "Calabresa fatiada, cebola e azeitonas pretas.", ingredients: ["Molho de tomate", "Mussarela", "Calabresa", "Cebola", "Azeitonas"] },
     { slug: "pepperoni", name: "Pepperoni", cat: "pizzas-tradicionais", img: "pepperoni", m: 5290, g: 6290, isNew: true, description: "Generosas fatias de pepperoni sobre mussarela.", ingredients: ["Molho de tomate", "Mussarela", "Pepperoni"] },
