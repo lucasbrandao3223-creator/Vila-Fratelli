@@ -35,6 +35,7 @@ export default async function CheckoutPage() {
         neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents, eta: n.etaMinMinutes && n.etaMaxMinutes ? `${n.etaMinMinutes}–${n.etaMaxMinutes} min` : null }))}
         deliveryEnabled={s.ordering.deliveryEnabled}
         pickupEnabled={s.ordering.pickupEnabled}
+        whatsapp={s.contact.whatsapp}
         pickupEta={s.ordering.pickupEtaMinutes}
         storeAddress={[s.address.street, s.address.number, s.address.neighborhood].filter(Boolean).join(", ")}
         methods={methods}

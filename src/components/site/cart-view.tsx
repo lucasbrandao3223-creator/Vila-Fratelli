@@ -1,4 +1,5 @@
 "use client";
+import { NeighborhoodPicker } from "./neighborhood-picker";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -13,7 +14,6 @@ import { PizzaPlaceholder } from "./pizza-placeholder";
 import { Button, LinkButton } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/confirm";
 import { Alert, EmptyState } from "@/components/ui/misc";
-import { Select } from "@/components/ui/field";
 import { cn, formatMoney } from "@/lib/utils";
 
 export function CouponBox({ code, status }: { code?: string; status: { ok: boolean; error?: string; description?: string | null } | null }) {
@@ -65,7 +65,7 @@ export function CouponBox({ code, status }: { code?: string; status: { ok: boole
   );
 }
 
-export function CartView({ neighborhoods, deliveryEnabled, pickupEnabled, upsell }: { neighborhoods: { id: string; name: string; feeCents: number }[]; deliveryEnabled: boolean; pickupEnabled: boolean; upsell: MenuProduct[] }) {
+export function CartView({ neighborhoods, deliveryEnabled, pickupEnabled, upsell, whatsapp }: { neighborhoods: { id: string; name: string; feeCents: number; eta?: string | null }[]; deliveryEnabled: boolean; pickupEnabled: boolean; upsell: MenuProduct[]; whatsapp?: string }) {
   const state = useCart();
   const hydrated = useCartHydrated();
   const fulfillment = state.fulfillment ?? (deliveryEnabled ? "delivery" : "pickup");
@@ -157,17 +157,20 @@ export function CartView({ neighborhoods, deliveryEnabled, pickupEnabled, upsell
           )}
           {fulfillment === "delivery" &&
             (neighborhoods.length ? (
-              <label className="block text-sm">
-                <span className="font-semibold text-ink-800">Bairro para entrega</span>
-                <Select className="mt-1.5" value={state.neighborhoodId ?? ""} onChange={(e) => cart.setMeta({ neighborhoodId: e.target.value || undefined })}>
-                  <option value="">Selecione…</option>
-                  {neighborhoods.map((n) => (
-                    <option key={n.id} value={n.id}>
-                      {n.name} — {n.feeCents ? formatMoney(n.feeCents) : "grátis"}
-                    </option>
-                  ))}
-                </Select>
-              </label>
+              <div className="text-sm">
+                <label htmlFor="cart-bairro" className="font-semibold text-ink-800">
+                  Bairro para entrega
+                </label>
+                <NeighborhoodPicker
+                  id="cart-bairro"
+                  className="mt-1.5"
+                  neighborhoods={neighborhoods}
+                  value={state.neighborhoodId}
+                  onChange={(id) => cart.setMeta({ neighborhoodId: id })}
+                  whatsapp={whatsapp}
+                  pickupEnabled={pickupEnabled}
+                />
+              </div>
             ) : (
               <Alert tone="warning">Nenhum bairro de entrega cadastrado ainda. {pickupEnabled ? "Escolha retirada no local." : ""}</Alert>
             ))}

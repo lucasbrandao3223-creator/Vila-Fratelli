@@ -1,16 +1,22 @@
 "use client";
 import { useFormAction } from "@/lib/use-form-action";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { addAddressAction } from "../../actions";
 import { Button } from "@/components/ui/button";
-import { Field, Input, Select } from "@/components/ui/field";
+import { Field, Input } from "@/components/ui/field";
+import { NeighborhoodPicker } from "@/components/site/neighborhood-picker";
 import { Alert } from "@/components/ui/misc";
 
-export function AddressForm({ neighborhoods }: { neighborhoods: { id: string; name: string }[] }) {
+export function AddressForm({ neighborhoods }: { neighborhoods: { id: string; name: string; feeCents?: number }[] }) {
   const [state, action, pending] = useFormAction(addAddressAction, null);
   const ref = useRef<HTMLFormElement>(null);
+  const [hood, setHood] = useState<string | undefined>();
+  const [resetKey, setResetKey] = useState(0);
   useEffect(() => {
-    if (state?.ok) ref.current?.reset();
+    if (!state?.ok) return;
+    ref.current?.reset();
+    setHood(undefined); // eslint-disable-line react-hooks/set-state-in-effect
+    setResetKey((k) => k + 1);
   }, [state]);
   const f = state?.fields ?? {};
   if (!neighborhoods.length) return <Alert tone="warning">Ainda não há bairros de entrega cadastrados.</Alert>;
@@ -20,14 +26,8 @@ export function AddressForm({ neighborhoods }: { neighborhoods: { id: string; na
         <Input id="label" name="label" defaultValue="Casa" maxLength={30} />
       </Field>
       <Field label="Bairro" htmlFor="neighborhoodId" error={f.neighborhoodId} required>
-        <Select id="neighborhoodId" name="neighborhoodId" required defaultValue="">
-          <option value="">Selecione…</option>
-          {neighborhoods.map((n) => (
-            <option key={n.id} value={n.id}>
-              {n.name}
-            </option>
-          ))}
-        </Select>
+        <input type="hidden" name="neighborhoodId" value={hood ?? ""} />
+        <NeighborhoodPicker key={resetKey} id="neighborhoodId" neighborhoods={neighborhoods.map((n) => ({ ...n, feeCents: n.feeCents ?? 0 }))} value={hood} onChange={setHood} invalid={!!f.neighborhoodId} />
       </Field>
       <Field label="Rua" htmlFor="street" error={f.street} required>
         <Input id="street" name="street" maxLength={160} />

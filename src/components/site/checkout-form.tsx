@@ -1,4 +1,5 @@
 "use client";
+import { NeighborhoodPicker, searchKey } from "./neighborhood-picker";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -21,6 +22,7 @@ type Props = {
   neighborhoods: { id: string; name: string; feeCents: number; eta: string | null }[];
   deliveryEnabled: boolean;
   pickupEnabled: boolean;
+  whatsapp?: string;
   pickupEta: number | null;
   storeAddress: string;
   methods: Method[];
@@ -111,7 +113,7 @@ export function CheckoutForm(props: Props) {
       if (data.erro) setErrors((e) => ({ ...e, "address.cep": "CEP não encontrado. Preencha o endereço manualmente." }));
       else {
         setAddr((a) => ({ ...a, street: data.logradouro || a.street }));
-        const match = props.neighborhoods.find((n) => n.name.toLowerCase() === String(data.bairro ?? "").toLowerCase());
+        const match = props.neighborhoods.find((n) => searchKey(n.name) === searchKey(String(data.bairro ?? "")));
         if (match) cart.setMeta({ neighborhoodId: match.id });
         setErrors((e) => ({ ...e, "address.cep": "" }));
       }
@@ -132,7 +134,7 @@ export function CheckoutForm(props: Props) {
     if (ph.length < 10 || ph.length > 11) errs["customer.phone"] = "Informe um telefone com DDD.";
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs["customer.email"] = "E-mail inválido.";
     if (fulfillment === "delivery") {
-      if (!state.neighborhoodId) errs["address.neighborhoodId"] = "Selecione o bairro.";
+      if (!state.neighborhoodId) errs["address.neighborhoodId"] = "Digite e escolha o seu bairro na lista.";
       if (addr.street.trim().length < 3) errs["address.street"] = "Informe a rua.";
       if (!addr.number.trim()) errs["address.number"] = "Informe o número.";
     }
@@ -270,14 +272,15 @@ export function CheckoutForm(props: Props) {
                   <Input id="cep" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={addr.cep} onChange={(e) => setAddr({ ...addr, cep: e.target.value })} onBlur={() => { setAddr((a) => ({ ...a, cep: formatCep(a.cep) })); lookupCep(addr.cep); }} maxLength={9} />
                 </Field>
                 <Field label="Bairro" htmlFor="neighborhood" error={err("address.neighborhoodId")} required className="sm:col-span-4">
-                  <Select id="neighborhood" value={state.neighborhoodId ?? ""} onChange={(e) => cart.setMeta({ neighborhoodId: e.target.value || undefined })} aria-invalid={!!err("address.neighborhoodId")}>
-                    <option value="">Selecione o bairro…</option>
-                    {props.neighborhoods.map((n) => (
-                      <option key={n.id} value={n.id}>
-                        {n.name} — {n.feeCents ? formatMoney(n.feeCents) : "entrega grátis"}
-                      </option>
-                    ))}
-                  </Select>
+                  <NeighborhoodPicker
+                    id="neighborhood"
+                    neighborhoods={props.neighborhoods}
+                    value={state.neighborhoodId}
+                    onChange={(id) => cart.setMeta({ neighborhoodId: id })}
+                    invalid={!!err("address.neighborhoodId")}
+                    whatsapp={props.whatsapp}
+                    pickupEnabled={props.pickupEnabled}
+                  />
                 </Field>
                 <Field label="Rua / avenida" htmlFor="street" error={err("address.street")} required className="sm:col-span-4">
                   <Input id="street" autoComplete="address-line1" value={addr.street} onChange={(e) => setAddr({ ...addr, street: e.target.value })} aria-invalid={!!err("address.street")} maxLength={160} />

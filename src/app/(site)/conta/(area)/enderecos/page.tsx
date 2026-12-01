@@ -57,7 +57,7 @@ export default async function AddressesPage() {
       </section>
       <section className="rounded-3xl border border-ink-200/70 bg-paper p-6 shadow-soft xl:self-start">
         <h2 className="mb-4 font-display text-xl font-semibold text-ink-900">Novo endereço</h2>
-        <AddressForm neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name }))} />
+        <AddressForm neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents }))} />
       </section>
     </div>
   );

@@ -13,7 +13,8 @@ test("cadastro, endereço, logout e login no celular", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Olá, Paula!" })).toBeVisible();
 
   await page.goto("/conta/enderecos");
-  await page.getByLabel(/^Bairro/).selectOption({ label: "Bairro Exemplo A" });
+  await page.getByRole("combobox", { name: /^Bairro/ }).fill("exemplo a");
+  await page.getByRole("option", { name: /Bairro Exemplo A/ }).click();
   await page.getByLabel(/^Rua/).fill("Rua do Teste");
   await page.getByLabel(/^Número/).fill("10");
   await page.getByRole("button", { name: "Salvar endereço" }).click();

@@ -105,3 +105,62 @@ export async function saveOrderingAction(_: AdminState, fd: FormData): Promise<A
   revalidatePath("/", "layout");
   return { ok: true, message: "Regras de pedido salvas." };
 }
+
+/** Linha "Bairro; taxa; prazo; pedido mínimo" → dados do bairro (null se inválida). */
+export type BulkLine = { name: string; feeCents: number; etaMin: number | null; etaMax: number | null; minOrderCents: number };
+function parseBulkLine(line: string): BulkLine | string {
+  const parts = line.split(/[;\t|]/).map((p) => p.trim());
+  const name = (parts[0] ?? "").replace(/\s+/g, " ");
+  if (name.length < 2 || name.length > 80) return "nome do bairro inválido";
+  const fee = parseMoney((parts[1] || "0").replace(/^r\$\s*/i, ""));
+  if (fee === null || fee < 0) return "taxa inválida";
+  let etaMin: number | null = null;
+  let etaMax: number | null = null;
+  if (parts[2]) {
+    const m = parts[2].match(/^(\d{1,3})\s*(?:[-–a]\s*(\d{1,3}))?/i);
+    if (!m) return "prazo inválido (use ex.: 40-60)";
+    etaMin = Number(m[1]);
+    etaMax = m[2] ? Number(m[2]) : etaMin;
+    if (etaMax < etaMin) return "prazo máximo menor que o mínimo";
+  }
+  const min = parseMoney((parts[3] || "0").replace(/^r\$\s*/i, ""));
+  if (min === null || min < 0) return "pedido mínimo inválido";
+  return { name, feeCents: fee, etaMin, etaMax, minOrderCents: min };
+}
+
+/** Cadastra ou atualiza vários bairros de uma vez (um por linha). Bairro com o mesmo nome é atualizado. */
+export async function bulkNeighborhoodsAction(_: AdminState, fd: FormData): Promise<AdminState> {
+  const user = await requireStaff("delivery");
+  const raw = String(fd.get("lines") ?? "").slice(0, 20000);
+  const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return { error: "Cole pelo menos um bairro (um por linha).", fields: { lines: "Obrigatório." } };
+  if (lines.length > 300) return { error: "No máximo 300 bairros por vez.", fields: { lines: "Muitas linhas." } };
+  const parsed: BulkLine[] = [];
+  for (const [i, l] of lines.entries()) {
+    const r = parseBulkLine(l);
+    if (typeof r === "string") return { error: `Linha ${i + 1} (“${l.slice(0, 40)}”): ${r}.`, fields: { lines: `Linha ${i + 1}: ${r}.` } };
+    parsed.push(r);
+  }
+  const key = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  const city = (await getSettings()).address.city || null;
+  const existing = await db.select().from(schema.neighborhoods);
+  let created = 0;
+  let updated = 0;
+  await db.transaction(async (tx) => {
+    for (const n of parsed) {
+      const values = { name: n.name, feeCents: n.feeCents, minOrderCents: n.minOrderCents, etaMinMinutes: n.etaMin, etaMaxMinutes: n.etaMax, active: true };
+      const found = existing.find((e) => key(e.name) === key(n.name));
+      if (found) {
+        await tx.update(schema.neighborhoods).set(values).where(eq(schema.neighborhoods.id, found.id));
+        updated++;
+      } else {
+        await tx.insert(schema.neighborhoods).values({ ...values, city });
+        existing.push({ id: "", createdAt: new Date(), city, ...values });
+        created++;
+      }
+    }
+  });
+  await audit(user, "neighborhood_bulk", "neighborhood", null, { created, updated });
+  revalidatePath("/", "layout");
+  return { ok: true, message: `${created} bairro(s) adicionado(s) e ${updated} atualizado(s).` };
+}

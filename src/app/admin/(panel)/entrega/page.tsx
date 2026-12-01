@@ -2,11 +2,11 @@ import { asc } from "drizzle-orm";
 import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
-import { saveNeighborhoodAction, deleteNeighborhoodAction, saveHoursAction, saveOrderingAction } from "../../actions/delivery";
+import { saveNeighborhoodAction, deleteNeighborhoodAction, saveHoursAction, saveOrderingAction, bulkNeighborhoodsAction } from "../../actions/delivery";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminHeader, Panel } from "@/components/admin/ui";
 import { ConfirmButton } from "@/components/ui/confirm";
-import { Checkbox, Field, Input } from "@/components/ui/field";
+import { Checkbox, Field, Input, Textarea } from "@/components/ui/field";
 import { centsToInput } from "@/lib/utils";
 import { WEEKDAYS } from "@/lib/time";
 
@@ -78,6 +78,18 @@ export default async function DeliveryAdmin() {
               <Input id="cm" name="closedMessage" defaultValue={o.closedMessage} maxLength={200} placeholder="Ex.: Abrimos hoje às 18h!" />
             </Field>
           </div>
+        </ActionForm>
+      </Panel>
+
+      <Panel
+        id="bairros-em-lote"
+        title="Adicionar vários bairros de uma vez"
+        description="Cole a lista com um bairro por linha, separando por ponto e vírgula: bairro; taxa; prazo; pedido mínimo. Só o nome e a taxa são obrigatórios. Se o bairro já existir, ele é atualizado."
+      >
+        <ActionForm action={bulkNeighborhoodsAction} submitLabel="Salvar bairros" resetOnSuccess>
+          <Field label="Bairros" htmlFor="lines" hint="Exemplo: Jardim Amanda I; 5,00; 30-45 — o cliente digita o nome do bairro no pedido e o site encontra (aceita abreviações como “Jd”).">
+            <Textarea id="lines" name="lines" rows={8} placeholder={"Jardim Amanda I; 5,00; 30-45\nJardim Rosolém; 8,00; 40-60\nRemanso Campineiro; 10,00; 45-70; 40,00"} />
+          </Field>
         </ActionForm>
       </Panel>
 

@@ -160,3 +160,30 @@ test("site em teste avisa o cliente e não diz 'Aberto agora' sem horários", as
   await page.goto("/");
   await expect(page.getByText(/Site em fase de testes/)).toBeVisible();
 });
+
+test("bairros: cadastro em lista no painel e cliente digita o bairro no carrinho", async ({ page, browser }) => {
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin/entrega#bairros-em-lote");
+  const panel = admin.locator("#bairros-em-lote");
+  await panel.getByLabel("Bairros").fill("Jardim Teste Amanda; 5,00; 30-45\nRosolém Teste; R$ 15,00; 40-60; 30,00\nlinha sem taxa;abc");
+  await panel.getByRole("button", { name: "Salvar bairros" }).click();
+  await expect(admin.getByText(/Linha 3/).first()).toBeVisible(); // erro claro na linha inválida
+  await panel.getByLabel("Bairros").fill("Jardim Teste Amanda; 5,00; 30-45\nRosolém Teste; R$ 15,00; 40-60; 30,00");
+  await panel.getByRole("button", { name: "Salvar bairros" }).click();
+  await expect(admin.getByText("2 bairro(s) adicionado(s) e 0 atualizado(s).")).toBeVisible();
+
+  await page.goto("/cardapio");
+  await page.getByRole("button", { name: "Adicionar Suco de laranja 500 ml ao carrinho" }).click();
+  await page.goto("/carrinho");
+  await page.getByRole("radio", { name: "Entrega" }).click();
+  const bairro = page.getByRole("combobox", { name: "Bairro para entrega" });
+  await bairro.fill("jd teste aman");
+  await page.getByRole("option", { name: /Jardim Teste Amanda/ }).click();
+  await expect(page.getByText("Taxa de entrega: R$ 5,00 · 30–45 min")).toBeVisible();
+  await bairro.fill("Bairro Que Não Existe");
+  await expect(page.getByText(/Ainda não encontramos/)).toBeVisible();
+  await bairro.fill("rosolem teste");
+  await bairro.press("Enter");
+  await expect(page.getByText("Taxa de entrega: R$ 15,00 · 40–60 min")).toBeVisible();
+});
