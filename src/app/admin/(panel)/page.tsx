@@ -24,7 +24,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     getDashboard(period, s.timezone),
     db.execute<{ n: number; h: number; p: number }>(sql`select (select count(*) from ${schema.neighborhoods} where active)::int as n, (select count(*) from ${schema.businessHours})::int as h, (select count(*) from ${schema.products} where active)::int as p`),
   ]);
-  const c = counts[0]!;
+  const c = counts.rows[0]!;
   const checklist = setupChecklist(s, { neighborhoods: Number(c.n), hours: Number(c.h), products: Number(c.p) && !s.meta.demoData ? Number(c.p) : 0 });
   const missing = checklist.filter((i) => !i.done);
   const totalPay = d.byPayment.reduce((a, b) => a + Number(b.n), 0);

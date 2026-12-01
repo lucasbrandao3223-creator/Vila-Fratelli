@@ -20,7 +20,6 @@ export async function GET(req: Request) {
     return json({
       region: process.env.VERCEL_REGION ?? null,
       pooler: dbConfig.transactionPooler,
-      prepare: dbConfig.prepare,
       ssl: dbConfig.ssl,
       max: dbConfig.max,
       simple: await step(() => db.execute(sql`select 1`)),
