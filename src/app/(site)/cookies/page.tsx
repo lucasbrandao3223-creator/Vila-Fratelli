@@ -23,7 +23,7 @@ export default async function CookiesPage() {
     optional.push({ category: "Publicidade", name: "_fbp", who: "Meta (Facebook / Instagram)", purpose: "Mede o resultado de anúncios e permite mostrar anúncios da pizzaria.", duration: "Até 3 meses" });
 
   const table = (rows: (Row & { category?: string })[]) => (
-    <div className="mb-6 overflow-x-auto rounded-2xl border border-ink-200">
+    <div className="mb-6 overflow-x-auto rounded-2xl border border-ink-200" tabIndex={0} role="region" aria-label="Tabela de cookies (role para os lados se precisar)">
       <table className="w-full min-w-[34rem] text-left text-sm">
         <thead className="bg-cream-50 text-ink-900">
           <tr>
