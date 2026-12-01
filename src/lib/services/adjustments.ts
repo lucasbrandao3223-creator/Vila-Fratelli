@@ -1,5 +1,5 @@
 import "server-only";
-import { eq, sql } from "drizzle-orm";
+import { eq, isNull, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getSettings, saveSettings } from "./settings";
 import { getActiveNeighborhoods, getHours } from "./store";
@@ -13,6 +13,18 @@ import { groupHours } from "@/components/site/footer";
 export type Adjustment = { id: string; title: string; description: string; available: boolean; waitingFor?: string };
 
 import { normalizeDescription, normalizeIngredient, normalizeName } from "@/lib/text-normalize";
+import menu from "@/data/cardapio-vila-fratelli.json";
+
+// ───────── Fotos ilustrativas para os produtos importados sem foto ─────────
+const MENU_IMAGES = new Map((menu as { categories: { products: { slug: string; name: string; image?: string }[] }[] }).categories.flatMap((c) => c.products.filter((p) => p.image).map((p) => [p.slug, { image: p.image!, name: p.name }] as const)));
+
+async function productsWithoutPhoto() {
+  const rows = await db.select({ id: schema.products.id, slug: schema.products.slug, name: schema.products.name }).from(schema.products).where(isNull(schema.products.imageUrl));
+  return rows.flatMap((r) => {
+    const m = MENU_IMAGES.get(r.slug);
+    return m ? [{ id: r.id, imageUrl: m.image, imageAlt: r.name }] : [];
+  });
+}
 
 
 async function productsNeedingText() {
@@ -47,7 +59,7 @@ async function factualAbout(s: Settings) {
 }
 
 export async function listAdjustments(): Promise<Adjustment[]> {
-  const [s, hoods, hours, texts] = await Promise.all([getSettings(), getActiveNeighborhoods(), getHours(), productsNeedingText()]);
+  const [s, hoods, hours, texts, photos] = await Promise.all([getSettings(), getActiveNeighborhoods(), getHours(), productsNeedingText(), productsWithoutPhoto()]);
   const list: Adjustment[] = [];
   if (!s.ordering.schedulingEnabled && hours.length)
     list.push({ id: "scheduling", title: "Aceitar pedidos agendados", description: "Antes de abrir (ou depois de fechar), o cliente agenda o pedido para um horário de funcionamento em vez de não conseguir pedir.", available: true });
@@ -61,6 +73,8 @@ export async function listAdjustments(): Promise<Adjustment[]> {
     });
   if (!s.store.aboutText) list.push({ id: "about", title: "Escrever o texto “Sobre nós”", description: "Um texto curto só com informações reais já cadastradas (endereço, horário e o que há no cardápio). Você pode editar depois em Configurações → Loja.", available: true });
   if (texts.length) list.push({ id: "texts", title: `Padronizar os textos de ${texts.length} produtos`, description: "Troca “Molho De Tomate, Muçarela” por “Molho de tomate, muçarela” nas descrições e ingredientes (marcas como Catupiry e Nutella continuam com maiúscula).", available: true });
+  if (photos.length)
+    list.push({ id: "photos", title: `Colocar foto nos ${photos.length} produtos sem foto`, description: "Usa fotos ilustrativas (geradas por IA ou de banco de imagens gratuito) no lugar do ícone. Quando tiver a foto real de um item, é só trocar em Produtos.", available: true });
   return list;
 }
 
@@ -81,6 +95,12 @@ export async function applyAdjustments(ids: string[]) {
       const rows = await productsNeedingText();
       await db.transaction(async (tx) => {
         for (const r of rows) await tx.update(schema.products).set({ name: r.name, description: r.description, ingredients: r.ingredients, updatedAt: sql`now()` }).where(eq(schema.products.id, r.id));
+      });
+    }
+    if (id === "photos") {
+      const rows = await productsWithoutPhoto();
+      await db.transaction(async (tx) => {
+        for (const r of rows) await tx.update(schema.products).set({ imageUrl: r.imageUrl, imageAlt: r.imageAlt, updatedAt: sql`now()` }).where(eq(schema.products.id, r.id));
       });
     }
     done.push(a.title);

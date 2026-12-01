@@ -1230,7 +1230,8 @@
       "media": 9950,
       "broto": 9650
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g1-1.webp"
     },
     {
      "slug": "agua-na-boca",
@@ -1259,7 +1260,8 @@
       "media": 9850,
       "broto": 9050
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g4-1.webp"
     },
     {
      "slug": "aliche",
@@ -1309,7 +1311,8 @@
       "media": 9450,
       "broto": 8650
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g2-1.webp"
     },
     {
      "slug": "atum-especial",
@@ -1357,7 +1360,8 @@
       "media": 9750,
       "broto": 8950
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g1-2.webp"
     },
     {
      "slug": "berinjela-com-carne-moida",
@@ -1382,7 +1386,8 @@
       "media": 9450,
       "broto": 8650
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g2-2.webp"
     },
     {
      "slug": "brocolis",
@@ -1484,7 +1489,8 @@
       "media": 11000,
       "broto": 10200
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g1-3.webp"
     },
     {
      "slug": "calabresa-especial",
@@ -1610,7 +1616,8 @@
       "media": 9650,
       "broto": 9150
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g2-3.webp"
     },
     {
      "slug": "costela-especial",
@@ -1634,7 +1641,8 @@
       "media": 10050,
       "broto": 9550
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g2-3.webp"
     },
     {
      "slug": "costela-premium",
@@ -1659,7 +1667,8 @@
       "media": 10150,
       "broto": 9350
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g2-3.webp"
     },
     {
      "slug": "escarola",
@@ -1783,7 +1792,8 @@
       "media": 9550,
       "broto": 8750
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g2-4.webp"
     },
     {
      "slug": "frango-com-creme-de-milho",
@@ -1835,7 +1845,8 @@
       "media": 9450,
       "broto": 8950
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g2-4.webp"
     },
     {
      "slug": "fratelli",
@@ -1965,7 +1976,8 @@
       "media": 9450,
       "broto": 8650
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g1-4.webp"
     },
     {
      "slug": "mucarela",
@@ -2088,7 +2100,8 @@
       "media": 9550,
       "broto": 8750
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g3-1.webp"
     },
     {
      "slug": "peito-de-peru-especial",
@@ -2114,7 +2127,8 @@
       "media": 9750,
       "broto": 8950
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g3-1.webp"
     },
     {
      "slug": "pepperoni",
@@ -2163,7 +2177,8 @@
       "media": 9450,
       "broto": 8650
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g3-2.webp"
     },
     {
      "slug": "picanha-com-provolone",
@@ -2190,7 +2205,8 @@
       "media": 10350,
       "broto": 9550
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g3-3.webp"
     },
     {
      "slug": "portuguesa",
@@ -2349,7 +2365,8 @@
       "media": 10450,
       "broto": 9650
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g3-4.webp"
     },
     {
      "slug": "strogonoff-de-frango",
@@ -2374,7 +2391,8 @@
       "media": 9850,
       "broto": 9050
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g3-4.webp"
     },
     {
      "slug": "turbinada",
@@ -2500,7 +2518,8 @@
       "media": 8650,
       "broto": 8350
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g4-2.webp"
     },
     {
      "slug": "banana-com-leite-condensado",
@@ -2521,7 +2540,8 @@
       "media": 8650,
       "broto": 8350
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g4-2.webp"
     },
     {
      "slug": "nutella",
@@ -2542,7 +2562,8 @@
       "media": 9250,
       "broto": 7750
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g4-4.webp"
     },
     {
      "slug": "suflair",
@@ -2564,7 +2585,8 @@
       "media": 8650,
       "broto": 7150
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g4-4.webp"
     },
     {
      "slug": "bombom",
@@ -2586,7 +2608,8 @@
       "media": 8850,
       "broto": 8550
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g4-4.webp"
     },
     {
      "slug": "banana-nevada",
@@ -2607,7 +2630,8 @@
       "media": 9350,
       "broto": 7350
      },
-     "allowHalf": true
+     "allowHalf": true,
+     "image": "/images/cardapio/ilustrativas/ia-g4-3.webp"
     }
    ]
   },
@@ -2624,7 +2648,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 3290
+     "priceCents": 3290,
+     "image": "/images/cardapio/ilustrativas/foto-b40.webp"
     },
     {
      "slug": "torrada",
@@ -2633,7 +2658,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 600
+     "priceCents": 600,
+     "image": "/images/cardapio/ilustrativas/foto-d28.webp"
     },
     {
      "slug": "pao-na-faca",
@@ -2642,7 +2668,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 350
+     "priceCents": 350,
+     "image": "/images/cardapio/ilustrativas/foto-32.webp"
     }
    ]
   },
@@ -2662,7 +2689,8 @@
       "var-porcoes-arroz",
       "saches"
      ],
-     "priceCents": 1520
+     "priceCents": 1520,
+     "image": "/images/cardapio/ilustrativas/foto-33.webp"
     },
     {
      "slug": "batata-sorriso",
@@ -2674,7 +2702,8 @@
       "var-porcoes-batata-sorriso",
       "saches"
      ],
-     "priceCents": 2295
+     "priceCents": 2295,
+     "image": "/images/cardapio/ilustrativas/foto-02.webp"
     },
     {
      "slug": "calabresa-porcoes",
@@ -2686,7 +2715,8 @@
       "var-porcoes-calabresa",
       "saches"
      ],
-     "priceCents": 3015
+     "priceCents": 3015,
+     "image": "/images/cardapio/ilustrativas/foto-b45.webp"
     },
     {
      "slug": "feijao",
@@ -2698,7 +2728,8 @@
       "var-porcoes-feijao",
       "saches"
      ],
-     "priceCents": 1520
+     "priceCents": 1520,
+     "image": "/images/cardapio/ilustrativas/foto-d27.webp"
     },
     {
      "slug": "costelinha-com-mandioca",
@@ -2710,7 +2741,8 @@
       "var-porcoes-costelinha-com-mandioca",
       "saches"
      ],
-     "priceCents": 3735
+     "priceCents": 3735,
+     "image": "/images/cardapio/ilustrativas/foto-13.webp"
     },
     {
      "slug": "contra-filet",
@@ -2735,7 +2767,8 @@
       "var-porcoes-frango-gratinado",
       "saches"
      ],
-     "priceCents": 3495
+     "priceCents": 3495,
+     "image": "/images/cardapio/ilustrativas/foto-b10.webp"
     },
     {
      "slug": "fritas-com-cheddar-e-bacon",
@@ -2747,7 +2780,8 @@
       "var-porcoes-fritas-com-cheddar-e-bacon",
       "saches"
      ],
-     "priceCents": 3135
+     "priceCents": 3135,
+     "image": "/images/cardapio/ilustrativas/foto-01.webp"
     },
     {
      "slug": "fritas-gratinada",
@@ -2759,7 +2793,8 @@
       "var-porcoes-fritas-gratinada",
       "saches"
      ],
-     "priceCents": 2835
+     "priceCents": 2835,
+     "image": "/images/cardapio/ilustrativas/foto-01.webp"
     },
     {
      "slug": "filet-mignon-acebolado",
@@ -2771,7 +2806,8 @@
       "var-porcoes-filet-mignon-acebolado",
       "saches"
      ],
-     "priceCents": 4215
+     "priceCents": 4215,
+     "image": "/images/cardapio/ilustrativas/foto-b03.webp"
     },
     {
      "slug": "filet-mignon-catupiry",
@@ -2783,7 +2819,8 @@
       "var-porcoes-filet-mignon-catupiry",
       "saches"
      ],
-     "priceCents": 5295
+     "priceCents": 5295,
+     "image": "/images/cardapio/ilustrativas/foto-b30.webp"
     },
     {
      "slug": "gorgonzola",
@@ -2795,7 +2832,8 @@
       "var-porcoes-gorgonzola",
       "saches"
      ],
-     "priceCents": 2595
+     "priceCents": 2595,
+     "image": "/images/cardapio/ilustrativas/foto-b12.webp"
     },
     {
      "slug": "fritas-com-catupiry",
@@ -2807,7 +2845,8 @@
       "var-porcoes-fritas-com-catupiry",
       "saches"
      ],
-     "priceCents": 3010
+     "priceCents": 3010,
+     "image": "/images/cardapio/ilustrativas/foto-01.webp"
     },
     {
      "slug": "isca-de-frango",
@@ -2832,7 +2871,8 @@
       "var-porcoes-fritas",
       "saches"
      ],
-     "priceCents": 2295
+     "priceCents": 2295,
+     "image": "/images/cardapio/ilustrativas/ia-fritas.webp"
     },
     {
      "slug": "frango-a-passarinho",
@@ -2844,7 +2884,8 @@
       "var-porcoes-frango-a-passarinho",
       "saches"
      ],
-     "priceCents": 3495
+     "priceCents": 3495,
+     "image": "/images/cardapio/ilustrativas/foto-b08.webp"
     },
     {
      "slug": "isca-de-tilapia",
@@ -2856,7 +2897,8 @@
       "var-porcoes-isca-de-tilapia",
       "saches"
      ],
-     "priceCents": 3735
+     "priceCents": 3735,
+     "image": "/images/cardapio/ilustrativas/foto-b07.webp"
     },
     {
      "slug": "mandioca",
@@ -2868,7 +2910,8 @@
       "var-porcoes-mandioca",
       "saches"
      ],
-     "priceCents": 2475
+     "priceCents": 2475,
+     "image": "/images/cardapio/ilustrativas/foto-c39.webp"
     },
     {
      "slug": "picanha",
@@ -2880,7 +2923,8 @@
       "var-porcoes-picanha",
       "saches"
      ],
-     "priceCents": 5295
+     "priceCents": 5295,
+     "image": "/images/cardapio/ilustrativas/foto-b04.webp"
     },
     {
      "slug": "salame",
@@ -2892,7 +2936,8 @@
       "var-porcoes-salame",
       "saches"
      ],
-     "priceCents": 2895
+     "priceCents": 2895,
+     "image": "/images/cardapio/ilustrativas/foto-c26.webp"
     },
     {
      "slug": "polenta",
@@ -2904,7 +2949,8 @@
       "var-porcoes-polenta",
       "saches"
      ],
-     "priceCents": 2455
+     "priceCents": 2455,
+     "image": "/images/cardapio/ilustrativas/foto-c40.webp"
     }
    ]
   },
@@ -2929,7 +2975,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3340
+     "priceCents": 3340,
+     "image": "/images/cardapio/ilustrativas/foto-b45.webp"
     },
     {
      "slug": "calabresa-bacon",
@@ -2949,7 +2996,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3590
+     "priceCents": 3590,
+     "image": "/images/cardapio/ilustrativas/foto-b45.webp"
     },
     {
      "slug": "calabresa-egg",
@@ -2969,7 +3017,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3440
+     "priceCents": 3440,
+     "image": "/images/cardapio/ilustrativas/foto-b45.webp"
     },
     {
      "slug": "calabresa-especial-lanches",
@@ -2990,7 +3039,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3740
+     "priceCents": 3740,
+     "image": "/images/cardapio/ilustrativas/foto-b45.webp"
     },
     {
      "slug": "calabresa-salada",
@@ -3009,7 +3059,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3390
+     "priceCents": 3390,
+     "image": "/images/cardapio/ilustrativas/foto-b45.webp"
     },
     {
      "slug": "carne-seca-especial",
@@ -3030,7 +3081,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4090
+     "priceCents": 4090,
+     "image": "/images/cardapio/ilustrativas/foto-35.webp"
     },
     {
      "slug": "costela-na-baguete",
@@ -3048,7 +3100,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4290
+     "priceCents": 4290,
+     "image": "/images/cardapio/ilustrativas/foto-35.webp"
     },
     {
      "slug": "churrasco-bacon",
@@ -3068,7 +3121,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4290
+     "priceCents": 4290,
+     "image": "/images/cardapio/ilustrativas/foto-36.webp"
     },
     {
      "slug": "churrasco-egg",
@@ -3088,7 +3142,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3840
+     "priceCents": 3840,
+     "image": "/images/cardapio/ilustrativas/foto-36.webp"
     },
     {
      "slug": "churrasco-especial",
@@ -3109,7 +3164,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4790
+     "priceCents": 4790,
+     "image": "/images/cardapio/ilustrativas/foto-36.webp"
     },
     {
      "slug": "churrasco-salada",
@@ -3128,7 +3184,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4540
+     "priceCents": 4540,
+     "image": "/images/cardapio/ilustrativas/foto-36.webp"
     },
     {
      "slug": "frango-bacon",
@@ -3148,7 +3205,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3890
+     "priceCents": 3890,
+     "image": "/images/cardapio/ilustrativas/foto-b44.webp"
     },
     {
      "slug": "frango-egg",
@@ -3168,7 +3226,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3490
+     "priceCents": 3490,
+     "image": "/images/cardapio/ilustrativas/foto-b44.webp"
     },
     {
      "slug": "frango-especial-lanches",
@@ -3189,7 +3248,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4390
+     "priceCents": 4390,
+     "image": "/images/cardapio/ilustrativas/foto-b44.webp"
     },
     {
      "slug": "frango-salada",
@@ -3208,7 +3268,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4090
+     "priceCents": 4090,
+     "image": "/images/cardapio/ilustrativas/foto-b44.webp"
     },
     {
      "slug": "mignon-i",
@@ -3229,7 +3290,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4590
+     "priceCents": 4590,
+     "image": "/images/cardapio/ilustrativas/foto-35.webp"
     },
     {
      "slug": "mignon-ii",
@@ -3247,7 +3309,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4790
+     "priceCents": 4790,
+     "image": "/images/cardapio/ilustrativas/foto-35.webp"
     },
     {
      "slug": "x-bacon",
@@ -3267,7 +3330,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3740
+     "priceCents": 3740,
+     "image": "/images/cardapio/ilustrativas/foto-b46.webp"
     },
     {
      "slug": "x-burger",
@@ -3284,7 +3348,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3040
+     "priceCents": 3040,
+     "image": "/images/cardapio/ilustrativas/foto-b47.webp"
     },
     {
      "slug": "x-egg",
@@ -3304,7 +3369,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3240
+     "priceCents": 3240,
+     "image": "/images/cardapio/ilustrativas/foto-c35.webp"
     },
     {
      "slug": "x-salada",
@@ -3323,7 +3389,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 3140
+     "priceCents": 3140,
+     "image": "/images/cardapio/ilustrativas/foto-05.webp"
     },
     {
      "slug": "x-tudo",
@@ -3344,7 +3411,8 @@
       "saches",
       "fritas-lanche"
      ],
-     "priceCents": 4090
+     "priceCents": 4090,
+     "image": "/images/cardapio/ilustrativas/foto-b49.webp"
     },
     {
      "slug": "kids",
@@ -3361,7 +3429,8 @@
       "pao",
       "saches"
      ],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-b48.webp"
     },
     {
      "slug": "kids-sorriso",
@@ -3378,7 +3447,8 @@
       "pao",
       "saches"
      ],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-b48.webp"
     }
    ]
   },
@@ -3398,7 +3468,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 4890
+     "priceCents": 4890,
+     "image": "/images/cardapio/ilustrativas/foto-b51.webp"
     },
     {
      "slug": "picanha-pratos-individuais",
@@ -3410,7 +3481,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 5690
+     "priceCents": 5690,
+     "image": "/images/cardapio/ilustrativas/foto-12.webp"
     },
     {
      "slug": "frango-pratos-individuais",
@@ -3422,7 +3494,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 4390
+     "priceCents": 4390,
+     "image": "/images/cardapio/ilustrativas/foto-c18.webp"
     },
     {
      "slug": "frango-com-legumes-na-manteiga",
@@ -3434,7 +3507,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 3990
+     "priceCents": 3990,
+     "image": "/images/cardapio/ilustrativas/foto-15.webp"
     },
     {
      "slug": "parmegiana-de-filet-mignon",
@@ -3446,7 +3520,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 4990
+     "priceCents": 4990,
+     "image": "/images/cardapio/ilustrativas/foto-16.webp"
     },
     {
      "slug": "parmegiana-de-frango",
@@ -3458,7 +3533,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 4390
+     "priceCents": 4390,
+     "image": "/images/cardapio/ilustrativas/foto-16.webp"
     },
     {
      "slug": "frango-kids",
@@ -3470,7 +3546,8 @@
       "adicionais-kids",
       "acompanhamento-kids"
      ],
-     "priceCents": 2690
+     "priceCents": 2690,
+     "image": "/images/cardapio/ilustrativas/foto-c18.webp"
     },
     {
      "slug": "contra-filet-kids",
@@ -3482,7 +3559,8 @@
       "adicionais-kids",
       "acompanhamento-kids"
      ],
-     "priceCents": 2890
+     "priceCents": 2890,
+     "image": "/images/cardapio/ilustrativas/foto-b51.webp"
     }
    ]
   },
@@ -3502,7 +3580,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 10890
+     "priceCents": 10890,
+     "image": "/images/cardapio/ilustrativas/foto-b05.webp"
     },
     {
      "slug": "escondidinho-de-camarao",
@@ -3514,7 +3593,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 9150
+     "priceCents": 9150,
+     "image": "/images/cardapio/ilustrativas/foto-d09.webp"
     },
     {
      "slug": "escondidinho-de-carne-seca",
@@ -3526,7 +3606,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 6190
+     "priceCents": 6190,
+     "image": "/images/cardapio/ilustrativas/foto-d09.webp"
     },
     {
      "slug": "escondidinho-de-filet-mignon",
@@ -3538,7 +3619,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 7690
+     "priceCents": 7690,
+     "image": "/images/cardapio/ilustrativas/foto-d09.webp"
     },
     {
      "slug": "escondidinho-de-frango",
@@ -3550,7 +3632,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 6190
+     "priceCents": 6190,
+     "image": "/images/cardapio/ilustrativas/foto-d09.webp"
     },
     {
      "slug": "filet-de-frango-2-pessoas",
@@ -3562,7 +3645,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 9690
+     "priceCents": 9690,
+     "image": "/images/cardapio/ilustrativas/foto-c18.webp"
     },
     {
      "slug": "lasanha-a-bolonhesa",
@@ -3574,7 +3658,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 6690
+     "priceCents": 6690,
+     "image": "/images/cardapio/ilustrativas/foto-17.webp"
     },
     {
      "slug": "parmegiana-de-filet-de-frango-2-pessoas",
@@ -3586,7 +3671,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 10800
+     "priceCents": 10800,
+     "image": "/images/cardapio/ilustrativas/foto-16.webp"
     },
     {
      "slug": "parmegiana-de-filet-mignon-2-pessoas",
@@ -3598,7 +3684,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 12500
+     "priceCents": 12500,
+     "image": "/images/cardapio/ilustrativas/foto-16.webp"
     },
     {
      "slug": "picanha-2-pessoas",
@@ -3610,7 +3697,8 @@
       "adicionais-pratos",
       "feijao"
      ],
-     "priceCents": 12500
+     "priceCents": 12500,
+     "image": "/images/cardapio/ilustrativas/foto-12.webp"
     }
    ]
   },
@@ -3629,7 +3717,8 @@
      "groups": [
       "adicionais-pratos"
      ],
-     "priceCents": 3600
+     "priceCents": 3600,
+     "image": "/images/cardapio/ilustrativas/foto-08.webp"
     },
     {
      "slug": "salada-fratelli",
@@ -3640,7 +3729,8 @@
      "groups": [
       "adicionais-pratos"
      ],
-     "priceCents": 2780
+     "priceCents": 2780,
+     "image": "/images/cardapio/ilustrativas/foto-b32.webp"
     },
     {
      "slug": "salada-mix",
@@ -3651,7 +3741,8 @@
      "groups": [
       "adicionais-pratos"
      ],
-     "priceCents": 2890
+     "priceCents": 2890,
+     "image": "/images/cardapio/ilustrativas/foto-b34.webp"
     },
     {
      "slug": "salada-vila",
@@ -3662,7 +3753,8 @@
      "groups": [
       "adicionais-pratos"
      ],
-     "priceCents": 2780
+     "priceCents": 2780,
+     "image": "/images/cardapio/ilustrativas/foto-c19.webp"
     }
    ]
   },
@@ -3681,7 +3773,8 @@
      "groups": [
       "adicionais-caldos"
      ],
-     "priceCents": 3690
+     "priceCents": 3690,
+     "image": "/images/cardapio/ilustrativas/foto-c21.webp"
     },
     {
      "slug": "caldo-de-feijao",
@@ -3692,7 +3785,8 @@
      "groups": [
       "adicionais-caldos"
      ],
-     "priceCents": 3690
+     "priceCents": 3690,
+     "image": "/images/cardapio/ilustrativas/foto-d27.webp"
     },
     {
      "slug": "caldo-humor-do-chef",
@@ -3703,7 +3797,8 @@
      "groups": [
       "adicionais-caldos"
      ],
-     "priceCents": 3690
+     "priceCents": 3690,
+     "image": "/images/cardapio/ilustrativas/foto-c23.webp"
     },
     {
      "slug": "caldo-de-kenga",
@@ -3714,7 +3809,8 @@
      "groups": [
       "adicionais-caldos"
      ],
-     "priceCents": 3690
+     "priceCents": 3690,
+     "image": "/images/cardapio/ilustrativas/foto-c22.webp"
     },
     {
      "slug": "caldo-de-mocoto",
@@ -3725,7 +3821,8 @@
      "groups": [
       "adicionais-caldos"
      ],
-     "priceCents": 3690
+     "priceCents": 3690,
+     "image": "/images/cardapio/ilustrativas/foto-c20.webp"
     },
     {
      "slug": "canja",
@@ -3736,7 +3833,8 @@
      "groups": [
       "adicionais-caldos"
      ],
-     "priceCents": 3690
+     "priceCents": 3690,
+     "image": "/images/cardapio/ilustrativas/foto-11.webp"
     }
    ]
   },
@@ -3811,7 +3909,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 250
+     "priceCents": 250,
+     "image": "/images/cardapio/ilustrativas/foto-b37.webp"
     },
     {
      "slug": "batom",
@@ -3820,7 +3919,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 300
+     "priceCents": 300,
+     "image": "/images/cardapio/ilustrativas/foto-b36.webp"
     },
     {
      "slug": "suflair-doces-e-chocolates",
@@ -3829,7 +3929,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 900
+     "priceCents": 900,
+     "image": "/images/cardapio/ilustrativas/foto-30.webp"
     },
     {
      "slug": "5-stars",
@@ -3838,7 +3939,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 550
+     "priceCents": 550,
+     "image": "/images/cardapio/ilustrativas/foto-d26.webp"
     },
     {
      "slug": "kit-kat",
@@ -3847,7 +3949,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 650
+     "priceCents": 650,
+     "image": "/images/cardapio/ilustrativas/foto-d26.webp"
     },
     {
      "slug": "trident",
@@ -3856,7 +3959,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 350
+     "priceCents": 350,
+     "image": "/images/cardapio/ilustrativas/foto-d26.webp"
     },
     {
      "slug": "trento",
@@ -3865,7 +3969,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 400
+     "priceCents": 400,
+     "image": "/images/cardapio/ilustrativas/foto-d26.webp"
     },
     {
      "slug": "laka",
@@ -3874,7 +3979,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 400
+     "priceCents": 400,
+     "image": "/images/cardapio/ilustrativas/foto-c36.webp"
     },
     {
      "slug": "diamante-negro",
@@ -3883,7 +3989,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 400
+     "priceCents": 400,
+     "image": "/images/cardapio/ilustrativas/foto-30.webp"
     }
    ]
   },
@@ -3996,7 +4103,8 @@
      "groups": [
       "var-sucos-laracreme-laranja-sorvete"
      ],
-     "priceCents": 1740
+     "priceCents": 1740,
+     "image": "/images/cardapio/ilustrativas/foto-c50.webp"
     },
     {
      "slug": "laranja",
@@ -4183,7 +4291,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 750
+     "priceCents": 750,
+     "image": "/images/cardapio/ilustrativas/foto-25.webp"
     },
     {
      "slug": "coca-cola-zero-lata",
@@ -4192,7 +4301,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 700
+     "priceCents": 700,
+     "image": "/images/cardapio/ilustrativas/foto-c17.webp"
     },
     {
      "slug": "fanta-laranja-lata",
@@ -4201,7 +4311,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 700
+     "priceCents": 700,
+     "image": "/images/cardapio/ilustrativas/foto-c15.webp"
     },
     {
      "slug": "fanta-uva-lata",
@@ -4210,7 +4321,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 700
+     "priceCents": 700,
+     "image": "/images/cardapio/ilustrativas/foto-c17.webp"
     },
     {
      "slug": "guarana-antarctica-lata",
@@ -4219,7 +4331,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 700
+     "priceCents": 700,
+     "image": "/images/cardapio/ilustrativas/foto-c17.webp"
     },
     {
      "slug": "guarana-zero-lata",
@@ -4228,7 +4341,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 700
+     "priceCents": 700,
+     "image": "/images/cardapio/ilustrativas/foto-c17.webp"
     },
     {
      "slug": "sprite-lata",
@@ -4237,7 +4351,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 700
+     "priceCents": 700,
+     "image": "/images/cardapio/ilustrativas/foto-27.webp"
     },
     {
      "slug": "citrus",
@@ -4246,7 +4361,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 700
+     "priceCents": 700,
+     "image": "/images/cardapio/ilustrativas/foto-c17.webp"
     },
     {
      "slug": "h2oh-limao-pet",
@@ -4255,7 +4371,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 800
+     "priceCents": 800,
+     "image": "/images/cardapio/ilustrativas/foto-c09.webp"
     },
     {
      "slug": "h2o-limoneto",
@@ -4264,7 +4381,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 800
+     "priceCents": 800,
+     "image": "/images/cardapio/ilustrativas/foto-c09.webp"
     },
     {
      "slug": "tonica-lata",
@@ -4273,7 +4391,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 700
+     "priceCents": 700,
+     "image": "/images/cardapio/ilustrativas/foto-c17.webp"
     },
     {
      "slug": "coca-cola-2-litros",
@@ -4322,7 +4441,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 400
+     "priceCents": 400,
+     "image": "/images/cardapio/ilustrativas/foto-29.webp"
     },
     {
      "slug": "agua-s-gas",
@@ -4331,7 +4451,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 400
+     "priceCents": 400,
+     "image": "/images/cardapio/ilustrativas/foto-29.webp"
     },
     {
      "slug": "energetico",
@@ -4340,7 +4461,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1290
+     "priceCents": 1290,
+     "image": "/images/cardapio/ilustrativas/foto-38.webp"
     }
    ]
   },
@@ -4713,7 +4835,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-b18.webp"
     },
     {
      "slug": "caipiroska-com-limao",
@@ -4722,7 +4845,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-b22.webp"
     },
     {
      "slug": "caipiroska-com-kiwi",
@@ -4731,7 +4855,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-d01.webp"
     },
     {
      "slug": "caipiroska-com-manga-e-pimenta",
@@ -4740,7 +4865,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-b15.webp"
     },
     {
      "slug": "saquerita-de-limao",
@@ -4749,7 +4875,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-18.webp"
     },
     {
      "slug": "saquerita-de-morango",
@@ -4758,7 +4885,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-b28.webp"
     },
     {
      "slug": "saquerita-de-maracuja",
@@ -4767,7 +4895,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-20.webp"
     },
     {
      "slug": "saquerita-de-abacaxi",
@@ -4776,7 +4905,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-c04.webp"
     },
     {
      "slug": "saquerita-de-kiwi",
@@ -4785,7 +4915,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-d01.webp"
     },
     {
      "slug": "saquerita-de-frutas-verm",
@@ -4794,7 +4925,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-c03.webp"
     },
     {
      "slug": "saquerita-de-manga-c-p",
@@ -4803,7 +4935,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2990
+     "priceCents": 2990,
+     "image": "/images/cardapio/ilustrativas/foto-b15.webp"
     },
     {
      "slug": "caipirinha-de-vinho",
@@ -4822,7 +4955,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2890
+     "priceCents": 2890,
+     "image": "/images/cardapio/ilustrativas/foto-b25.webp"
     },
     {
      "slug": "batida-de-coco",
@@ -4831,7 +4965,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2590
+     "priceCents": 2590,
+     "image": "/images/cardapio/ilustrativas/foto-b25.webp"
     },
     {
      "slug": "batida-de-maracuja",
@@ -4840,7 +4975,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2590
+     "priceCents": 2590,
+     "image": "/images/cardapio/ilustrativas/foto-20.webp"
     },
     {
      "slug": "batida-de-morango",
@@ -4849,7 +4985,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2590
+     "priceCents": 2590,
+     "image": "/images/cardapio/ilustrativas/foto-c14.webp"
     },
     {
      "slug": "batida-de-morango-com-vinho",
@@ -4858,7 +4995,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2590
+     "priceCents": 2590,
+     "image": "/images/cardapio/ilustrativas/foto-c14.webp"
     },
     {
      "slug": "coquetel-de-morango-ou-maracuja",
@@ -4867,7 +5005,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2890
+     "priceCents": 2890,
+     "image": "/images/cardapio/ilustrativas/foto-b17.webp"
     },
     {
      "slug": "meia-de-seda",
@@ -4876,7 +5015,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2590
+     "priceCents": 2590,
+     "image": "/images/cardapio/ilustrativas/foto-b25.webp"
     },
     {
      "slug": "cuba-libre",
@@ -4885,7 +5025,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2590
+     "priceCents": 2590,
+     "image": "/images/cardapio/ilustrativas/foto-c13.webp"
     },
     {
      "slug": "dry-martini",
@@ -4894,7 +5035,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2290
+     "priceCents": 2290,
+     "image": "/images/cardapio/ilustrativas/foto-c43.webp"
     },
     {
      "slug": "espanhola",
@@ -4903,7 +5045,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2890
+     "priceCents": 2890,
+     "image": "/images/cardapio/ilustrativas/foto-b16.webp"
     },
     {
      "slug": "gin-tonica",
@@ -4912,7 +5055,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 3090
+     "priceCents": 3090,
+     "image": "/images/cardapio/ilustrativas/foto-b21.webp"
     },
     {
      "slug": "gin-tropical",
@@ -4921,7 +5065,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 3090
+     "priceCents": 3090,
+     "image": "/images/cardapio/ilustrativas/foto-b15.webp"
     },
     {
      "slug": "margarita",
@@ -4930,7 +5075,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2590
+     "priceCents": 2590,
+     "image": "/images/cardapio/ilustrativas/foto-19.webp"
     },
     {
      "slug": "mocktail-drink",
@@ -4939,7 +5085,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2890
+     "priceCents": 2890,
+     "image": "/images/cardapio/ilustrativas/foto-c01.webp"
     },
     {
      "slug": "mojito",
@@ -4948,7 +5095,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 3090
+     "priceCents": 3090,
+     "image": "/images/cardapio/ilustrativas/foto-18.webp"
     },
     {
      "slug": "pina-colada",
@@ -4957,7 +5105,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 3090
+     "priceCents": 3090,
+     "image": "/images/cardapio/ilustrativas/foto-b25.webp"
     },
     {
      "slug": "sex-on-the-beach",
@@ -4966,7 +5115,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 3090
+     "priceCents": 3090,
+     "image": "/images/cardapio/ilustrativas/foto-c04.webp"
     },
     {
      "slug": "smirnoff-ice",
@@ -4975,7 +5125,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1290
+     "priceCents": 1290,
+     "image": "/images/cardapio/ilustrativas/foto-d01.webp"
     }
    ]
   },
@@ -4992,7 +5143,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 800
+     "priceCents": 800,
+     "image": "/images/cardapio/ilustrativas/foto-21.webp"
     },
     {
      "slug": "cachaca-nega-fulo",
@@ -5011,7 +5163,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1390
+     "priceCents": 1390,
+     "image": "/images/cardapio/ilustrativas/foto-21.webp"
     },
     {
      "slug": "cachaca-boazinha",
@@ -5020,7 +5173,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1290
+     "priceCents": 1290,
+     "image": "/images/cardapio/ilustrativas/foto-21.webp"
     },
     {
      "slug": "conhaque-domecq",
@@ -5029,7 +5183,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1000
+     "priceCents": 1000,
+     "image": "/images/cardapio/ilustrativas/foto-21.webp"
     },
     {
      "slug": "gin",
@@ -5038,7 +5193,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1590
+     "priceCents": 1590,
+     "image": "/images/cardapio/ilustrativas/foto-b21.webp"
     },
     {
      "slug": "martini",
@@ -5047,7 +5203,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1690
+     "priceCents": 1690,
+     "image": "/images/cardapio/ilustrativas/foto-c43.webp"
     },
     {
      "slug": "rum-bacardi",
@@ -5056,7 +5213,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1800
+     "priceCents": 1800,
+     "image": "/images/cardapio/ilustrativas/foto-21.webp"
     },
     {
      "slug": "saque",
@@ -5065,7 +5223,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1990
+     "priceCents": 1990,
+     "image": "/images/cardapio/ilustrativas/foto-b21.webp"
     },
     {
      "slug": "steinhaeger",
@@ -5074,7 +5233,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1100
+     "priceCents": 1100,
+     "image": "/images/cardapio/ilustrativas/foto-b21.webp"
     },
     {
      "slug": "vinho-taca",
@@ -5093,7 +5253,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1800
+     "priceCents": 1800,
+     "image": "/images/cardapio/ilustrativas/foto-b26.webp"
     },
     {
      "slug": "vodka-absolut",
@@ -5102,7 +5263,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1590
+     "priceCents": 1590,
+     "image": "/images/cardapio/ilustrativas/foto-b21.webp"
     },
     {
      "slug": "vodka-smirnoff",
@@ -5111,7 +5273,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1290
+     "priceCents": 1290,
+     "image": "/images/cardapio/ilustrativas/foto-b21.webp"
     },
     {
      "slug": "vodka-wyborowa",
@@ -5120,7 +5283,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1990
+     "priceCents": 1990,
+     "image": "/images/cardapio/ilustrativas/foto-b21.webp"
     },
     {
      "slug": "whisky-black-label",
@@ -5129,7 +5293,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 2880
+     "priceCents": 2880,
+     "image": "/images/cardapio/ilustrativas/foto-24.webp"
     },
     {
      "slug": "whisky-jack-daniel-s",
@@ -5138,7 +5303,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1990
+     "priceCents": 1990,
+     "image": "/images/cardapio/ilustrativas/foto-23.webp"
     },
     {
      "slug": "whisky-red-label",
@@ -5147,7 +5313,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1990
+     "priceCents": 1990,
+     "image": "/images/cardapio/ilustrativas/foto-b19.webp"
     },
     {
      "slug": "campari",
@@ -5156,7 +5323,8 @@
      "ingredients": [],
      "type": "simple",
      "groups": [],
-     "priceCents": 1490
+     "priceCents": 1490,
+     "image": "/images/cardapio/ilustrativas/foto-c07.webp"
     },
     {
      "slug": "amarula",
