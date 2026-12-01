@@ -187,3 +187,45 @@ test("bairros: cadastro em lista no painel e cliente digita o bairro no carrinho
   await bairro.press("Enter");
   await expect(page.getByText("Taxa de entrega: R$ 15,00 · 40–60 min")).toBeVisible();
 });
+
+test("cozinha: quadro com pedidos, avançar etapa e comanda para impressora térmica", async ({ page, browser }) => {
+  // novo pedido de retirada
+  await page.goto("/cardapio");
+  await page.getByRole("button", { name: "Adicionar Suco de laranja 500 ml ao carrinho" }).click();
+  await page.goto("/carrinho");
+  await page.getByRole("radio", { name: "Retirada" }).click();
+  await page.getByRole("link", { name: "Finalizar pedido" }).click();
+  await page.getByLabel("Nome completo").fill("Cliente Cozinha");
+  await page.getByLabel("Telefone / WhatsApp").fill("11987650099");
+  await page.getByRole("radio", { name: /Dinheiro/ }).check();
+  await page.getByRole("button", { name: /Confirmar pedido/ }).click();
+  await expect(page).toHaveURL(/\/pedido\//);
+  const number = (await page.getByRole("heading", { level: 1 }).textContent())!.match(/#(\d+)/)![1]!;
+
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin/cozinha");
+  const novos = admin.getByRole("region", { name: "Novos" });
+  const card = novos.locator("article", { hasText: `#${number}` });
+  await expect(card).toContainText("Suco de laranja");
+  await card.getByRole("button", { name: "→ Pedido confirmado" }).click();
+  await expect(admin.getByText("Status atualizado.")).toBeVisible();
+  await expect(admin.getByRole("region", { name: "Em preparo" }).locator("article", { hasText: `#${number}` })).toBeVisible();
+
+  const href = await admin.getByRole("link", { name: `Imprimir comanda do pedido ${number}` }).getAttribute("href");
+  await admin.goto(href!.replace("&auto=1", ""));
+  await expect(admin.getByText(`PEDIDO #${number}`)).toBeVisible();
+  await expect(admin.getByText("Via da cozinha")).toBeVisible();
+  await expect(admin.getByText("TOTAL", { exact: true })).toHaveCount(0); // via da cozinha sem valores
+  await admin.goto(href!.replace("?via=cozinha&auto=1", ""));
+  await expect(admin.getByText("TOTAL", { exact: true })).toBeVisible();
+});
+
+test("página de áreas de entrega", async ({ page }) => {
+  await page.goto("/entrega");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByText("Jardim Teste Amanda")).toBeVisible();
+  await page.getByRole("combobox", { name: "Entregamos no seu bairro?" }).fill("rosolem");
+  await page.getByRole("option", { name: /Rosolém Teste/ }).click();
+  await expect(page.getByText("Taxa de entrega: R$ 15,00 · 40–60 min")).toBeVisible();
+});

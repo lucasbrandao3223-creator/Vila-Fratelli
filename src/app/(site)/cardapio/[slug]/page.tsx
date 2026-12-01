@@ -39,8 +39,8 @@ export default async function ProductPage({ params }: Props) {
   const fav = user ? await isFavorite(user.id, product.id) : false;
 
   const recommended = catalog.products
-    .filter((p) => p.id !== product.id && (product.type === "simple" ? p.type === "pizza" : p.categorySlug === "bebidas" || p.categoryId === product.categoryId))
-    .sort((a, b) => Number(b.categorySlug === "bebidas") - Number(a.categorySlug === "bebidas") || b.popularity - a.popularity)
+    .filter((p) => p.id !== product.id && (product.type === "simple" ? p.type === "pizza" : /refrigerante|bebida|suco/.test(p.categorySlug) || p.categoryId === product.categoryId))
+    .sort((a, b) => Number(/refrigerante|bebida/.test(b.categorySlug)) - Number(/refrigerante|bebida/.test(a.categorySlug)) || Number(!!b.imageUrl) - Number(!!a.imageUrl) || b.popularity - a.popularity)
     .slice(0, 4);
 
   const ld = {
@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
             {product.imageUrl ? (
               <Image src={product.imageUrl} alt={product.imageAlt ?? product.name} fill priority sizes="(min-width:1024px) 30rem, 92vw" className="object-cover" />
             ) : (
-              <PizzaPlaceholder name={product.name} sweet={product.categorySlug.includes("doce")} />
+              <PizzaPlaceholder name={product.name} sweet={product.categorySlug.includes("doce")} category={product.type === "pizza" ? "pizza" : product.categorySlug} />
             )}
             <div className="absolute top-4 right-4">
               <FavoriteButton productId={product.id} initial={fav} loggedIn={!!user} />

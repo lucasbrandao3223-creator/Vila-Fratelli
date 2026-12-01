@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
-import { ChevronLeft, MessageCircle, Phone, MapPin, Store } from "lucide-react";
+import { ChevronLeft, MessageCircle, Phone, MapPin, Store, Printer } from "lucide-react";
 import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
@@ -54,6 +54,12 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
         actions={
           <div className="flex items-center gap-2 print:hidden">
             <OrderStatusBadge status={order.status} label={STATUS_LABELS[order.status]} />
+            <a href={`/admin/comanda/${order.id}?auto=1`} target="_blank" rel="noopener" className={buttonClass("secondary", "sm")}>
+              <Printer className="size-4" /> Comanda
+            </a>
+            <a href={`/admin/comanda/${order.id}?via=cozinha&auto=1`} target="_blank" rel="noopener" className={buttonClass("ghost", "sm")}>
+              Via da cozinha
+            </a>
             <PrintButton />
           </div>
         }

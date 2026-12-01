@@ -16,7 +16,7 @@ export function ProductCard({ p, priority, className, showCategory }: { p: MenuP
         {p.imageUrl ? (
           <Image src={p.imageUrl} alt="" fill sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 92vw" priority={priority} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         ) : (
-          <PizzaPlaceholder name={p.name} sweet={p.categorySlug.includes("doce")} />
+          <PizzaPlaceholder name={p.name} sweet={p.categorySlug.includes("doce")} category={p.type === "pizza" ? "pizza" : p.categorySlug} />
         )}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {onSale && <Badge tone="red" className="bg-rosso-500 text-white ring-0">Promoção</Badge>}

@@ -24,7 +24,6 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: { card: "summary_large_image", title, description, images: ["/images/og-default.jpg"] },
     verification: s.analytics.googleSiteVerification ? { google: s.analytics.googleSiteVerification } : undefined,
     formatDetection: { telephone: false },
-    icons: { icon: "/icon.svg" },
   };
 }
 

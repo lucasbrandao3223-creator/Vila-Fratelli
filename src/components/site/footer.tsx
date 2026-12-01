@@ -57,6 +57,7 @@ export async function SiteFooter() {
               ["/sobre", "Sobre nós"],
               ["/avaliacoes", "Avaliações"],
               ["/contato", "Contato"],
+              ["/entrega", "Áreas de entrega"],
               ["/acompanhar", "Acompanhar pedido"],
               ["/conta", "Minha conta"],
             ].map(([href, label]) => (

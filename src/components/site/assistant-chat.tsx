@@ -166,7 +166,7 @@ export function AssistantChat() {
         >
           <div className="flex items-center gap-3 border-b border-ink-200/70 bg-cream-50 px-4 py-3">
             <span className="grid size-10 place-items-center rounded-full bg-paper text-rosso-500 ring-1 ring-ink-200">
-              <LogoMark className="h-6" />
+              <LogoMark className="h-9 w-9" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-display text-base font-semibold text-ink-900">Assistente Vila Fratelli</p>

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, Boxes, ClipboardList, Cog, Gift, MapPinned, Menu, MessageSquareQuote, Percent, ScrollText, ShieldCheck, Ticket, Users, X, ExternalLink, LayoutList } from "lucide-react";
+import { ChefHat, BarChart3, Boxes, ClipboardList, Cog, Gift, MapPinned, Menu, MessageSquareQuote, Percent, ScrollText, ShieldCheck, Ticket, Users, X, ExternalLink, LayoutList } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import type { Permission } from "@/lib/auth/permissions";
@@ -10,6 +10,7 @@ import type { Permission } from "@/lib/auth/permissions";
 const NAV: { href: string; label: string; icon: typeof BarChart3; perm: Permission; group: string }[] = [
   { href: "/admin", label: "Dashboard", icon: BarChart3, perm: "dashboard", group: "Operação" },
   { href: "/admin/pedidos", label: "Pedidos", icon: ClipboardList, perm: "orders", group: "Operação" },
+  { href: "/admin/cozinha", label: "Cozinha", icon: ChefHat, perm: "orders", group: "Operação" },
   { href: "/admin/clientes", label: "Clientes", icon: Users, perm: "customers", group: "Operação" },
   { href: "/admin/avaliacoes", label: "Avaliações", icon: MessageSquareQuote, perm: "reviews", group: "Operação" },
   { href: "/admin/produtos", label: "Produtos", icon: Boxes, perm: "catalog", group: "Cardápio" },

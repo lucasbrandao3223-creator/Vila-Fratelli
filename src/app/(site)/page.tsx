@@ -7,6 +7,7 @@ import { getHours, getStoreStatus } from "@/lib/services/store";
 import { getApprovedReviews, getReviewStats } from "@/lib/services/reviews";
 import { ProductCard } from "@/components/site/product-card";
 import { StoreStatusPill } from "@/components/site/store-status";
+import { PizzaPlaceholder } from "@/components/site/pizza-placeholder";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading, Stars, Badge } from "@/components/ui/misc";
@@ -30,7 +31,12 @@ export default async function HomePage() {
     .filter((p) => (hasSales ? p.soldCount > 0 : p.featured))
     .sort((a, b) => (hasSales ? b.soldCount - a.soldCount : a.name.localeCompare(b.name)))
     .slice(0, 4);
-  const bestList = best.length ? best : catalog.products.slice(0, 4);
+  // Sem vendas e sem destaques marcados: uma seleção de sabores clássicos que tenham foto
+  const CLASSICS = ["calabresa", "marguerita", "margherita", "portuguesa", "frango com catupiry", "mucarela", "mussarela", "5 queijos", "quatro queijos"];
+  const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const withPhoto = catalog.products.filter((p) => p.imageUrl && p.type === "pizza");
+  const curated = [...withPhoto.filter((p) => CLASSICS.includes(norm(p.name))).sort((a, b) => CLASSICS.indexOf(norm(a.name)) - CLASSICS.indexOf(norm(b.name))), ...withPhoto];
+  const bestList = best.length ? best : [...new Map(curated.map((p) => [p.id, p])).values()].slice(0, 4).concat(withPhoto.length ? [] : catalog.products.slice(0, 4));
   const promos = catalog.activePromotions.filter((p) => p.showOnHome).slice(0, 3);
   const catImage = (catId: string) => catalog.products.find((p) => p.categoryId === catId && p.imageUrl)?.imageUrl ?? null;
   const today = WEEKDAYS_SHORT[new Date().getDay()];
@@ -155,7 +161,7 @@ export default async function HomePage() {
                         {img ? (
                           <Image src={img} alt="" fill sizes="(min-width:1024px) 220px, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                         ) : (
-                          <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_30%,var(--color-cream-100),var(--color-cream-300))] font-display text-5xl text-rosso-500/80">{c.name[0]}</div>
+                          <PizzaPlaceholder name={c.name} category={c.kind === "pizza" ? "pizza" : c.slug} sweet={c.slug.includes("doce")} />
                         )}
                       </div>
                       <h3 className="mt-4 text-lg font-semibold text-ink-900 group-hover:text-rosso-600">{c.name}</h3>
