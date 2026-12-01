@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { logAccess } from "@/lib/services/audit";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { and, eq } from "drizzle-orm";
@@ -26,6 +27,7 @@ export async function submitReviewAction(_: FormState, fd: FormData): Promise<Fo
   const displayName = parsed.data.showName === "on" ? `${parts[0]}${parts.length > 1 ? ` ${parts[parts.length - 1]![0]}.` : ""}` : "Cliente";
   const user = await getCurrentUser();
   await db.insert(schema.reviews).values({ orderId: order.id, userId: order.userId ?? user?.id ?? null, displayName, rating: parsed.data.rating, comment: parsed.data.comment || null });
+  await logAccess("review_created", user ? { id: user.id, name: user.name } : null, order.id);
   revalidatePath(`/pedido/${parsed.data.token}`);
   return { ok: true, message: "Obrigado pela avaliação! Ela será publicada após revisão." };
 }

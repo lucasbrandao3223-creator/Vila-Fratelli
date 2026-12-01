@@ -45,7 +45,7 @@ export default async function HomePage() {
         <div className="container-page relative grid items-center gap-10 pt-8 pb-16 md:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-24">
           <div className="animate-fade-up">
             <div className="flex flex-wrap items-center gap-2">
-              <StoreStatusPill open={status.open} label={status.open ? "Aberto agora · pedidos online" : status.canSchedule ? "Fechado agora · agende seu pedido" : "Fechado agora"} />
+              <StoreStatusPill open={status.open} hoursConfigured={status.hoursConfigured} label={status.open ? "Aberto agora · pedidos online" : status.canSchedule ? "Fechado agora · agende seu pedido" : "Fechado agora"} />
             </div>
             <h1 className="mt-6 text-[2.6rem] leading-[1.02] font-semibold text-ink-900 sm:text-6xl lg:text-[4.1rem]">
               <span className="block text-[0.42em] font-bold tracking-[0.28em] text-rosso-500 uppercase" style={{ fontFamily: "var(--font-sans)" }}>

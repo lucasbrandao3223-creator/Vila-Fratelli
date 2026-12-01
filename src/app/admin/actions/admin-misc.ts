@@ -5,6 +5,7 @@ import { and, eq, ne, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { requireStaff, destroyAllSessions } from "@/lib/auth/session";
 import { hashPassword } from "@/lib/auth/crypto";
+import { createPasswordResetLink } from "@/lib/services/auth";
 import { audit } from "@/lib/services/audit";
 import { getSettings, saveSettings } from "@/lib/services/settings";
 import { saveImage, UploadError } from "@/lib/services/storage";
@@ -215,6 +216,20 @@ export async function resetStaffPasswordAction(_: AdminState, fd: FormData): Pro
 }
 
 // ───────── Clientes ─────────
+
+export type ResetLinkState = { error?: string; link?: string } | null;
+
+/** Gera um link de nova senha para o cliente (enviado pela equipe por WhatsApp). */
+export async function customerResetLinkAction(_: ResetLinkState, fd: FormData): Promise<ResetLinkState> {
+  const user = await requireStaff("customers");
+  const id = uuid.safeParse(fd.get("id"));
+  if (!id.success) return { error: "Cliente inválido." };
+  const u = await db.query.users.findFirst({ where: and(eq(schema.users.id, id.data), eq(schema.users.role, "customer")) });
+  if (!u || !u.active || u.anonymizedAt) return { error: "Esta conta não pode redefinir a senha." };
+  const link = await createPasswordResetLink(u);
+  await audit(user, "customer_reset_link", "user", u.id);
+  return { link };
+}
 
 export async function toggleCustomerAction(_: AdminState, fd: FormData): Promise<AdminState> {
   const user = await requireStaff("customers");

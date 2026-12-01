@@ -21,6 +21,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {s.maintenance.enabled && (
         <div className="bg-ink-900 px-4 py-2 text-center text-xs font-semibold text-cream-100">Modo manutenção ativo — apenas a equipe está vendo o site.</div>
       )}
+      {s.meta.demoData && (
+        <div role="note" className="bg-[#fbf0dc] px-4 py-2 text-center text-xs font-semibold text-[#6b4510]">
+          Site em fase de testes: produtos, preços, bairros e promoções ainda são exemplos e serão confirmados pela pizzaria.
+        </div>
+      )}
       <SiteHeader />
       <main id="conteudo">{children}</main>
       <SiteFooter />

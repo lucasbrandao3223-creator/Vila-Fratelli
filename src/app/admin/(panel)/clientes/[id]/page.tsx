@@ -18,6 +18,7 @@ import { ConfirmButton } from "@/components/ui/confirm";
 import { formatMoney, formatPhone } from "@/lib/utils";
 import { formatDate, formatDateTime } from "@/lib/time";
 import { uuid } from "@/lib/validation/schemas";
+import { ResetLinkButton } from "@/components/admin/reset-link";
 
 export const metadata = { title: "Cliente" };
 
@@ -52,6 +53,11 @@ export default async function CustomerDetail({ params }: { params: Promise<{ id:
         <StatTile label="Ticket médio" value={formatMoney(stats.orders ? Math.round(stats.spentCents / stats.orders) : 0)} />
         <StatTile label="Pontos" value={String(balance)} />
       </div>
+      {u.active && !u.anonymizedAt && (
+        <Panel title="Senha do cliente">
+          <ResetLinkButton userId={u.id} phone={u.phone ?? ""} firstName={u.name.split(" ")[0] ?? ""} />
+        </Panel>
+      )}
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <Panel title="Histórico de compras">
           {orders.length ? (

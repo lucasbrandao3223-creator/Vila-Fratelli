@@ -2,7 +2,9 @@ import "server-only";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp, { type Metadata } from "sharp";
+import { sql } from "drizzle-orm";
 import { randomToken } from "@/lib/auth/crypto";
+import { db } from "@/lib/db";
 import { logger } from "@/lib/logger";
 
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -52,13 +54,55 @@ export async function saveImage(file: File, folder: "products" | "brand" | "prom
     return `${process.env.S3_PUBLIC_URL!.replace(/\/$/, "")}/${name}`;
   }
 
+  // Vercel e outras hospedagens sem disco gravável: guarda a imagem no próprio banco (não precisa configurar nada)
+  if (process.env.STORAGE_DRIVER === "db" || (process.env.VERCEL && process.env.STORAGE_DRIVER !== "local")) {
+    try {
+      await ensureMediaTable();
+      await db.execute(sql`insert into media (path, content_type, data) values (${name}, 'image/webp', ${out})`);
+    } catch (e) {
+      logger.error("upload_db_failed", { error: e });
+      throw new UploadError("Não foi possível salvar a imagem agora. Tente novamente em instantes.");
+    }
+    return `/media/${name}`;
+  }
+
   const file_ = path.join(uploadDir(), name);
   try {
     await mkdir(path.dirname(file_), { recursive: true });
     await writeFile(file_, out);
   } catch {
-    // Hospedagens sem disco gravável (ex.: Vercel) precisam do armazenamento em nuvem
-    throw new UploadError("Não foi possível salvar a imagem neste servidor. Configure o armazenamento em nuvem (STORAGE_DRIVER=s3, ex.: Supabase Storage) — veja o README.");
+    throw new UploadError("Não foi possível salvar a imagem neste servidor. Use STORAGE_DRIVER=db (banco) ou s3 — veja o README.");
   }
   return `/media/${name}`;
+}
+
+/**
+ * Tabela das imagens guardadas no banco. Criada automaticamente na primeira vez
+ * (assim não é preciso rodar nada no Supabase). RLS ligado, como nas demais tabelas.
+ */
+let mediaReady: Promise<void> | null = null;
+export function ensureMediaTable() {
+  mediaReady ??= db
+    .execute(
+      sql`create table if not exists media (path text primary key, content_type text not null, data bytea not null, created_at timestamptz not null default now());
+          alter table media enable row level security;`,
+    )
+    .then(() => undefined)
+    .catch((e) => {
+      mediaReady = null;
+      throw e;
+    });
+  return mediaReady;
+}
+
+/** Lê uma imagem guardada no banco (null se não existir). */
+export async function readMediaFromDb(name: string): Promise<Buffer | null> {
+  try {
+    await ensureMediaTable();
+    const { rows } = await db.execute<{ data: Buffer }>(sql`select data from media where path = ${name}`);
+    return rows[0]?.data ?? null;
+  } catch (e) {
+    logger.error("media_read_failed", { error: e });
+    return null;
+  }
 }

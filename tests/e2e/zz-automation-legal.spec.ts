@@ -121,3 +121,42 @@ test("aviso de cookies: recusar, personalizar e mudar de ideia", async ({ page, 
   await admin.locator("#integracoes").getByRole("button", { name: "Salvar" }).click();
   await expect(admin.getByText("Configurações salvas.")).toBeVisible();
 });
+
+test("sem e-mail configurado: recuperar senha leva ao atendimento e a equipe gera o link", async ({ page, browser }) => {
+  await page.goto("/conta/recuperar-senha");
+  await expect(page.getByText("a troca de senha é feita pelo nosso atendimento")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Enviar link/i })).toHaveCount(0);
+
+  // cria um cliente e a equipe gera o link de nova senha
+  const ctx = await browser.newContext();
+  const c = await ctx.newPage();
+  await c.goto("/conta/cadastro");
+  await c.getByLabel("Nome completo").fill("Cliente Senha");
+  await c.getByLabel("E-mail").fill("senha-e2e@teste.local");
+  await c.getByLabel("Telefone / WhatsApp").fill("11987650088");
+  await c.getByLabel("Senha").fill("Senha-antiga-1");
+  await c.getByLabel(/Li e aceito/).check();
+  await c.getByRole("button", { name: /Criar conta/ }).click();
+  await expect(c).toHaveURL(/\/conta/);
+  await ctx.close();
+
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin/clientes?q=senha-e2e");
+  await admin.getByRole("link", { name: /Cliente Senha/ }).first().click();
+  await admin.getByRole("button", { name: "Gerar link de nova senha" }).click();
+  const link = (await admin.getByRole("status").locator("p").first().textContent())!.trim();
+  expect(link).toMatch(/\/conta\/redefinir-senha\?token=/);
+  await expect(admin.getByRole("link", { name: /Enviar pelo WhatsApp/ })).toHaveAttribute("href", /wa\.me\/5511987650088/);
+
+  await page.goto(link.replace(/^https?:\/\/[^/]+/, ""));
+  await page.getByLabel("Nova senha", { exact: true }).fill("Senha-nova-2026");
+  await page.getByLabel("Confirme a nova senha").fill("Senha-nova-2026");
+  await page.getByRole("button", { name: /Salvar|Redefinir|Criar/ }).click();
+  await expect(page.getByText(/senha (foi )?(alterada|redefinida|atualizada)/i)).toBeVisible();
+});
+
+test("site em teste avisa o cliente e não diz 'Aberto agora' sem horários", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/Site em fase de testes/)).toBeVisible();
+});

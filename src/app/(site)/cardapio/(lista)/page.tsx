@@ -45,7 +45,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
           <h1 className="mt-3 text-4xl font-semibold text-ink-900 sm:text-5xl">Escolha, personalize, peça.</h1>
           <p className="mt-3 max-w-xl text-ink-600">Pizzas no tamanho que você quiser, meio a meio, com borda recheada e adicionais.</p>
         </div>
-        <StoreStatusPill open={status.open} />
+        <StoreStatusPill open={status.open} hoursConfigured={status.hoursConfigured} />
       </div>
       {!status.open && (
         <Alert tone="warning" className="mt-6" title={status.reason ?? "Loja fechada"}>

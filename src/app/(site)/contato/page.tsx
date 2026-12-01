@@ -27,7 +27,7 @@ export default async function ContactPage() {
       <p className="eyebrow">Contato</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-4xl font-semibold text-ink-900 sm:text-5xl">Fale com a gente</h1>
-        <StoreStatusPill open={status.open} />
+        <StoreStatusPill open={status.open} hoursConfigured={status.hoursConfigured} />
       </div>
 
       {channels.length === 0 && !address ? (

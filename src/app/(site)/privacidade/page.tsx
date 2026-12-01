@@ -83,7 +83,7 @@ export default async function PrivacyPage() {
       <ul>
         <li>Pedidos e registros de venda: pelo prazo exigido pela legislação fiscal e do consumidor (em regra, 5 anos).</li>
         <li>Conta, endereços e favoritos: enquanto a conta existir. Ao excluir a conta, os dados pessoais são anonimizados; os registros de venda obrigatórios são mantidos sem identificação direta.</li>
-        <li>Registros de segurança e de acesso: pelo tempo necessário para segurança e para cumprir o Marco Civil da Internet (Lei nº 12.965/2014).</li>
+        <li>Registros de acesso (data, hora, endereço IP e navegador de logins, cadastros, pedidos e avaliações): 6 meses, como exige o Marco Civil da Internet (Lei nº 12.965/2014, art. 15). Depois disso são apagados automaticamente.</li>
         <li>Consentimento para promoções: até você retirá-lo.</li>
       </ul>
 

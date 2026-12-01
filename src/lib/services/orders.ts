@@ -8,6 +8,7 @@ import { getActiveNeighborhoods, getStoreStatus } from "./store";
 import { getBalance, redeemPoints, LoyaltyError, reverseOrderPoints, awardOrderPoints } from "./loyalty";
 import { notifyOrderEvent } from "./notifications";
 import { advanceDueOrders } from "./order-automation";
+import { logAccess } from "./audit";
 import { randomToken } from "@/lib/auth/crypto";
 import type { SessionUser } from "@/lib/auth/session";
 import type { CheckoutInput, QuoteInput } from "@/lib/validation/schemas";
@@ -282,6 +283,7 @@ export async function createOrder(input: CheckoutInput, user: SessionUser | null
     });
 
     notifyOrderEvent(created.id, "created").catch((error) => logger.error("notify_failed", { error, orderId: created.id }));
+    await logAccess("order_created", user ? { id: user.id, name: user.name } : null, created.id);
     await advanceDueOrders({ orderId: created.id }); // confirmação automática imediata, se configurada
     logger.info("order_created", { number: created.number, total: created.totalCents });
     return { ok: true, orderId: created.id, number: created.number, publicToken: created.publicToken, paymentMethod: created.paymentMethod };

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, ne } from "drizzle-orm";
 import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
@@ -16,7 +16,7 @@ export default async function LogsAdmin({ searchParams }: { searchParams: Promis
   const s = await getSettings();
   const tab = sp.aba === "notificacoes" ? "notificacoes" : "atividades";
   const [logs, notifs] = await Promise.all([
-    tab === "atividades" ? db.select().from(schema.auditLogs).orderBy(desc(schema.auditLogs.createdAt)).limit(PER).offset((page - 1) * PER) : Promise.resolve([]),
+    tab === "atividades" ? db.select().from(schema.auditLogs).where(ne(schema.auditLogs.entity, "access")).orderBy(desc(schema.auditLogs.createdAt)).limit(PER).offset((page - 1) * PER) : Promise.resolve([]),
     tab === "notificacoes"
       ? db.select({ n: schema.notifications, number: schema.orders.number }).from(schema.notifications).leftJoin(schema.orders, eq(schema.orders.id, schema.notifications.orderId)).orderBy(desc(schema.notifications.createdAt)).limit(PER)
       : Promise.resolve([]),

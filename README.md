@@ -185,7 +185,7 @@ Veja `.env.example` (comentado). **Segredos ficam somente em variáveis de ambie
 | **Pagamento online (Mercado Pago Checkout Pro)** | opção oculta no checkout | `MERCADOPAGO_ACCESS_TOKEN` e `MERCADOPAGO_WEBHOOK_SECRET`; cadastre o webhook `https://SEU_DOMINIO/api/payments/mercadopago/webhook` (evento *Pagamentos*) no painel do Mercado Pago; ative em Configurações → Pagamentos |
 | **E-mail (recuperação de senha e confirmações)** | links só no console (dev) | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` (Resend, Brevo, SES, Gmail Workspace…) |
 | **WhatsApp automático de status (API oficial)** | desativado | conta WhatsApp Business Platform na Meta: `WHATSAPP_CLOUD_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` e um **template aprovado** (padrão `pedido_status`, pt_BR, 3 variáveis: nome, nº do pedido, status). Ative em Configurações → Integrações |
-| **Armazenamento de fotos em nuvem** | fotos gravadas em `./storage/uploads` | `STORAGE_DRIVER=s3` + `S3_*` (AWS S3, Cloudflare R2, Supabase Storage). **Obrigatório em hospedagens sem disco persistente (ex.: Vercel)** |
+| **Armazenamento de fotos em nuvem** | fotos gravadas em `./storage/uploads` (no seu servidor) ou **no próprio banco** (automático na Vercel) | Opcional: `STORAGE_DRIVER=s3` + `S3_*` (AWS S3, Cloudflare R2, Supabase Storage) para muitas fotos |
 | **Google Analytics / Tag Manager / Meta Pixel / Search Console** | não carregados | IDs em Configurações → Integrações (públicos, não são segredos) |
 | **Assistente virtual com IA (chat no site)** | chat oculto | `ANTHROPIC_API_KEY` (chave da API da Anthropic, com créditos). Liga/desliga e informações extras em Configurações → Assistente IA. Veja [Assistente virtual com IA](#assistente-virtual-com-ia) |
 
@@ -221,7 +221,7 @@ Veja `.env.example` (comentado). **Segredos ficam somente em variáveis de ambie
 4. Em **Settings → Functions → Function Region**, escolha **São Paulo (gru1)** (perto do banco) e faça *Redeploy*.
 5. Configure o domínio e atualize `SITE_URL` (*Redeploy* depois de mudar variáveis).
 
-> Sem o armazenamento em nuvem (passo 2), o site funciona normalmente, mas o envio de fotos pelo painel mostra um aviso pedindo a configuração: a Vercel não tem disco permanente.
+> Sem o armazenamento em nuvem (passo 2), as fotos enviadas pelo painel ficam guardadas no próprio banco de dados (a tabela `media` é criada sozinha) e são servidas com cache da CDN. Para um cardápio comum isso basta; o S3 só compensa com muitas fotos.
 
 ### Opção B — VPS/servidor próprio com Docker
 ```bash
@@ -301,7 +301,15 @@ Lighthouse (perfil celular, servidor de produção): Acessibilidade 100, Boas pr
 - Link de acompanhamento com token aleatório de 192 bits; telefone mascarado.
 - RLS habilitado em todas as tabelas (proteção extra se o banco for exposto por API automática).
 - **Registro de atividades** do painel e logs de erro estruturados (JSON) do servidor.
+- **Registros de acesso (Marco Civil, art. 15)**: login, cadastro, troca de senha, pedido e avaliação guardam data/hora, IP e navegador por 6 meses (tabela `audit_logs`, `entity = 'access'`), apagados automaticamente pela tarefa diária.
+- **Sem e-mail configurado**, "Esqueci minha senha" orienta o cliente a falar com a pizzaria, e a equipe gera um link de nova senha (1 h, uso único) em Clientes → cliente → "Gerar link de nova senha", com botão para enviar pelo WhatsApp.
 - **LGPD**: política de privacidade, consentimento para cookies de medição, opt-in explícito para marketing, exportação dos dados pelo titular e exclusão (anonimização) da conta; dados de clientes visíveis no painel apenas para gerentes e administradores.
+
+---
+
+## Tarefa diária automática
+
+`vercel.json` agenda `/api/cron/daily` uma vez por dia (permitido no plano gratuito da Vercel). Ela faz uma consulta ao banco — **evita que o Supabase gratuito pause o projeto por 7 dias sem uso** —, avança pedidos com etapas vencidas e apaga dados vencidos (limites de tentativa, sessões e links expirados, registros de acesso com mais de 6 meses). Opcional: crie a variável `CRON_SECRET` na Vercel para que só ela possa chamar essa rota.
 
 ---
 
@@ -331,8 +339,9 @@ O dashboard do painel mostra este checklist automaticamente:
 - [ ] Texto "Sobre nós", logotipo, razão social, CNPJ e e-mail de privacidade
 - [ ] SEO (título com cidade/bairro), Google Search Console e Analytics
 - [ ] Remover o cupom de exemplo `BEMVINDO10` e a promoção de exemplo
-- [ ] Marcar "Revisei o catálogo" em Configurações → Publicação
-- [ ] SMTP configurado (recuperação de senha)
+- [ ] Marcar "Revisei o catálogo" em Configurações → Publicação (enquanto não marcar, o site mostra aos clientes o aviso "Site em fase de testes")
+- [ ] SMTP configurado (recuperação de senha automática; sem ele, a equipe envia o link pelo WhatsApp)
+- [ ] Na Vercel: plano **Pro** para uso comercial (o plano Hobby é só para uso pessoal, pelos termos da Vercel)
 - [ ] Backup diário agendado
 
 ---
