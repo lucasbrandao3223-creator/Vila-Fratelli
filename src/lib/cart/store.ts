@@ -98,12 +98,26 @@ export function useCartHydrated() {
   );
 }
 
+/** Identidade do item sem a quantidade (sabores/opções em qualquer ordem). */
+function sameItemKey(c: LineConfig) {
+  const sorted = (a?: string[]) => [...(a ?? [])].sort().join(",");
+  return [c.productId, c.sizeId ?? "", sorted(c.flavorIds), sorted(c.optionIds), sorted(c.removedIngredients), (c.notes ?? "").trim(), JSON.stringify(c.combo ?? [])].join("|");
+}
+
 const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`);
 
 export const cart = {
   get: () => (load(), state),
   add(config: LineConfig, snapshot: CartLine["snapshot"]) {
     load();
+    // mesmo item com as mesmas escolhas: soma a quantidade em vez de criar outra linha
+    const key = sameItemKey(config);
+    const existing = state.lines.find((l) => sameItemKey(l.config) === key);
+    if (existing) {
+      const quantity = Math.min(99, existing.config.quantity + config.quantity);
+      set({ ...state, lines: state.lines.map((l) => (l.id === existing.id ? { ...l, config: { ...l.config, quantity } } : l)) });
+      return;
+    }
     set({ ...state, lines: [...state.lines, { id: newId(), config, snapshot }] });
   },
   replace(id: string, config: LineConfig, snapshot: CartLine["snapshot"]) {

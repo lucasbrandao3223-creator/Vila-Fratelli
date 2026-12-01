@@ -50,3 +50,38 @@ test("importa o cardápio real pelo painel e faz um pedido com ele", async ({ pa
   await expect(page.getByText("Avenida Santana", { exact: false }).first()).toBeVisible();
   await expect(page.getByText("(19) 99213-2183").first()).toBeVisible();
 });
+
+test("agendamento pelo ajuste recomendado + bebida alcoólica exige confirmar 18 anos", async ({ page, browser }) => {
+  // o cardápio real abre 18h–23h59: com o ajuste, fora do horário o cliente agenda em vez de não conseguir pedir
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin");
+  const panel = admin.locator("section", { hasText: "Ajustes recomendados" });
+  for (const box of await panel.getByRole("checkbox").all()) if (await box.isEnabled()) await box.uncheck();
+  await panel.getByLabel("Aceitar pedidos agendados").check();
+  await panel.getByRole("button", { name: "Aplicar ajustes selecionados" }).click();
+  await expect(admin.getByText(/Ajustes aplicados: Aceitar pedidos agendados/)).toBeVisible();
+
+  await page.goto("/cardapio");
+  await page.getByRole("tab", { name: "Cervejas" }).click();
+  await page.getByRole("button", { name: "Adicionar Heineken ao carrinho", exact: true }).click();
+  await page.goto("/carrinho");
+  const pickup = page.getByRole("radio", { name: "Retirada" });
+  if (await pickup.count()) await pickup.click();
+  await page.getByRole("link", { name: "Finalizar pedido" }).click();
+  await page.getByLabel("Nome completo").fill("Cliente Maior");
+  await page.getByLabel("Telefone / WhatsApp").fill("11987650222");
+  await page.getByRole("radio", { name: /Dinheiro/ }).check();
+  await page.getByRole("button", { name: /Confirmar pedido/ }).click();
+  await expect(page.getByText("Confirme que você tem 18 anos ou mais.").first()).toBeVisible();
+  await page.getByLabel("Confirmo que tenho 18 anos ou mais").check();
+  await page.getByRole("button", { name: /Confirmar pedido/ }).click();
+  await expect(page).toHaveURL(/\/pedido\//);
+
+  // o servidor também exige (não dá para pular pelo navegador)
+  const res = await page.request.post("/api/orders", {
+    headers: { origin: new URL(page.url()).origin, "content-type": "application/json" },
+    data: { idempotencyKey: "teste-sem-idade-000001", items: [], customer: { name: "X Y Z", phone: "11987650223" }, fulfillment: "pickup", paymentMethod: "cash" },
+  });
+  expect(res.status()).toBeGreaterThanOrEqual(400);
+});

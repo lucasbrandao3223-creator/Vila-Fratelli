@@ -229,3 +229,120 @@ test("página de áreas de entrega", async ({ page }) => {
   await page.getByRole("option", { name: /Rosolém Teste/ }).click();
   await expect(page.getByText("Taxa de entrega: R$ 15,00 · 40–60 min")).toBeVisible();
 });
+
+test("painel: editar itens do pedido, exportar planilha e relógio protegido", async ({ page, browser }) => {
+  // pedido com 2 sucos, pago com Pix na entrega
+  await page.goto("/cardapio");
+  await page.getByRole("button", { name: "Adicionar Suco de laranja 500 ml ao carrinho" }).click();
+  await page.getByRole("button", { name: "Adicionar Suco de laranja 500 ml ao carrinho" }).click();
+  await page.goto("/carrinho");
+  await page.getByRole("radio", { name: "Retirada" }).click();
+  await page.getByRole("link", { name: "Finalizar pedido" }).click();
+  await page.getByLabel("Nome completo").fill("Cliente Edição");
+  await page.getByLabel("Telefone / WhatsApp").fill("11987650111");
+  await page.getByRole("radio", { name: /Pix na entrega/ }).check();
+  await page.getByRole("button", { name: /Confirmar pedido/ }).click();
+  await expect(page).toHaveURL(/\/pedido\//);
+  const number = (await page.getByRole("heading", { level: 1 }).textContent())!.match(/#(\d+)/)![1]!;
+
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin/pedidos");
+  await admin.locator("tr", { hasText: `#${number}` }).first().getByRole("link").click();
+  await expect(admin.getByText("Pix na entrega").first()).toBeVisible();
+  await admin.getByText("Editar itens e valores").click();
+  await expect(admin.getByLabel("Quantidade de Suco de laranja 500 ml")).toHaveValue("2"); // itens iguais viram uma linha
+  await admin.getByLabel("Quantidade de Suco de laranja 500 ml").fill("1");
+  await admin.getByRole("button", { name: "Salvar alterações" }).click();
+  await expect(admin.getByText("Escreva o motivo da alteração.")).toBeVisible();
+  await admin.getByLabel("Motivo da alteração").fill("Cliente pediu só um suco");
+  await admin.getByRole("button", { name: "Salvar alterações" }).click();
+  await expect(admin.getByText("Pedido alterado. Novo total: R$ 12,00.")).toBeVisible();
+
+  // planilha
+  const res = await admin.request.get("/admin/exportar/pedidos?status=todos");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("text/csv");
+  const csv = await res.text();
+  expect(csv.split("\n")[0]).toContain("Pedido;Data;Status;Cliente");
+  expect(csv).toContain(`${number};`);
+  expect(csv).toContain("Cliente Edição");
+
+  // relógio da automação: sem código secreto, recusa
+  expect((await page.request.get("/api/cron/pedidos")).status()).toBe(401);
+  await admin.goto("/admin/configuracoes#relogio");
+  const link = (await admin.locator("#relogio code").textContent())!.trim();
+  const ok = await page.request.get(link.replace(/^https?:\/\/[^/]+/, ""));
+  expect(ok.status()).toBe(200);
+  expect((await ok.json()).ok).toBe(true);
+});
+
+test("ajustes recomendados: texto Sobre nós com dados reais", async ({ page, browser }) => {
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin");
+  const panel = admin.locator("section", { hasText: "Ajustes recomendados" });
+  await expect(panel).toBeVisible();
+  for (const box of await panel.getByRole("checkbox").all()) if (await box.isEnabled()) await box.uncheck();
+  await panel.getByLabel("Escrever o texto “Sobre nós”").check();
+  await panel.getByRole("button", { name: "Aplicar ajustes selecionados" }).click();
+  await expect(admin.getByText(/Ajustes aplicados: Escrever o texto/)).toBeVisible();
+  await page.goto("/sobre");
+  await expect(page.getByText(/Peça pelo site e acompanhe cada etapa/)).toBeVisible();
+});
+
+test("verificação em duas etapas: ativar, entrar com código e desativar", async ({ browser }) => {
+  const { totpCode } = await import("../../src/lib/auth/totp");
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin/seguranca");
+  await admin.getByRole("button", { name: "Ativar verificação em duas etapas" }).click();
+  const secret = (await admin.locator("code").first().textContent())!.trim();
+  await admin.getByLabel("Código do aplicativo").fill(totpCode(secret));
+  await admin.getByRole("button", { name: "Confirmar e ativar" }).click();
+  await expect(admin.getByText("Guarde seus códigos de recuperação")).toBeVisible();
+  const recovery = (await admin.locator("ul.font-mono li").first().textContent())!.trim();
+
+  // novo login: pede o código
+  const fresh = await (await browser.newContext()).newPage();
+  await fresh.goto("/admin/login");
+  await fresh.getByLabel("E-mail").fill("admin-e2e@teste.local");
+  await fresh.getByLabel("Senha").fill("Admin-e2e-2026");
+  await fresh.getByRole("button", { name: "Entrar no painel" }).click();
+  await expect(fresh.getByLabel("Código de verificação")).toBeVisible();
+  await fresh.getByLabel("Código de verificação").fill("000001");
+  await fresh.getByRole("button", { name: "Confirmar e entrar" }).click();
+  await expect(fresh.getByText("Código incorreto.", { exact: false })).toBeVisible();
+  await fresh.getByLabel("Código de verificação").fill(recovery); // código de recuperação também entra
+  await fresh.getByRole("button", { name: "Confirmar e entrar" }).click();
+  await expect(fresh).toHaveURL(/\/admin$/);
+
+  // pelo login de cliente não dá para pular a verificação
+  const sneaky = await (await browser.newContext()).newPage();
+  await sneaky.goto("/conta/entrar");
+  await sneaky.getByLabel("E-mail").fill("admin-e2e@teste.local");
+  await sneaky.getByLabel("Senha").fill("Admin-e2e-2026");
+  await sneaky.getByRole("button", { name: "Entrar", exact: true }).click();
+  await expect(sneaky.getByText(/verificação em duas etapas/)).toBeVisible();
+
+  // desativa para os próximos testes
+  await admin.goto("/admin/seguranca");
+  await admin.getByText("Desativar").first().click();
+  await admin.getByLabel("Código do aplicativo").fill(totpCode(secret));
+  await admin.getByRole("button", { name: "Desativar" }).click();
+  await expect(admin.getByText("Verificação em duas etapas desativada.")).toBeVisible();
+});
+
+test("cozinha: impressão automática e notificações disponíveis", async ({ browser }) => {
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin/cozinha");
+  await expect(admin.getByLabel("Impressão automática")).toBeVisible();
+  const sw = await admin.request.get("/sw.js");
+  expect(sw.status()).toBe(200);
+  expect(await sw.text()).toContain("showNotification");
+  // a comanda pode abrir dentro do próprio site (iframe da impressão automática)
+  const anyOrder = await admin.locator('a[href^="/admin/comanda/"]').first().getAttribute("href");
+  const r = await admin.request.get(anyOrder!.replace("&auto=1", ""));
+  expect(r.headers()["x-frame-options"]).toBe("SAMEORIGIN");
+});

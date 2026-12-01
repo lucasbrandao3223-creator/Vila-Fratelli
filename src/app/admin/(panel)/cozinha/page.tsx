@@ -10,6 +10,8 @@ import { updateStatusAction } from "../../actions/orders";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminHeader } from "@/components/admin/ui";
 import { AutoRefresh } from "@/components/admin/auto-refresh";
+import { PushToggle } from "@/components/admin/push-toggle";
+import { KitchenAutoPrint } from "@/components/admin/kitchen-autoprint";
 import { formatMoney } from "@/lib/utils";
 import { formatSlotLabel, formatTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
@@ -44,7 +46,13 @@ export default async function KitchenBoard() {
 
   return (
     <div>
-      <AdminHeader title="Cozinha" description="Pedidos em andamento. A tela se atualiza sozinha; ligue o som para ouvir quando chegar pedido novo." actions={<AutoRefresh latest={Number(latest?.max ?? 0)} seconds={15} />} />
+      <AdminHeader title="Cozinha" description="Pedidos em andamento. A tela se atualiza sozinha; ligue o som para ouvir quando chegar pedido novo." actions={
+          <div className="flex flex-col items-end gap-2">
+            <AutoRefresh latest={Number(latest?.max ?? 0)} seconds={15} />
+            <KitchenAutoPrint orders={orders.map((o) => ({ id: o.id, number: o.number }))} />
+            <PushToggle />
+          </div>
+        } />
       <div className="grid gap-5 xl:grid-cols-3">
         {COLUMNS.map((col) => {
           const list = orders.filter((o) => col.statuses.includes(o.status));

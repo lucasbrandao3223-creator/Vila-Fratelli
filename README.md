@@ -307,6 +307,19 @@ Lighthouse (perfil celular, servidor de produção): Acessibilidade 100, Boas pr
 
 ---
 
+## Operação da pizzaria (painel)
+
+- **Cozinha** (`/admin/cozinha`): pedidos em colunas, botão para avançar etapa, som, **impressão automática** da comanda (escolha "via da cozinha" ou "comanda completa"; para imprimir sem a janela de confirmação, abra o Chrome do computador da cozinha com `--kiosk-printing`).
+- **Notificações no celular** (Dashboard ou "Minha segurança"): "Receber notificações neste aparelho". Chega aviso de pedido novo mesmo com o site fechado (Android/Chrome e computador; no iPhone, adicione o site à Tela de Início primeiro). As chaves (VAPID) são geradas e guardadas no banco automaticamente — ou defina `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY`.
+- **Relógio da automação** (Configurações → Automação de pedidos): liga o agendador do Supabase (pg_cron + pg_net) para chamar `/api/cron/pedidos` a cada minuto; alternativa: cron-job.org com o endereço mostrado no painel (tem código secreto).
+- **Verificação em duas etapas** ("Minha segurança"): código do aplicativo autenticador depois da senha, com 8 códigos de recuperação. Vale também para o login pela área do cliente. Administradores podem desligar a de alguém em Equipe.
+- **Editar pedido**: quantidade/remoção de itens, taxa de entrega e desconto extra, com motivo registrado.
+- **Exportar planilha** (Pedidos → "Exportar planilha"): CSV com os filtros da tela, só para gerente/administrador.
+- **Ajustes recomendados** (Dashboard): agendamento, retirada, texto "Sobre nós" factual e padronização de textos importados — um clique.
+- Tabelas criadas automaticamente quando usadas: `media`, `app_secrets`, `push_subscriptions`, `user_totp` (todas com RLS).
+
+---
+
 ## Tarefa diária automática
 
 `vercel.json` agenda `/api/cron/daily` uma vez por dia (permitido no plano gratuito da Vercel). Ela faz uma consulta ao banco — **evita que o Supabase gratuito pause o projeto por 7 dias sem uso** —, avança pedidos com etapas vencidas e apaga dados vencidos (limites de tentativa, sessões e links expirados, registros de acesso com mais de 6 meses). Opcional: crie a variável `CRON_SECRET` na Vercel para que só ela possa chamar essa rota.

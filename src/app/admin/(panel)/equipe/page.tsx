@@ -4,6 +4,9 @@ import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
 import { ROLE_LABELS } from "@/lib/auth/permissions";
 import { createStaffAction, updateStaffAction, resetStaffPasswordAction } from "../../actions/admin-misc";
+import { reset2faForStaffAction } from "../../actions/auth";
+import { ConfirmButton } from "@/components/ui/confirm";
+import { usersWithTwoFactor } from "@/lib/services/two-factor";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminHeader, Panel } from "@/components/admin/ui";
 import { Checkbox, Field, Input, Select } from "@/components/ui/field";
@@ -14,6 +17,7 @@ export const metadata = { title: "Equipe" };
 
 export default async function TeamAdmin() {
   const me = await requireStaff("team");
+  const with2fa = await usersWithTwoFactor();
   const [staff, s] = await Promise.all([db.select().from(schema.users).where(inArray(schema.users.role, ["attendant", "manager", "admin"])).orderBy(asc(schema.users.name)), getSettings()]);
   return (
     <div className="space-y-6">
@@ -64,6 +68,17 @@ export default async function TeamAdmin() {
                   <Input name="password" type="password" autoComplete="new-password" placeholder="Nova senha" aria-label="Nova senha" />
                 </ActionForm>
               </details>
+              {with2fa.has(u.id) && (
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+                  <span className="rounded-full bg-basil-50 px-2.5 py-0.5 text-xs font-semibold text-basil-700">Verificação em duas etapas ativa</span>
+                  <ActionForm action={reset2faForStaffAction} hideSubmit className="space-y-0">
+                    <input type="hidden" name="id" value={u.id} />
+                    <ConfirmButton submit variant="ghost" title={`Desligar a verificação em duas etapas de ${u.name}?`} description="Use quando a pessoa perdeu o celular. Ela entra só com a senha até ativar de novo." confirmLabel="Desligar">
+                      Desligar (perdeu o celular)
+                    </ConfirmButton>
+                  </ActionForm>
+                </div>
+              )}
             </li>
           ))}
         </ul>

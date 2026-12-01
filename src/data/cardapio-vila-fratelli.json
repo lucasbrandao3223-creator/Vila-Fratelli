@@ -3462,7 +3462,7 @@
     },
     {
      "slug": "frango-kids",
-     "name": "Frango (Kids",
+     "name": "Frango (Kids)",
      "description": "Frango Grelhado, Arroz, Fritas ou Batata Sorriso",
      "ingredients": [],
      "type": "simple",
@@ -3474,7 +3474,7 @@
     },
     {
      "slug": "contra-filet-kids",
-     "name": "Contra Filet (Kids",
+     "name": "Contra Filet (Kids)",
      "description": "Contra Filet, Arroz, Fritas ou Batata Sorriso",
      "ingredients": [],
      "type": "simple",
@@ -3494,8 +3494,8 @@
    "products": [
     {
      "slug": "contra-filet-2-pessoas",
-     "name": "Contra Filet (2 Pessoas",
-     "description": "Contra Fiet com Ovos e Cebola, Arroz, Feijão, Farofa, Fritas",
+     "name": "Contra Filet (2 Pessoas)",
+     "description": "Contra Filet com Ovos e Cebola, Arroz, Feijão, Farofa, Fritas",
      "ingredients": [],
      "type": "simple",
      "groups": [
@@ -3554,7 +3554,7 @@
     },
     {
      "slug": "filet-de-frango-2-pessoas",
-     "name": "Filet De Frango (2 Pessoas",
+     "name": "Filet De Frango (2 Pessoas)",
      "description": "Filet de Frango com Ovos e Cebola, Arroz, Feijão, Farofa, Fritas",
      "ingredients": [],
      "type": "simple",
@@ -3578,7 +3578,7 @@
     },
     {
      "slug": "parmegiana-de-filet-de-frango-2-pessoas",
-     "name": "Parmegiana De Filet De Frango (2 Pessoas",
+     "name": "Parmegiana De Filet De Frango (2 Pessoas)",
      "description": "Filet de Frango, Queijo, Molho de Tomate, Arroz, Fritas",
      "ingredients": [],
      "type": "simple",
@@ -3590,7 +3590,7 @@
     },
     {
      "slug": "parmegiana-de-filet-mignon-2-pessoas",
-     "name": "Parmegiana De Filet Mignon (2 Pessoas",
+     "name": "Parmegiana De Filet Mignon (2 Pessoas)",
      "description": "Filet Mignon, Queijo, Molho de Tomate, Arroz, Fritas",
      "ingredients": [],
      "type": "simple",
@@ -3602,7 +3602,7 @@
     },
     {
      "slug": "picanha-2-pessoas",
-     "name": "Picanha (2 Pessoas",
+     "name": "Picanha (2 Pessoas)",
      "description": "Fatia de Picanha, Arroz, Fritas, Vinagrete, Farofa",
      "ingredients": [],
      "type": "simple",
@@ -3989,7 +3989,7 @@
     },
     {
      "slug": "laracreme-laranja-sorvete",
-     "name": "Laracreme (Laranja/Sorvete",
+     "name": "Laracreme (Laranja/Sorvete)",
      "description": "",
      "ingredients": [],
      "type": "simple",
@@ -4178,7 +4178,7 @@
    "products": [
     {
      "slug": "coca-cola-lata",
-     "name": "Coca-Cola (Lata",
+     "name": "Coca-Cola (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4187,7 +4187,7 @@
     },
     {
      "slug": "coca-cola-zero-lata",
-     "name": "Coca-Cola Zero (Lata",
+     "name": "Coca-Cola Zero (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4196,7 +4196,7 @@
     },
     {
      "slug": "fanta-laranja-lata",
-     "name": "Fanta Laranja (Lata",
+     "name": "Fanta Laranja (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4205,7 +4205,7 @@
     },
     {
      "slug": "fanta-uva-lata",
-     "name": "Fanta Uva (Lata",
+     "name": "Fanta Uva (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4214,7 +4214,7 @@
     },
     {
      "slug": "guarana-antarctica-lata",
-     "name": "Guaraná Antarctica (Lata",
+     "name": "Guaraná Antarctica (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4223,7 +4223,7 @@
     },
     {
      "slug": "guarana-zero-lata",
-     "name": "Guaraná Zero (Lata",
+     "name": "Guaraná Zero (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4232,7 +4232,7 @@
     },
     {
      "slug": "sprite-lata",
-     "name": "Sprite (Lata",
+     "name": "Sprite (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4250,7 +4250,7 @@
     },
     {
      "slug": "h2oh-limao-pet",
-     "name": "H2OH! Limão (PET",
+     "name": "H2OH! Limão (PET)",
      "description": "500ml",
      "ingredients": [],
      "type": "simple",
@@ -4268,7 +4268,7 @@
     },
     {
      "slug": "tonica-lata",
-     "name": "Tônica (Lata",
+     "name": "Tônica (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4392,7 +4392,7 @@
     },
     {
      "slug": "brahma-lata",
-     "name": "Brahma (Lata",
+     "name": "Brahma (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4402,7 +4402,7 @@
     },
     {
      "slug": "skol-lata",
-     "name": "Skol (Lata",
+     "name": "Skol (Lata)",
      "description": "350ml",
      "ingredients": [],
      "type": "simple",
@@ -4432,7 +4432,7 @@
     },
     {
      "slug": "heineken-long-neck",
-     "name": "Heineken (Long Neck",
+     "name": "Heineken (Long Neck)",
      "description": "",
      "ingredients": [],
      "type": "simple",
@@ -4490,7 +4490,7 @@
     },
     {
      "slug": "chalise-suave",
-     "name": "Chalise (Suave",
+     "name": "Chalise (Suave)",
      "description": "",
      "ingredients": [],
      "type": "simple",
@@ -4540,7 +4540,7 @@
     },
     {
      "slug": "pergola-suave",
-     "name": "Pérgola (Suave",
+     "name": "Pérgola (Suave)",
      "description": "",
      "ingredients": [],
      "type": "simple",
@@ -4550,7 +4550,7 @@
     },
     {
      "slug": "salton-moscatel-espumante",
-     "name": "Salton Moscatel (Espumante",
+     "name": "Salton Moscatel (Espumante)",
      "description": "",
      "ingredients": [],
      "type": "simple",
@@ -5078,7 +5078,7 @@
     },
     {
      "slug": "vinho-taca",
-     "name": "Vinho (Taça",
+     "name": "Vinho (Taça)",
      "description": "",
      "ingredients": [],
      "type": "simple",

@@ -19,3 +19,11 @@ describe("padronização de textos importados", () => {
   });
   it("ingredientes", () => expect(normalizeIngredient("Molho De Tomate")).toBe("Molho de tomate"));
 });
+
+describe("correções da importação", () => {
+  it("fecha parêntese esquecido", () => {
+    expect(normalizeName("Heineken (Long Neck")).toBe("Heineken (Long Neck)");
+    expect(normalizeName("Coca-Cola (Lata)")).toBe("Coca-Cola (Lata)");
+  });
+  it("corrige erro de digitação conhecido", () => expect(normalizeDescription("Contra Fiet com Ovos e Cebola, Arroz")).toBe("Contra filet com ovos e cebola, arroz"));
+});

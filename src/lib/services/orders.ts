@@ -9,6 +9,8 @@ import { getBalance, redeemPoints, LoyaltyError, reverseOrderPoints, awardOrderP
 import { notifyOrderEvent } from "./notifications";
 import { advanceDueOrders } from "./order-automation";
 import { logAccess } from "./audit";
+import { notifyStaff } from "./push";
+import { after } from "next/server";
 import { randomToken } from "@/lib/auth/crypto";
 import type { SessionUser } from "@/lib/auth/session";
 import type { CheckoutInput, QuoteInput } from "@/lib/validation/schemas";
@@ -292,6 +294,15 @@ export async function createOrder(input: CheckoutInput, user: SessionUser | null
 
     notifyOrderEvent(created.id, "created").catch((error) => logger.error("notify_failed", { error, orderId: created.id }));
     await logAccess("order_created", user ? { id: user.id, name: user.name } : null, created.id);
+    // avisa a equipe no celular (depois de responder ao cliente, sem atrasar o pedido)
+    after(() =>
+      notifyStaff({
+        title: `🍕 Novo pedido #${created.number}`,
+        body: `${created.customerName.split(" ")[0]} · ${created.fulfillment === "delivery" ? `Entrega${created.neighborhoodName ? ` (${created.neighborhoodName})` : ""}` : "Retirada"} · ${formatMoney(created.totalCents)}`,
+        url: `/admin/pedidos/${created.id}`,
+        tag: `pedido-${created.number}`,
+      }),
+    );
     await advanceDueOrders({ orderId: created.id }); // confirmação automática imediata, se configurada
     logger.info("order_created", { number: created.number, total: created.totalCents });
     return { ok: true, orderId: created.id, number: created.number, publicToken: created.publicToken, paymentMethod: created.paymentMethod };

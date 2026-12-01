@@ -29,11 +29,11 @@ let lastSweep = 0;
  * Avança os pedidos com etapas vencidas. Sem `orderId`, varre todos os pedidos em andamento
  * (no máximo a cada 15 s por servidor). Nunca lança erro: falhas só vão para o log.
  */
-export async function advanceDueOrders(opts: { orderId?: string; settings?: Settings } = {}) {
+export async function advanceDueOrders(opts: { orderId?: string; settings?: Settings; force?: boolean } = {}) {
   try {
     const s = opts.settings ?? (await getSettings());
     if (!s.automation.enabled) return 0;
-    if (!opts.orderId) {
+    if (!opts.orderId && !opts.force) {
       if (Date.now() - lastSweep < 15_000) return 0;
       lastSweep = Date.now();
     }

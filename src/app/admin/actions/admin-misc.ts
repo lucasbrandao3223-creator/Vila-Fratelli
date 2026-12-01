@@ -256,3 +256,27 @@ export async function applyAdjustmentsAction(_: AdminState, fd: FormData): Promi
   revalidatePath("/", "layout");
   return done.length ? { ok: true, message: `Ajustes aplicados: ${done.join("; ")}.` } : { error: "Nenhum ajuste pôde ser aplicado agora." };
 }
+
+// ───────── Relógio da automação (a cada minuto) ─────────
+
+export async function enableClockAction(): Promise<AdminState> {
+  const user = await requireStaff("settings");
+  const { enableSupabaseClock } = await import("@/lib/services/realtime-clock");
+  try {
+    await enableSupabaseClock();
+  } catch (e) {
+    return { error: e instanceof Error ? `${e.message} Use a opção 2 abaixo (serviço externo gratuito).` : "Não foi possível ativar." };
+  }
+  await audit(user, "clock_enable", "settings", "pg_cron");
+  revalidatePath("/admin/configuracoes");
+  return { ok: true, message: "Relógio ligado: os pedidos avançam a cada minuto, mesmo com o site fechado." };
+}
+
+export async function disableClockAction(): Promise<AdminState> {
+  const user = await requireStaff("settings");
+  const { disableSupabaseClock } = await import("@/lib/services/realtime-clock");
+  await disableSupabaseClock();
+  await audit(user, "clock_disable", "settings", "pg_cron");
+  revalidatePath("/admin/configuracoes");
+  return { ok: true, message: "Relógio desligado." };
+}

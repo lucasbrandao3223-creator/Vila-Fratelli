@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ChefHat, BarChart3, Boxes, ClipboardList, Cog, Gift, MapPinned, Menu, MessageSquareQuote, Percent, ScrollText, ShieldCheck, Ticket, Users, X, ExternalLink, LayoutList } from "lucide-react";
+import { LockKeyhole, ChefHat, BarChart3, Boxes, ClipboardList, Cog, Gift, MapPinned, Menu, MessageSquareQuote, Percent, ScrollText, ShieldCheck, Ticket, Users, X, ExternalLink, LayoutList } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import type { Permission } from "@/lib/auth/permissions";
@@ -22,6 +22,7 @@ const NAV: { href: string; label: string; icon: typeof BarChart3; perm: Permissi
   { href: "/admin/configuracoes", label: "Configurações", icon: Cog, perm: "settings", group: "Loja" },
   { href: "/admin/equipe", label: "Equipe", icon: ShieldCheck, perm: "team", group: "Loja" },
   { href: "/admin/logs", label: "Registro de atividades", icon: ScrollText, perm: "logs", group: "Loja" },
+  { href: "/admin/seguranca", label: "Minha segurança", icon: LockKeyhole, perm: "dashboard", group: "Conta" },
 ];
 
 export function AdminSidebar({ allowed, pending }: { allowed: Permission[]; pending: number }) {

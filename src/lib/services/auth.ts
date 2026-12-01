@@ -10,11 +10,12 @@ import { logger } from "@/lib/logger";
 import { creditPoints } from "./loyalty";
 import { getSettings } from "./settings";
 import { logAccess } from "./audit";
+import { twoFactorEnabled } from "./two-factor";
 
 const LOCK_AFTER = 8; // falhas seguidas na conta
 const LOCK_MINUTES = 15;
 
-export type AuthResult = { ok: true; role: schema.UserRole } | { ok: false; error: string };
+export type AuthResult = { ok: true; role: schema.UserRole } | { ok: false; error: string; needs2fa?: string };
 
 export async function findUserByEmail(email: string) {
   const rows = await db.select().from(schema.users).where(sql`lower(${schema.users.email}) = ${email.toLowerCase()}`).limit(1);
@@ -48,6 +49,8 @@ export async function login(email: string, password: string, ip: string): Promis
   }
   await db.update(schema.users).set({ failedLogins: 0, lockedUntil: null, lastLoginAt: new Date() }).where(eq(schema.users.id, user.id));
   await resetRateLimit(`login:email:${email.toLowerCase()}`);
+  // Verificação em duas etapas: senha certa, mas a sessão só abre depois do código do aplicativo
+  if (await twoFactorEnabled(user.id)) return { ok: false, error: "Digite o código do aplicativo autenticador.", needs2fa: user.id };
   await createSession(user);
   await logAccess("login", user);
   return { ok: true, role: user.role };

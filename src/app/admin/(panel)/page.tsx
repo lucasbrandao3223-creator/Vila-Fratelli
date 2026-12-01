@@ -10,6 +10,7 @@ import { listAdjustments } from "@/lib/services/adjustments";
 import { applyAdjustmentsAction } from "../actions/admin-misc";
 import { ActionForm } from "@/components/admin/action-form";
 import { Checkbox } from "@/components/ui/field";
+import { PushToggle } from "@/components/admin/push-toggle";
 import { getDashboard, PERIOD_LABELS, type Period } from "@/lib/services/dashboard";
 import { PAYMENT_LABELS, STATUS_LABELS } from "@/lib/services/orders";
 import { setupChecklist } from "@/lib/settings-schema";
@@ -51,6 +52,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           </nav>
         }
       />
+
+      {can(user.role, "orders") && (
+        <Panel title="Aviso de pedido novo no celular" description="Ligue em cada celular ou computador que deve tocar quando chegar pedido — funciona mesmo com o site fechado. No iPhone, primeiro adicione o site à Tela de Início.">
+          <PushToggle />
+        </Panel>
+      )}
 
       {adjustments.length > 0 && (
         <Panel title="Ajustes recomendados" description="Melhorias prontas para aplicar no site com um clique. Marque as que quiser." className="border-rosso-500/30 bg-rosso-50/40">

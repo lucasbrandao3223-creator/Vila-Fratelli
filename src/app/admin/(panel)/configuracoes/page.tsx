@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { requireStaff } from "@/lib/auth/session";
 import { getSettings } from "@/lib/services/settings";
-import { saveSettingsAction } from "../../actions/admin-misc";
+import { saveSettingsAction, enableClockAction, disableClockAction } from "../../actions/admin-misc";
+import { CopyButton } from "@/components/site/copy-button";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminHeader, Panel } from "@/components/admin/ui";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/field";
@@ -26,6 +27,8 @@ function Status({ ok, label }: { ok: boolean; label: string }) {
 export default async function SettingsAdmin() {
   await requireStaff("settings");
   const s = await getSettings();
+  const { clockStatus, clockUrl } = await import("@/lib/services/realtime-clock");
+  const [clock, clockLink] = await Promise.all([clockStatus(), clockUrl()]);
   const nav = [
     ["automacao", "Automação de pedidos"],
     ["loja", "Loja"],
@@ -84,9 +87,45 @@ export default async function SettingsAdmin() {
           </div>
           <p className="text-xs text-ink-500">
             Pedidos com pagamento online só são confirmados depois que o pagamento é aprovado. Pedidos agendados entram em preparo com antecedência para ficarem prontos no horário escolhido. As
-            etapas avançam quando o cliente ou a equipe abrem o pedido ou o painel (a página de acompanhamento do cliente se atualiza sozinha).
+            etapas avançam a cada minuto com o relógio abaixo ligado (sem ele, quando o cliente ou a equipe abrem o pedido ou o painel).
           </p>
         </ActionForm>
+        <div id="relogio" className="mt-6 space-y-4 border-t border-ink-200/60 pt-5">
+          <div>
+            <p className="font-semibold text-ink-900">Relógio da automação (a cada minuto)</p>
+            <p className="text-sm text-ink-600">Faz os pedidos avançarem na hora certa mesmo sem ninguém com o site aberto — e as notificações saem na hora.</p>
+          </div>
+          {clock?.active ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-basil-50 px-3 py-1 text-sm font-semibold text-basil-700">
+                Ligado no Supabase{clock.lastRun ? ` · última execução ${new Date(clock.lastRun).toLocaleTimeString("pt-BR", { timeZone: s.timezone, hour: "2-digit", minute: "2-digit" })}${clock.lastStatus && clock.lastStatus !== "succeeded" ? ` (${clock.lastStatus})` : ""}` : ""}
+              </span>
+              <ActionForm action={disableClockAction} submitLabel="Desligar relógio" submitVariant="ghost" submitSize="sm" className="space-y-0">
+                {null}
+              </ActionForm>
+            </div>
+          ) : (
+            <>
+              <div className="rounded-2xl bg-cream-50 p-4">
+                <p className="text-sm font-semibold text-ink-800">Opção 1 — automático (recomendado)</p>
+                <p className="mb-3 text-sm text-ink-600">Usa o agendador do próprio Supabase, sem custo. Um clique.</p>
+                <ActionForm action={enableClockAction} submitLabel="Ligar relógio no Supabase" submitSize="sm" className="space-y-0">
+                  {null}
+                </ActionForm>
+              </div>
+              <div className="rounded-2xl bg-cream-50 p-4 text-sm text-ink-700">
+                <p className="font-semibold text-ink-800">Opção 2 — serviço externo gratuito</p>
+                <p className="mt-1">
+                  Crie uma conta grátis em <strong>cron-job.org</strong>, clique em “Create cronjob”, cole o endereço abaixo e escolha “Every 1 minute”. Não compartilhe este endereço: ele tem um código secreto.
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <code className="max-w-full rounded-lg bg-paper px-2 py-1 font-mono text-xs break-all ring-1 ring-ink-200">{clockLink}</code>
+                  <CopyButton text={clockLink} label="Copiar endereço" />
+                </div>
+              </div>
+            </>
+          )}
+        </div>
       </Panel>
 
       <Panel id="loja" title="Loja">

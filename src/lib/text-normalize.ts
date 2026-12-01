@@ -9,8 +9,10 @@ export function sentenceItem(item: string) {
   return t ? t[0]!.toLocaleUpperCase("pt-BR") + t.slice(1) : t;
 }
 /** "Molho De Tomate, Muçarela, Presunto Picado" → "Molho de tomate, muçarela, presunto picado". */
-export function normalizeDescription(text: string) {
-  if (!text) return text;
+const TYPOS: [RegExp, string][] = [[/\bContra Fiet\b/g, "Contra Filet"]];
+export function normalizeDescription(raw: string) {
+  if (!raw) return raw;
+  const text = TYPOS.reduce((t, [re, to]) => t.replace(re, to), raw);
   const words = text.split(/\s+/).filter((w) => /^[A-Za-zÀ-ÿ]/.test(w));
   const capitalized = words.filter((w) => /^[A-ZÀ-Ý]/.test(w)).length;
   if (words.length < 3 || capitalized / words.length < 0.6) return text; // já está em texto normal
@@ -23,7 +25,9 @@ export function normalizeDescription(text: string) {
 }
 /** Nome do produto: mantém as maiúsculas, mas "Frango Com Legumes Na Manteiga" → "Frango com Legumes na Manteiga". */
 export function normalizeName(name: string) {
-  return name
+  // parêntese que ficou sem fechar na importação: "Heineken (Long Neck" → "Heineken (Long Neck)"
+  const balanced = name.split("(").length > name.split(")").length ? `${name})` : name;
+  return balanced
     .split(" ")
     .map((w, i) => (i > 0 && SMALL.has(w.toLocaleLowerCase("pt-BR")) ? w.toLocaleLowerCase("pt-BR") : w))
     .join(" ");

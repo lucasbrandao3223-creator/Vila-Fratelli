@@ -30,6 +30,7 @@ export async function loginAction(_: FormState, fd: FormData): Promise<FormState
   const parsed = z.object({ email: emailSchema, password: z.string().min(1, "Informe a senha.").max(128) }).safeParse({ email: fd.get("email"), password: fd.get("password") });
   if (!parsed.success) return { error: "Verifique os campos.", fields: fieldErrors(parsed.error), values: keep(fd, ["email"]) };
   const r = await login(parsed.data.email, parsed.data.password, await clientIp());
+  if (!r.ok && r.needs2fa) return { error: "Esta conta usa verificação em duas etapas: entre pelo login do painel (/admin/login).", values: keep(fd, ["email"]) };
   if (!r.ok) return { error: r.error, values: keep(fd, ["email"]) };
   redirect(isStaff(r.role) && !fd.get("next") ? "/admin" : safeNext(fd.get("next")));
 }
