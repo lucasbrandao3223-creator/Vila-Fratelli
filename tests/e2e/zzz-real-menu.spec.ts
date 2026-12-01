@@ -85,3 +85,33 @@ test("agendamento pelo ajuste recomendado + bebida alcoólica exige confirmar 18
   });
   expect(res.status()).toBeGreaterThanOrEqual(400);
 });
+
+test("buscador de CEP: digita o CEP ou acha pela rua, e o bairro/taxa vêm sozinhos", async ({ page }) => {
+  // respostas simuladas do ViaCEP (o teste não depende da internet)
+  await page.route("https://viacep.com.br/ws/13184210/json/", (r) => r.fulfill({ json: { cep: "13184-210", logradouro: "Avenida Santana", bairro: "Jardim Teste Amanda", localidade: "Hortolândia", uf: "SP" } }));
+  await page.route("https://viacep.com.br/ws/99999999/json/", (r) => r.fulfill({ json: { erro: "true" } }));
+  await page.route(/viacep\.com\.br\/ws\/SP\/.+\/rosolem\/json/i, (r) => r.fulfill({ json: [{ cep: "13183-001", logradouro: "Rua do Teste Rosolém", bairro: "Rosolém Teste", localidade: "Hortolândia", uf: "SP" }] }));
+
+  await page.goto("/cardapio");
+  await page.getByRole("tab", { name: "Refrigerantes e Água" }).click();
+  await page.getByRole("button", { name: /^Adicionar .* ao carrinho$/ }).first().click();
+  await page.goto("/checkout");
+  await page.getByRole("radio", { name: /Entrega/ }).first().click();
+
+  const cep = page.getByLabel("CEP");
+  await cep.fill("99999999");
+  await expect(page.getByText(/CEP não encontrado/)).toBeVisible();
+  await cep.fill("13184210");
+  await expect(cep).toHaveValue("13184-210"); // máscara
+  await expect(page.getByLabel("Rua / avenida")).toHaveValue("Avenida Santana");
+  await expect(page.getByText("Taxa de entrega: R$ 5,00 · 30–45 min")).toBeVisible();
+  await expect(page.getByLabel("Número")).toBeFocused();
+
+  await page.getByRole("button", { name: "Não sei meu CEP" }).click();
+  await page.getByLabel(/Nome da rua em/).fill("rosolem");
+  await page.getByRole("button", { name: "Buscar" }).click();
+  await page.getByRole("button", { name: /Rua do Teste Rosolém/ }).click();
+  await expect(cep).toHaveValue("13183-001");
+  await expect(page.getByLabel("Rua / avenida")).toHaveValue("Rua do Teste Rosolém");
+  await expect(page.getByText("Taxa de entrega: R$ 15,00 · 40–60 min")).toBeVisible();
+});

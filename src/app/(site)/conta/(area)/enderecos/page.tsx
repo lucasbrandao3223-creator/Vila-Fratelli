@@ -1,3 +1,4 @@
+import { getSettings } from "@/lib/services/settings";
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
 import { requireCustomer } from "@/lib/auth/session";
@@ -13,7 +14,7 @@ export const metadata: Metadata = { title: "Endereços", robots: { index: false 
 
 export default async function AddressesPage() {
   const user = await requireCustomer("/conta/enderecos");
-  const [addresses, neighborhoods] = await Promise.all([userAddresses(user.id), getActiveNeighborhoods()]);
+  const [addresses, neighborhoods, s] = await Promise.all([userAddresses(user.id), getActiveNeighborhoods(), getSettings()]);
   return (
     <div className="grid gap-8 xl:grid-cols-[1fr_22rem]">
       <section>
@@ -57,7 +58,7 @@ export default async function AddressesPage() {
       </section>
       <section className="rounded-3xl border border-ink-200/70 bg-paper p-6 shadow-soft xl:self-start">
         <h2 className="mb-4 font-display text-xl font-semibold text-ink-900">Novo endereço</h2>
-        <AddressForm neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents }))} />
+        <AddressForm neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents }))} city={s.address.city || undefined} uf={s.address.state || undefined} />
       </section>
     </div>
   );

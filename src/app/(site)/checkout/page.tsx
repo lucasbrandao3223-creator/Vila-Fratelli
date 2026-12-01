@@ -40,6 +40,8 @@ export default async function CheckoutPage() {
         pickupEnabled={s.ordering.pickupEnabled}
         whatsapp={s.contact.whatsapp}
         alcoholIds={alcoholIds}
+        storeCity={s.address.city || undefined}
+        storeUf={s.address.state || undefined}
         pickupEta={s.ordering.pickupEtaMinutes}
         storeAddress={[s.address.street, s.address.number, s.address.neighborhood].filter(Boolean).join(", ")}
         methods={methods}

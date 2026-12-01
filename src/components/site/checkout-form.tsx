@@ -1,5 +1,6 @@
 "use client";
-import { NeighborhoodPicker, searchKey } from "./neighborhood-picker";
+import { NeighborhoodPicker, matchNeighborhoods, searchKey } from "./neighborhood-picker";
+import { CepFinder, type CepAddress } from "./cep-finder";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,7 +13,7 @@ import { Button, LinkButton } from "@/components/ui/button";
 import { Field, Input, Select, Textarea, Checkbox } from "@/components/ui/field";
 import { Alert, EmptyState } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
-import { cn, formatMoney, onlyDigits, parseMoney, formatPhone, formatCep } from "@/lib/utils";
+import { cn, formatMoney, onlyDigits, parseMoney, formatPhone } from "@/lib/utils";
 import { formatSlotLabel } from "@/lib/time";
 
 type Method = { value: "pix" | "pix_on_delivery" | "cash" | "card_on_delivery" | "online"; label: string; hint: string };
@@ -24,6 +25,8 @@ type Props = {
   pickupEnabled: boolean;
   whatsapp?: string;
   alcoholIds?: string[];
+  storeCity?: string;
+  storeUf?: string;
   pickupEta: number | null;
   storeAddress: string;
   methods: Method[];
@@ -79,8 +82,8 @@ export function CheckoutForm(props: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [cepLoading, setCepLoading] = useState(false);
   const [idempotencyKey] = useState(newKey);
+  const [cepHood, setCepHood] = useState<string | null>(null);
 
   // Endereço salvo → preenche bairro do carrinho
   useEffect(() => {
@@ -106,25 +109,17 @@ export function CheckoutForm(props: Props) {
     } else setAddr({ cep: "", street: "", number: "", complement: "", reference: "" });
   };
 
-  const lookupCep = async (cep: string) => {
-    const d = onlyDigits(cep);
-    if (d.length !== 8) return;
-    setCepLoading(true);
-    try {
-      const res = await fetch(`https://viacep.com.br/ws/${d}/json/`, { signal: AbortSignal.timeout(6000) });
-      const data = await res.json();
-      if (data.erro) setErrors((e) => ({ ...e, "address.cep": "CEP não encontrado. Preencha o endereço manualmente." }));
-      else {
-        setAddr((a) => ({ ...a, street: data.logradouro || a.street }));
-        const match = props.neighborhoods.find((n) => searchKey(n.name) === searchKey(String(data.bairro ?? "")));
-        if (match) cart.setMeta({ neighborhoodId: match.id });
-        setErrors((e) => ({ ...e, "address.cep": "" }));
-      }
-    } catch {
-      /* consulta opcional: segue com preenchimento manual */
-    } finally {
-      setCepLoading(false);
-    }
+  // CEP encontrado (digitado ou escolhido pela rua): preenche a rua e escolhe o bairro atendido
+  const onCepFound = (a: CepAddress) => {
+    if (a.street) setAddr((x) => ({ ...x, street: a.street }));
+    setErrors((e) => ({ ...e, "address.cep": "" }));
+    const exact = props.neighborhoods.find((n) => searchKey(n.name) === searchKey(a.neighborhood));
+    const similar = exact ? [exact] : a.neighborhood ? matchNeighborhoods(props.neighborhoods, a.neighborhood) : [];
+    if (similar.length === 1) {
+      cart.setMeta({ neighborhoodId: similar[0]!.id });
+      setCepHood(null);
+    } else setCepHood(a.neighborhood || null);
+    window.setTimeout(() => document.getElementById(a.street ? "number" : "street")?.focus(), 50);
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -273,8 +268,8 @@ export function CheckoutForm(props: Props) {
                 </Field>
               )}
               <div className="grid gap-4 sm:grid-cols-6">
-                <Field label="CEP" htmlFor="cep" error={err("address.cep")} hint={cepLoading ? "Buscando endereço…" : "Opcional — preenche a rua automaticamente."} className="sm:col-span-2">
-                  <Input id="cep" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={addr.cep} onChange={(e) => setAddr({ ...addr, cep: e.target.value })} onBlur={() => { setAddr((a) => ({ ...a, cep: formatCep(a.cep) })); lookupCep(addr.cep); }} maxLength={9} />
+                <Field label="CEP" htmlFor="cep" error={err("address.cep")} hint="Digite o CEP e preenchemos a rua e o bairro." className="sm:col-span-2">
+                  <CepFinder id="cep" value={addr.cep} onChange={(cep) => setAddr((x) => ({ ...x, cep }))} onFound={onCepFound} city={props.storeCity} uf={props.storeUf} invalid={!!err("address.cep")} />
                 </Field>
                 <Field label="Bairro" htmlFor="neighborhood" error={err("address.neighborhoodId")} required className="sm:col-span-4">
                   <NeighborhoodPicker
@@ -286,6 +281,12 @@ export function CheckoutForm(props: Props) {
                     whatsapp={props.whatsapp}
                     pickupEnabled={props.pickupEnabled}
                   />
+                  {cepHood && !state.neighborhoodId && (
+                    <p className="mt-1.5 rounded-2xl bg-cream-100 p-3 text-sm text-ink-700" role="status">
+                      Pelo CEP, seu bairro é <strong>{cepHood}</strong>. Ele não apareceu na nossa lista de entrega — procure acima com outro nome
+                      {props.whatsapp ? " ou pergunte pelo WhatsApp" : ""}.
+                    </p>
+                  )}
                 </Field>
                 <Field label="Rua / avenida" htmlFor="street" error={err("address.street")} required className="sm:col-span-4">
                   <Input id="street" autoComplete="address-line1" value={addr.street} onChange={(e) => setAddr({ ...addr, street: e.target.value })} aria-invalid={!!err("address.street")} maxLength={160} />
