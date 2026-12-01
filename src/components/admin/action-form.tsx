@@ -1,5 +1,5 @@
 "use client";
-import { useFormAction } from "@/lib/use-form-action";
+import { ACTION_FAILED, useFormAction } from "@/lib/use-form-action";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
@@ -33,15 +33,28 @@ export function ActionForm({
   submitSize?: "sm" | "md";
   id?: string;
 }) {
-  const [state, dispatch, pending] = useFormAction(action, null);
   const toast = useToast();
+  // Avisos disparados assim que a ação termina: aparecem mesmo se o formulário sumir da tela
+  // (ex.: ao marcar o pedido como entregue, o quadro de status deixa de existir).
+  const notify = async (prev: AdminState, fd: FormData) => {
+    let r: AdminState;
+    try {
+      r = await action(prev, fd);
+    } catch (e) {
+      const digest = (e as { digest?: unknown } | null)?.digest;
+      if (typeof digest === "string" && digest.startsWith("NEXT_")) throw e;
+      console.error(e);
+      r = { error: ACTION_FAILED };
+    }
+    if (r?.ok && r.message !== "") toast({ tone: "success", title: r.message ?? "Alterações salvas" });
+    else if (r?.error) toast({ tone: "error", title: r.error });
+    return r;
+  };
+  const [state, dispatch, pending] = useFormAction(notify, null);
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (!state) return;
-    if (state.ok) {
-      if (state.message !== "") toast({ tone: "success", title: state.message ?? "Alterações salvas" });
-      if (resetOnSuccess) ref.current?.reset();
-    } else if (state.error) toast({ tone: "error", title: state.error });
+    if (state.ok && resetOnSuccess) ref.current?.reset();
     // marca campos inválidos
     const form = ref.current;
     if (!form) return;
@@ -57,7 +70,7 @@ export function ActionForm({
       p.textContent = msg;
       el.insertAdjacentElement("afterend", p);
     }
-  }, [state, toast, resetOnSuccess]);
+  }, [state, resetOnSuccess]);
   return (
     <form ref={ref} id={id} onSubmit={dispatch} className={cn("space-y-4", className)} noValidate>
       {children}

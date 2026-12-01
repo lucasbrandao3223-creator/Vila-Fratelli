@@ -147,6 +147,14 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
             </Panel>
           )}
 
+          {final && (
+            <Panel title="Status" className="print:hidden">
+              <p className="text-sm text-ink-700">
+                Pedido <strong>{STATUS_LABELS[order.status].toLowerCase()}</strong>: ele já foi finalizado e o status não muda mais. O pagamento ainda pode ser ajustado abaixo.
+              </p>
+            </Panel>
+          )}
+
           <Panel title="Cliente">
             <p className="text-lg font-semibold text-ink-900">{order.customerName}</p>
             <p className="text-sm text-ink-600">{formatPhone(order.customerPhone)}</p>
