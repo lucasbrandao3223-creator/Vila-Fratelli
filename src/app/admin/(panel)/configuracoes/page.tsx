@@ -27,12 +27,14 @@ export default async function SettingsAdmin() {
   await requireStaff("settings");
   const s = await getSettings();
   const nav = [
+    ["automacao", "Automação de pedidos"],
     ["loja", "Loja"],
     ["contato", "Contato"],
     ["endereco", "Endereço"],
     ["pagamentos", "Pagamentos"],
     ["integracoes", "Integrações"],
     ["assistente", "Assistente IA"],
+    ["avaliacoes-google", "Avaliações no Google"],
     ["seo", "SEO"],
     ["legal", "Dados legais"],
     ["manutencao", "Manutenção"],
@@ -48,6 +50,44 @@ export default async function SettingsAdmin() {
           </a>
         ))}
       </nav>
+
+      <Panel
+        id="automacao"
+        title="Automação de pedidos"
+        description="Os pedidos avançam de etapa sozinhos: confirmado, em preparo, saiu para entrega (ou pronto para retirada). O cliente acompanha tudo pela página do pedido. Você continua podendo avançar ou cancelar manualmente a qualquer momento."
+      >
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="automation" />
+          <Checkbox name="enabled" defaultChecked={s.automation.enabled} label="Avançar os pedidos automaticamente" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Field label="Confirmar o pedido após (min)" htmlFor="confirmAfter" hint="0 = confirma na hora em que chega">
+              <Input id="confirmAfter" name="confirmAfter" type="number" inputMode="numeric" min={0} max={120} defaultValue={s.automation.confirmAfter} />
+            </Field>
+            <Field label="Começar o preparo após (min)" htmlFor="preparingAfter" hint="Contado a partir da confirmação">
+              <Input id="preparingAfter" name="preparingAfter" type="number" inputMode="numeric" min={0} max={240} defaultValue={s.automation.preparingAfter} />
+            </Field>
+            <Field label="Tempo de preparo (min)" htmlFor="readyAfter" hint="Depois disso: saiu para entrega / pronto para retirada">
+              <Input id="readyAfter" name="readyAfter" type="number" inputMode="numeric" min={1} max={240} defaultValue={s.automation.readyAfter} />
+            </Field>
+            <Field label="Tempo médio de entrega (min)" htmlFor="deliveryMinutes" hint="Usado em pedidos agendados e na opção abaixo">
+              <Input id="deliveryMinutes" name="deliveryMinutes" type="number" inputMode="numeric" min={1} max={240} defaultValue={s.automation.deliveryMinutes} />
+            </Field>
+          </div>
+          <div className="space-y-2">
+            <Checkbox
+              name="autoDeliver"
+              defaultChecked={s.automation.autoDeliver}
+              label="Marcar como entregue automaticamente"
+              description="Após o tempo médio de entrega (ou de espera na retirada). Deixe desligado se prefere confirmar a entrega você mesmo — é quando o cliente ganha os pontos de fidelidade."
+            />
+            <Checkbox name="waitPixPayment" defaultChecked={s.automation.waitPixPayment} label="Pedidos com Pix: só confirmar depois que eu marcar o pagamento como pago" />
+          </div>
+          <p className="text-xs text-ink-500">
+            Pedidos com pagamento online só são confirmados depois que o pagamento é aprovado. Pedidos agendados entram em preparo com antecedência para ficarem prontos no horário escolhido. As
+            etapas avançam quando o cliente ou a equipe abrem o pedido ou o painel (a página de acompanhamento do cliente se atualiza sozinha).
+          </p>
+        </ActionForm>
+      </Panel>
 
       <Panel id="loja" title="Loja">
         <ActionForm action={saveSettingsAction}>
@@ -190,6 +230,26 @@ export default async function SettingsAdmin() {
         </ActionForm>
       </Panel>
 
+      <Panel
+        id="avaliacoes-google"
+        title="Avaliações no Google"
+        description="Depois de avaliar um pedido no site, o cliente vê um botão para publicar a avaliação também no Google (o texto é copiado para ele só colar). O Google não permite publicar avaliações em nome do cliente: ele precisa confirmar lá, com a conta Google dele."
+      >
+        <ActionForm action={saveSettingsAction}>
+          <input type="hidden" name="section" value="reviews" />
+          <Field
+            label="Link para avaliar no Google"
+            htmlFor="googleReviewUrl"
+            hint="No Perfil da Empresa no Google: “Pedir avaliações” → copie o link (ex.: https://g.page/r/…/review). Deixe em branco para não mostrar o botão."
+          >
+            <Input id="googleReviewUrl" name="googleReviewUrl" type="url" inputMode="url" placeholder="https://g.page/r/..." defaultValue={s.reviews.googleReviewUrl} />
+          </Field>
+          <p className="text-xs text-ink-500">
+            O botão aparece para todos que avaliam, com qualquer nota. Pelas regras do Google, não é permitido pedir avaliação no Google só para quem deu nota alta.
+          </p>
+        </ActionForm>
+      </Panel>
+
       <Panel id="seo" title="SEO" description="Título e descrição exibidos no Google. Deixe em branco para usar o padrão.">
         <ActionForm action={saveSettingsAction}>
           <input type="hidden" name="section" value="seo" />
@@ -206,7 +266,11 @@ export default async function SettingsAdmin() {
             <Field label="Razão social" htmlFor="companyName"><Input id="companyName" name="companyName" defaultValue={s.legal.companyName} /></Field>
             <Field label="CNPJ" htmlFor="cnpj"><Input id="cnpj" name="cnpj" defaultValue={s.legal.cnpj} /></Field>
             <Field label="E-mail para privacidade (LGPD)" htmlFor="privacyEmail"><Input id="privacyEmail" name="privacyEmail" type="email" defaultValue={s.legal.privacyEmail} /></Field>
+            <Field label="Encarregado de dados (opcional)" htmlFor="privacyOfficer" hint="Nome de quem responde pedidos sobre dados pessoais. Pequenas empresas podem só informar o e-mail."><Input id="privacyOfficer" name="privacyOfficer" defaultValue={s.legal.privacyOfficer} /></Field>
+            <Field label="Prazo para reembolso (dias)" htmlFor="refundDays" hint="Em quantos dias o dinheiro é devolvido quando há reembolso. Aparece na política de reembolso."><Input id="refundDays" name="refundDays" type="number" inputMode="numeric" min={1} max={60} defaultValue={s.legal.refundDays ?? ""} /></Field>
           </div>
+          <Checkbox name="sellsAlcohol" defaultChecked={s.legal.sellsAlcohol} label="Vendo bebidas alcoólicas" description="Mostra o aviso obrigatório “Venda proibida para menores de 18 anos” no rodapé, no carrinho e nos termos." />
+          <p className="text-xs text-ink-500">O rodapé mostra razão social, CNPJ, endereço e contatos, como exige a lei do comércio eletrônico (Decreto 7.962/2013). Preencha também o endereço e o contato.</p>
         </ActionForm>
       </Panel>
 

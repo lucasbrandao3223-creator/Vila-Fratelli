@@ -78,6 +78,22 @@ export const settingsSchema = z.object({
       welcomeBonus: z.number().int().min(0).max(100000).default(0),
     })
     .prefault({}),
+  automation: z
+    .object({
+      enabled: z.boolean().default(true),
+      confirmAfter: z.number().int().min(0).max(120).default(0), // minutos após o pedido chegar
+      preparingAfter: z.number().int().min(0).max(240).default(5), // minutos após confirmar
+      readyAfter: z.number().int().min(1).max(240).default(25), // tempo de preparo
+      autoDeliver: z.boolean().default(false),
+      deliveryMinutes: z.number().int().min(1).max(240).default(30), // tempo médio de entrega/retirada
+      waitPixPayment: z.boolean().default(false),
+    })
+    .prefault({}),
+  reviews: z
+    .object({
+      googleReviewUrl: str(500),
+    })
+    .prefault({}),
   notifications: z
     .object({
       whatsappAutoStatus: z.boolean().default(false),
@@ -104,6 +120,9 @@ export const settingsSchema = z.object({
       companyName: str(120),
       cnpj: str(20),
       privacyEmail: str(120),
+      privacyOfficer: str(120), // encarregado (LGPD) — opcional para agentes de pequeno porte
+      refundDays: z.number().int().min(1).max(60).nullable().default(null), // prazo para devolver o dinheiro
+      sellsAlcohol: z.boolean().default(false),
     })
     .prefault({}),
   maintenance: z
@@ -150,7 +169,10 @@ export function setupChecklist(s: Settings, counts: { neighborhoods: number; hou
     { label: "Produtos com preços revisados", done: counts.products > 0, href: "/admin/produtos" },
     { label: "Chave Pix (se aceitar Pix)", done: !s.payments.pixEnabled || !!s.payments.pixKey, href: "/admin/configuracoes#pagamentos" },
     { label: "Texto \"Sobre nós\"", done: !!s.store.aboutText, href: "/admin/configuracoes#loja" },
-    { label: "Razão social / CNPJ (políticas)", done: !!s.legal.companyName, href: "/admin/configuracoes#legal" },
+    { label: "Razão social e CNPJ (rodapé e políticas)", done: !!s.legal.companyName && !!s.legal.cnpj, href: "/admin/configuracoes#legal" },
+    { label: "E-mail para pedidos de privacidade (LGPD)", done: !!(s.legal.privacyEmail || s.contact.email), href: "/admin/configuracoes#legal" },
+    { label: "Prazo de reembolso", done: s.legal.refundDays !== null, href: "/admin/configuracoes#legal" },
+    { label: "Link de avaliação no Google (opcional)", done: !!s.reviews.googleReviewUrl, href: "/admin/configuracoes#avaliacoes-google" },
   ];
   return items;
 }

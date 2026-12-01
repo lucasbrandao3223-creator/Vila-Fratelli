@@ -114,7 +114,37 @@ export async function saveSettingsAction(_: AdminState, fd: FormData): Promise<A
     } else if (section === "legal") {
       const email = str(fd, "privacyEmail", 120);
       if (email && !emailSchema.safeParse(email).success) return { error: "E-mail inválido.", fields: { privacyEmail: "E-mail inválido." } };
-      await saveSettings({ legal: { companyName: str(fd, "companyName", 120), cnpj: str(fd, "cnpj", 20), privacyEmail: email } });
+      const days = Number(fd.get("refundDays"));
+      await saveSettings({
+        legal: {
+          companyName: str(fd, "companyName", 120),
+          cnpj: str(fd, "cnpj", 20),
+          privacyEmail: email,
+          privacyOfficer: str(fd, "privacyOfficer", 120),
+          refundDays: String(fd.get("refundDays") ?? "").trim() && Number.isInteger(days) && days >= 1 && days <= 60 ? days : null,
+          sellsAlcohol: bool(fd, "sellsAlcohol"),
+        },
+      });
+    } else if (section === "automation") {
+      const num = (k: string, min: number, max: number, def: number) => {
+        const n = Number(fd.get(k));
+        return Number.isFinite(n) && String(fd.get(k) ?? "").trim() !== "" ? Math.min(max, Math.max(min, Math.round(n))) : def;
+      };
+      await saveSettings({
+        automation: {
+          enabled: bool(fd, "enabled"),
+          confirmAfter: num("confirmAfter", 0, 120, s.automation.confirmAfter),
+          preparingAfter: num("preparingAfter", 0, 240, s.automation.preparingAfter),
+          readyAfter: num("readyAfter", 1, 240, s.automation.readyAfter),
+          deliveryMinutes: num("deliveryMinutes", 1, 240, s.automation.deliveryMinutes),
+          autoDeliver: bool(fd, "autoDeliver"),
+          waitPixPayment: bool(fd, "waitPixPayment"),
+        },
+      });
+    } else if (section === "reviews") {
+      const url = str(fd, "googleReviewUrl", 500);
+      if (url && !/^https:\/\/[^\s]+$/.test(url)) return { error: "O link deve começar com https://", fields: { googleReviewUrl: "Link inválido." } };
+      await saveSettings({ reviews: { googleReviewUrl: url } });
     } else if (section === "assistant") {
       await saveSettings({ assistant: { enabled: bool(fd, "enabled"), extraInfo: str(fd, "extraInfo", 3000) } });
     } else if (section === "maintenance") {

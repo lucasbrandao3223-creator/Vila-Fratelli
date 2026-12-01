@@ -9,6 +9,7 @@ import { buildOrderWhatsappMessage } from "@/lib/whatsapp-message";
 import { OrderTracker } from "@/components/site/order-tracker";
 import { CopyButton } from "@/components/site/copy-button";
 import { ReviewForm } from "@/components/site/review-form";
+import { GoogleReviewPrompt } from "@/components/site/google-review-prompt";
 import { ReorderButton } from "@/components/site/reorder-button";
 import { LinkButton, buttonClass } from "@/components/ui/button";
 import { Alert, Badge, Stars } from "@/components/ui/misc";
@@ -109,9 +110,10 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                     <Stars value={review.rating} size={20} />
                     {review.comment && <p className="mt-2 text-ink-700">{review.comment}</p>}
                     <p className="mt-2 text-xs text-ink-500">{review.status === "approved" ? "Publicada" : review.status === "pending" ? "Aguardando revisão" : "Não publicada"}</p>
+                    {s.reviews.googleReviewUrl && <GoogleReviewPrompt url={s.reviews.googleReviewUrl} comment={review.comment} />}
                   </div>
                 ) : (
-                  <ReviewForm token={order.publicToken} />
+                  <ReviewForm token={order.publicToken} googleReviewUrl={s.reviews.googleReviewUrl || undefined} />
                 )}
               </div>
             </section>

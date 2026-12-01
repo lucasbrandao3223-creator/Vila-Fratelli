@@ -3,6 +3,7 @@ import { db, schema } from "@/lib/db";
 import { getPayment, mercadoPagoConfigured, verifyWebhookSignature } from "@/lib/payments/mercadopago";
 import { json } from "@/lib/api";
 import { logger } from "@/lib/logger";
+import { advanceDueOrders } from "@/lib/services/order-automation";
 
 /** Webhook do Mercado Pago: confirma pagamentos consultando a API (nunca confia só no corpo recebido). */
 export async function POST(req: Request) {
@@ -27,6 +28,7 @@ export async function POST(req: Request) {
     const amountOk = Math.round(p.transaction_amount * 100) === order.totalCents;
     const status = p.status === "approved" && amountOk ? "paid" : p.status === "rejected" || p.status === "cancelled" ? "failed" : p.status === "refunded" ? "refunded" : null;
     if (status) await db.update(schema.orders).set({ paymentStatus: status, paymentReference: String(p.id), updatedAt: new Date() }).where(eq(schema.orders.id, order.id));
+    if (status === "paid") await advanceDueOrders({ orderId: order.id }); // pago → confirmação automática
     if (p.status === "approved" && !amountOk) logger.error("mp_amount_mismatch", { orderId: order.id });
   } catch (error) {
     logger.error("mp_webhook_failed", { error });

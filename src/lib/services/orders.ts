@@ -7,6 +7,7 @@ import { getSettings, onlinePaymentAvailable } from "./settings";
 import { getActiveNeighborhoods, getStoreStatus } from "./store";
 import { getBalance, redeemPoints, LoyaltyError, reverseOrderPoints, awardOrderPoints } from "./loyalty";
 import { notifyOrderEvent } from "./notifications";
+import { advanceDueOrders } from "./order-automation";
 import { randomToken } from "@/lib/auth/crypto";
 import type { SessionUser } from "@/lib/auth/session";
 import type { CheckoutInput, QuoteInput } from "@/lib/validation/schemas";
@@ -281,6 +282,7 @@ export async function createOrder(input: CheckoutInput, user: SessionUser | null
     });
 
     notifyOrderEvent(created.id, "created").catch((error) => logger.error("notify_failed", { error, orderId: created.id }));
+    await advanceDueOrders({ orderId: created.id }); // confirmação automática imediata, se configurada
     logger.info("order_created", { number: created.number, total: created.totalCents });
     return { ok: true, orderId: created.id, number: created.number, publicToken: created.publicToken, paymentMethod: created.paymentMethod };
   } catch (e) {
@@ -330,8 +332,10 @@ export function statusFlow(fulfillment: "delivery" | "pickup"): schema.OrderStat
 
 export async function getOrderByToken(token: string) {
   if (!token || token.length > 64) return null;
-  const order = await db.query.orders.findFirst({ where: eq(schema.orders.publicToken, token) });
+  let order = await db.query.orders.findFirst({ where: eq(schema.orders.publicToken, token) });
   if (!order) return null;
+  if (order.status !== "delivered" && order.status !== "canceled" && (await advanceDueOrders({ orderId: order.id })))
+    order = (await db.query.orders.findFirst({ where: eq(schema.orders.id, order.id) })) ?? order;
   const [items, history, review] = await Promise.all([
     db.select().from(schema.orderItems).where(eq(schema.orderItems.orderId, order.id)),
     db.select().from(schema.orderStatusHistory).where(eq(schema.orderStatusHistory.orderId, order.id)).orderBy(asc(schema.orderStatusHistory.createdAt)),
@@ -340,22 +344,36 @@ export async function getOrderByToken(token: string) {
   return { order, items, history, review: review ?? null };
 }
 
-export async function updateOrderStatus(orderId: string, status: schema.OrderStatus, byUserId: string | null, note?: string) {
+export async function updateOrderStatus(
+  orderId: string,
+  status: schema.OrderStatus,
+  byUserId: string | null,
+  note?: string,
+  opts: { expect?: schema.OrderStatus; at?: Date } = {},
+) {
   const order = await db.query.orders.findFirst({ where: eq(schema.orders.id, orderId) });
   if (!order) throw new Error("Pedido não encontrado.");
   if (order.status === status) return order;
+  if (opts.expect && order.status !== opts.expect) return null; // outra pessoa/processo já mudou o status
   if (order.status === "canceled") throw new Error("Pedido cancelado não pode mudar de status.");
   if (status === "out_for_delivery" && order.fulfillment !== "delivery") throw new Error("Pedido de retirada não sai para entrega.");
   if (status === "ready_for_pickup" && order.fulfillment !== "pickup") throw new Error("Pedido de entrega não fica pronto para retirada.");
 
-  const [updated] = await db.transaction(async (tx) => {
-    await tx.insert(schema.orderStatusHistory).values({ orderId, status, note: note || null, byUserId });
-    return tx
+  // Atualiza só se o status ainda for o que lemos: evita duas mudanças simultâneas (painel + automação)
+  const updated = await db.transaction(async (tx) => {
+    const [row] = await tx
       .update(schema.orders)
       .set({ status, updatedAt: new Date(), cancelReason: status === "canceled" ? note || null : order.cancelReason })
-      .where(eq(schema.orders.id, orderId))
+      .where(and(eq(schema.orders.id, orderId), eq(schema.orders.status, order.status)))
       .returning();
+    if (!row) return null;
+    await tx.insert(schema.orderStatusHistory).values({ orderId, status, note: note || null, byUserId, ...(opts.at ? { createdAt: opts.at } : {}) });
+    return row;
   });
+  if (!updated) {
+    if (opts.expect) return null;
+    throw new Error("O pedido foi atualizado por outra pessoa. Recarregue a página.");
+  }
 
   if (status === "delivered") await awardOrderPoints(orderId);
   if (status === "canceled") {
@@ -364,5 +382,5 @@ export async function updateOrderStatus(orderId: string, status: schema.OrderSta
       await db.update(schema.coupons).set({ usedCount: sql`greatest(${schema.coupons.usedCount} - 1, 0)` }).where(sql`upper(${schema.coupons.code}) = upper(${order.couponCode})`);
   }
   notifyOrderEvent(orderId, "status").catch((error) => logger.error("notify_failed", { error, orderId }));
-  return updated!;
+  return updated;
 }

@@ -13,6 +13,7 @@ export default async function CartPage() {
     <div className="container-page pt-8 pb-10 md:pt-12">
       <p className="eyebrow">Seu pedido</p>
       <h1 className="mt-3 text-4xl font-semibold text-ink-900 sm:text-5xl">Carrinho</h1>
+      {s.legal.sellsAlcohol && <p className="mt-3 text-sm font-semibold text-ink-700">Venda de bebidas alcoólicas proibida para menores de 18 anos.</p>}
       <CartView
         neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents }))}
         deliveryEnabled={s.ordering.deliveryEnabled}

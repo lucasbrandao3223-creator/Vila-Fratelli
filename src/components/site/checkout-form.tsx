@@ -424,6 +424,10 @@ export function CheckoutForm(props: Props) {
           <Link href="/privacidade" className="underline">
             Política de privacidade
           </Link>
+          . Veja as regras de{" "}
+          <Link href="/reembolso" className="underline">
+            cancelamento e reembolso
+          </Link>
           .
         </p>
       </aside>

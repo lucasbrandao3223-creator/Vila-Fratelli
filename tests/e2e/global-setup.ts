@@ -14,4 +14,8 @@ export default async function globalSetup() {
   const env = { ...process.env, DATABASE_URL: url, ADMIN_EMAIL: E2E_ADMIN.email, ADMIN_PASSWORD: E2E_ADMIN.password, ADMIN_NAME: "Admin E2E" };
   execSync("npx tsx scripts/seed.ts", { env, stdio: "inherit" });
   execSync("npx tsx scripts/seed-demo.ts", { env, stdio: "inherit" });
+  // Os testes de fluxo manual rodam com a automação de status desligada; automation.spec.ts liga e testa.
+  const db = postgres(url, { max: 1, onnotice: () => {} });
+  await db`update settings set data = jsonb_set(data, '{automation}', '{"enabled": false}'::jsonb, true) where id = 1`;
+  await db.end();
 }

@@ -6,11 +6,19 @@ import { Button } from "@/components/ui/button";
 import { Textarea, Checkbox } from "@/components/ui/field";
 import { Alert } from "@/components/ui/misc";
 import { cn } from "@/lib/utils";
+import { GoogleReviewPrompt } from "./google-review-prompt";
 
-export function ReviewForm({ token }: { token: string }) {
+export function ReviewForm({ token, googleReviewUrl }: { token: string; googleReviewUrl?: string }) {
   const [state, action, pending] = useFormAction(submitReviewAction, null);
   const [rating, setRating] = useState(0);
-  if (state?.ok) return <Alert tone="success">{state.message}</Alert>;
+  const [comment, setComment] = useState("");
+  if (state?.ok)
+    return (
+      <>
+        <Alert tone="success">{state.message}</Alert>
+        {googleReviewUrl && <GoogleReviewPrompt url={googleReviewUrl} comment={comment.trim()} />}
+      </>
+    );
   return (
     <form onSubmit={action} className="space-y-4">
       <input type="hidden" name="token" value={token} />
@@ -22,7 +30,7 @@ export function ReviewForm({ token }: { token: string }) {
           </button>
         ))}
       </div>
-      <Textarea name="comment" maxLength={600} placeholder="Conte como foi sua experiência (opcional)" rows={3} aria-label="Comentário" />
+      <Textarea name="comment" value={comment} onChange={(e) => setComment(e.target.value)} maxLength={600} placeholder="Conte como foi sua experiência (opcional)" rows={3} aria-label="Comentário" />
       <Checkbox name="showName" defaultChecked label="Exibir meu primeiro nome na avaliação" />
       {state?.error && <Alert tone="error">{state.error}</Alert>}
       <Button type="submit" loading={pending} disabled={!rating}>

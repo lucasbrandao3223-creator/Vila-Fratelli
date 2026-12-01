@@ -7,6 +7,7 @@ import { getSettings } from "@/lib/services/settings";
 import { PAYMENT_LABELS, PAYMENT_STATUS_LABELS, STATUS_LABELS } from "@/lib/services/orders";
 import { AdminHeader, Table, th, td, OrderStatusBadge, PaymentBadge, Empty } from "@/components/admin/ui";
 import { AutoRefresh } from "@/components/admin/auto-refresh";
+import { advanceDueOrders } from "@/lib/services/order-automation";
 import { Input, Select } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { formatMoney, onlyDigits, formatPhone } from "@/lib/utils";
@@ -19,6 +20,7 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
   await requireStaff("orders");
   const sp = await searchParams;
   const s = await getSettings();
+  await advanceDueOrders({ settings: s });
   const page = Math.max(1, Number(sp.pagina) || 1);
   const conds: SQL[] = [];
   const status = sp.status ?? "ativos";

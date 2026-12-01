@@ -15,6 +15,7 @@ import { buttonClass } from "@/components/ui/button";
 import { formatMoney, formatPhone, whatsappLink, formatCep } from "@/lib/utils";
 import { formatDateTime, formatSlotLabel } from "@/lib/time";
 import { uuid } from "@/lib/validation/schemas";
+import { advanceDueOrders, nextAutomaticStep } from "@/lib/services/order-automation";
 
 export const metadata = { title: "Pedido" };
 
@@ -22,6 +23,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
   await requireStaff("orders");
   const { id } = await params;
   if (!uuid.safeParse(id).success) notFound();
+  await advanceDueOrders({ orderId: id });
   const order = await db.query.orders.findFirst({ where: eq(schema.orders.id, id) });
   if (!order) notFound();
   const [items, history, s] = await Promise.all([
@@ -38,6 +40,8 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
   const idx = flow.indexOf(order.status);
   const next = order.status !== "canceled" && idx >= 0 && idx < flow.length - 1 ? flow[idx + 1]! : null;
   const final = order.status === "delivered" || order.status === "canceled";
+  const since = [...history].reverse().find(({ h }) => h.status === order.status)?.h.createdAt ?? order.createdAt;
+  const auto = s.automation.enabled && !final ? nextAutomaticStep(s.automation, { ...order, since }) : null;
 
   return (
     <div className="print:text-black">
@@ -118,6 +122,15 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
         <div className="space-y-6">
           {!final && (
             <Panel title="Atualizar status" className="print:hidden">
+              {s.automation.enabled && (
+                <p className="mb-4 rounded-2xl bg-basil-50 px-3 py-2 text-sm text-basil-700">
+                  {auto
+                    ? <>Automático: vai para <strong>{STATUS_LABELS[auto.status]}</strong> às <strong>{formatDateTime(auto.due, s.timezone).split(", ").pop()}</strong>. Você também pode avançar agora.</>
+                    : order.status === "received" && (order.paymentMethod === "online" || order.paymentMethod === "pix") && order.paymentStatus !== "paid"
+                      ? "Automático: confirma assim que o pagamento for marcado como pago."
+                      : "A próxima etapa deste pedido é manual."}
+                </p>
+              )}
               {next && (
                 <ActionForm action={updateStatusAction} submitLabel={`Avançar para: ${STATUS_LABELS[next]}`} className="mb-4">
                   <input type="hidden" name="id" value={order.id} />

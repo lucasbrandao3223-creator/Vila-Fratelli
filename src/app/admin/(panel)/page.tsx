@@ -5,6 +5,7 @@ import { requireStaff } from "@/lib/auth/session";
 import { can } from "@/lib/auth/permissions";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
+import { advanceDueOrders } from "@/lib/services/order-automation";
 import { getDashboard, PERIOD_LABELS, type Period } from "@/lib/services/dashboard";
 import { PAYMENT_LABELS, STATUS_LABELS } from "@/lib/services/orders";
 import { setupChecklist } from "@/lib/settings-schema";
@@ -20,6 +21,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const period: Period = (["hoje", "7d", "30d", "mes"] as const).find((p) => p === sp.periodo) ?? "7d";
   const s = await getSettings();
+  await advanceDueOrders({ settings: s });
   const [d, counts] = await Promise.all([
     getDashboard(period, s.timezone),
     db.execute<{ n: number; h: number; p: number }>(sql`select (select count(*) from ${schema.neighborhoods} where active)::int as n, (select count(*) from ${schema.businessHours})::int as h, (select count(*) from ${schema.products} where active)::int as p`),

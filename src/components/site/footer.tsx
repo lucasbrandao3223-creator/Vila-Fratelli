@@ -7,6 +7,8 @@ import { getHours } from "@/lib/services/store";
 import { storeAddressLine } from "@/lib/settings-schema";
 import { formatPhone } from "@/lib/utils";
 import { WEEKDAYS_SHORT } from "@/lib/time";
+import { CookiePreferencesButton } from "./analytics";
+import { LEGAL_PAGES } from "@/app/(site)/legal";
 
 export function groupHours(hours: { dayOfWeek: number; opensAt: string; closesAt: string }[]) {
   const byDay = new Map<number, string>();
@@ -119,19 +121,23 @@ export async function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-3 py-6 text-xs text-cream-300/60 md:flex-row md:items-center md:justify-between">
+        <div className="container-page space-y-4 py-6 text-xs text-cream-300/70">
+          <nav aria-label="Políticas" className="flex flex-wrap gap-x-5 gap-y-2">
+            {LEGAL_PAGES.map((p) => (
+              <Link key={p.href} href={p.href} className="hover:text-white">
+                {p.label}
+              </Link>
+            ))}
+            {(s.analytics.ga4Id || s.analytics.gtmId || s.analytics.metaPixelId) && <CookiePreferencesButton className="hover:text-white" />}
+          </nav>
+          {s.legal.sellsAlcohol && <p className="font-semibold text-cream-200">Venda de bebidas alcoólicas proibida para menores de 18 anos. Se beber, não dirija.</p>}
+          {/* Identificação do fornecedor exigida no comércio eletrônico (Decreto 7.962/2013, art. 2º) */}
           <p>
             © {year} {s.legal.companyName || s.store.name}
-            {s.legal.cnpj ? ` · CNPJ ${s.legal.cnpj}` : ""}. Imagens meramente ilustrativas.
+            {s.legal.cnpj ? ` · CNPJ ${s.legal.cnpj}` : ""}
+            {address ? ` · ${address}` : ""}
+            {s.contact.email ? ` · ${s.contact.email}` : ""}. Imagens meramente ilustrativas. Preços e condições válidos para pedidos feitos neste site.
           </p>
-          <div className="flex gap-4">
-            <Link href="/privacidade" className="hover:text-white">
-              Política de privacidade
-            </Link>
-            <Link href="/termos" className="hover:text-white">
-              Termos de uso
-            </Link>
-          </div>
         </div>
       </div>
     </footer>
