@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSettings } from "@/lib/services/settings";
 import { getCatalog } from "@/lib/services/catalog";
 import { getStoreStatus } from "@/lib/services/store";
 import { MenuBrowser } from "@/components/site/menu-browser";
@@ -7,11 +8,15 @@ import { Alert } from "@/components/ui/misc";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/env";
 
-export const metadata: Metadata = {
-  title: "Cardápio",
-  description: "Pizzas tradicionais, especiais e doces, bebidas e combos. Monte sua pizza meio a meio e peça online.",
-  alternates: { canonical: "/cardapio" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings().catch(() => null);
+  const city = s?.address.city;
+  return {
+    title: city ? `Cardápio — pizzaria em ${city}` : "Cardápio",
+    description: `Cardápio${s ? ` da ${s.store.name}` : ""}${city ? ` em ${city}` : ""}: pizzas salgadas e doces em vários tamanhos, meio a meio, bordas recheadas, porções, lanches e bebidas. Peça online.`.slice(0, 160),
+    alternates: { canonical: "/cardapio" },
+  };
+}
 
 export default async function MenuPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [catalog, status, sp] = await Promise.all([getCatalog(), getStoreStatus(), searchParams]);

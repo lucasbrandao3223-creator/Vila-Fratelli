@@ -8,6 +8,10 @@ import { StoreStatusPill } from "@/components/site/store-status";
 import { LinkButton } from "@/components/ui/button";
 import { formatMoney } from "@/lib/utils";
 import { DeliveryLookup } from "./consulta";
+import { asc, eq } from "drizzle-orm";
+import { db, schema } from "@/lib/db";
+import { buildFaq, faqJsonLd } from "@/lib/faq";
+import { JsonLd, restaurantJsonLd } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings().catch(() => null);
@@ -21,7 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DeliveryAreasPage() {
-  const [s, hoods, hours, status] = await Promise.all([getSettings(), getActiveNeighborhoods(), getHours(), getStoreStatus()]);
+  const [s, hoods, hours, status, sizes] = await Promise.all([getSettings(), getActiveNeighborhoods(), getHours(), getStoreStatus(), db.select().from(schema.sizes).where(eq(schema.sizes.active, true)).orderBy(asc(schema.sizes.sortOrder))]);
+  const hoursText = groupHours(hours).filter((h) => h.text !== "Fechado").map((h) => `${h.label === "Seg a Dom" ? "Todos os dias" : h.label}: ${h.text}`);
+  const faq = buildFaq(s, { hoursText, neighborhoods: hoods, sizes });
   const city = s.address.city;
   const address = storeAddressLine(s);
   const list = [...hoods].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
@@ -38,6 +44,8 @@ export default async function DeliveryAreasPage() {
         {s.store.name}: pizzas, porções, lanches e bebidas entregues na sua casa. Peça pelo site e acompanhe cada etapa do pedido em tempo real.
       </p>
 
+      <JsonLd data={restaurantJsonLd(s, hours, undefined, { neighborhoods: hoods.map((n) => n.name) })} />
+      <JsonLd data={faqJsonLd(faq)} />
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-6">
           {list.length > 0 && <DeliveryLookup neighborhoods={list.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents, eta: eta(n) }))} whatsapp={s.contact.whatsapp} pickupEnabled={s.ordering.pickupEnabled} />}
@@ -92,6 +100,18 @@ export default async function DeliveryAreasPage() {
           )}
         </section>
       </div>
+
+      <section aria-labelledby="faq-titulo" className="mt-14 max-w-3xl">
+        <h2 id="faq-titulo" className="font-display text-2xl font-semibold text-ink-900">Perguntas frequentes</h2>
+        <div className="mt-4 divide-y divide-ink-200/70 rounded-3xl border border-ink-200/70 bg-paper">
+          {faq.map((f) => (
+            <details key={f.q} className="group px-5 py-4">
+              <summary className="cursor-pointer list-none font-semibold text-ink-900 after:float-right after:text-rosso-500 after:content-['+'] group-open:after:content-['−']">{f.q}</summary>
+              <p className="mt-2 text-ink-700">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

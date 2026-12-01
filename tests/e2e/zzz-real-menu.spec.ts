@@ -115,3 +115,34 @@ test("buscador de CEP: digita o CEP ou acha pela rua, e o bairro/taxa vêm sozin
   await expect(page.getByLabel("Rua / avenida")).toHaveValue("Rua do Teste Rosolém");
   await expect(page.getByText("Taxa de entrega: R$ 15,00 · 40–60 min")).toBeVisible();
 });
+
+test("Google: títulos com a cidade, dados estruturados e perguntas frequentes", async ({ page }) => {
+  await page.goto("/cardapio/calabresa");
+  await expect(page).toHaveTitle(/Pizza Calabresa em Hortolândia/);
+  await page.goto("/");
+  const home = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const restaurant = JSON.parse(home.find((t) => t.includes('"Restaurant"'))!);
+  expect(restaurant.address.addressLocality).toBe("Hortolândia");
+  expect(restaurant.geo.latitude).toBeLessThan(-22);
+  expect(restaurant.priceRange).toMatch(/^R\$ \d+–R\$ \d+$/);
+  expect(restaurant.paymentAccepted).toContain("Pix");
+
+  await page.goto("/entrega");
+  await expect(page.getByRole("heading", { name: "Perguntas frequentes" })).toBeVisible();
+  await page.getByText("Qual o horário de funcionamento?").click();
+  await expect(page.getByText(/Todos os dias: 18:00–23:59/)).toBeVisible();
+  const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(ld.some((t) => t.includes('"FAQPage"'))).toBe(true);
+});
+
+test("avisar cliente no WhatsApp com a mensagem da etapa", async ({ browser }) => {
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin/pedidos?status=todos");
+  await admin.locator('tbody tr a[href^="/admin/pedidos/"]').first().click();
+  const link = admin.getByRole("link", { name: /Avisar no WhatsApp/ });
+  const href = decodeURIComponent((await link.getAttribute("href"))!);
+  expect(href).toMatch(/wa\.me\/55\d+/);
+  expect(href).toMatch(/Olá, .+! Aqui é da Vila Fratelli/);
+  expect(href).toContain("/pedido/");
+});

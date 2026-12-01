@@ -16,6 +16,8 @@ import { buttonClass } from "@/components/ui/button";
 import { formatMoney, formatPhone, whatsappLink, formatCep } from "@/lib/utils";
 import { formatDateTime, formatSlotLabel } from "@/lib/time";
 import { uuid } from "@/lib/validation/schemas";
+import { statusWhatsappMessage } from "@/lib/order-messages";
+import { SITE_URL } from "@/lib/env";
 import { advanceDueOrders, nextAutomaticStep } from "@/lib/services/order-automation";
 
 export const metadata = { title: "Pedido" };
@@ -232,8 +234,11 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
             <p className="text-sm text-ink-600">{formatPhone(order.customerPhone)}</p>
             {order.customerEmail && <p className="text-sm text-ink-600">{order.customerEmail}</p>}
             <div className="mt-3 flex flex-wrap gap-2 print:hidden">
-              <a href={whatsappLink(order.customerPhone, `Olá, ${order.customerName.split(" ")[0]}! Aqui é da Vila Fratelli, sobre o seu pedido #${order.number}.`)} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "sm")}>
-                <MessageCircle className="size-4" /> WhatsApp
+              <a href={whatsappLink(order.customerPhone, statusWhatsappMessage(order, s.store.name, `${SITE_URL}/pedido/${order.publicToken}`))} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "sm")}>
+                <MessageCircle className="size-4" /> Avisar no WhatsApp: {STATUS_LABELS[order.status].toLowerCase()}
+              </a>
+              <a href={whatsappLink(order.customerPhone, `Olá, ${order.customerName.split(" ")[0]}! Aqui é da ${s.store.name}, sobre o seu pedido #${order.number}.`)} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "sm")}>
+                <MessageCircle className="size-4" /> Conversar
               </a>
               <a href={`tel:+55${order.customerPhone}`} className={buttonClass("ghost", "sm")}>
                 <Phone className="size-4" /> Ligar

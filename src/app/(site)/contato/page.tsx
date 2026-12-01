@@ -10,7 +10,11 @@ import { buttonClass } from "@/components/ui/button";
 import { Alert } from "@/components/ui/misc";
 import { formatMoney, formatPhone, whatsappLink } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Contato", description: "Telefone, WhatsApp, endereço, horários e áreas de entrega da Vila Fratelli Pizzaria.", alternates: { canonical: "/contato" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings().catch(() => null);
+  const city = s?.address.city;
+  return { title: city ? `Contato e endereço — ${city}` : "Contato", description: `Telefone, WhatsApp, endereço, horários e áreas de entrega da ${s?.store.name ?? "Vila Fratelli Pizzaria"}${city ? ` em ${city}` : ""}.`, alternates: { canonical: "/contato" } };
+}
 
 export default async function ContactPage() {
   const [s, hours, neighborhoods, status] = await Promise.all([getSettings(), getHours(), getActiveNeighborhoods(), getStoreStatus()]);

@@ -6,7 +6,11 @@ import { realPizzaPhotos, STOCK } from "@/lib/real-photos";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = { title: "Sobre nós", description: "Conheça a Vila Fratelli Pizzaria: qualidade, tradição e sabor em cada fatia.", alternates: { canonical: "/sobre" } };
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings().catch(() => null);
+  const city = s?.address.city;
+  return { title: "Sobre nós", description: `Conheça a ${s?.store.name ?? "Vila Fratelli Pizzaria"}${city ? `, pizzaria em ${city}` : ""}: cardápio, horários e como pedir online.`, alternates: { canonical: "/sobre" } };
+}
 
 const VALUES = [
   ["Qualidade", "Ingredientes escolhidos com atenção e preparo cuidadoso em cada etapa."],

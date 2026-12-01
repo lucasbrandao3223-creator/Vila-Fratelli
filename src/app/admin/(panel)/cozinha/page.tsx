@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { asc, inArray, sql } from "drizzle-orm";
-import { Bike, Clock, Printer, Store } from "lucide-react";
+import { Bike, Clock, MessageCircle, Printer, Store } from "lucide-react";
+import { statusWhatsappMessage } from "@/lib/order-messages";
+import { SITE_URL } from "@/lib/env";
 import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
@@ -12,7 +14,7 @@ import { AdminHeader } from "@/components/admin/ui";
 import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { PushToggle } from "@/components/admin/push-toggle";
 import { KitchenAutoPrint } from "@/components/admin/kitchen-autoprint";
-import { formatMoney } from "@/lib/utils";
+import { formatMoney, whatsappLink } from "@/lib/utils";
 import { formatSlotLabel, formatTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
@@ -117,6 +119,16 @@ export default async function KitchenBoard() {
                             <input type="hidden" name="status" value={next} />
                           </ActionForm>
                         )}
+                        <a
+                          href={whatsappLink(o.customerPhone, statusWhatsappMessage(o, s.store.name, `${SITE_URL}/pedido/${o.publicToken}`))}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="grid size-11 shrink-0 place-items-center rounded-full border border-ink-200 bg-paper text-[#1f8f4e] hover:bg-[#e9f7ef]"
+                          aria-label={`Avisar no WhatsApp o cliente do pedido ${o.number}: ${STATUS_LABELS[o.status]}`}
+                          title="Avisar o cliente no WhatsApp (mensagem pronta da etapa atual)"
+                        >
+                          <MessageCircle className="size-5" />
+                        </a>
                         <a href={`/admin/comanda/${o.id}?via=cozinha&auto=1`} target="_blank" rel="noopener" className="grid size-11 shrink-0 place-items-center rounded-full border border-ink-200 bg-paper text-ink-700 hover:text-rosso-600" aria-label={`Imprimir comanda do pedido ${o.number}`}>
                           <Printer className="size-5" />
                         </a>

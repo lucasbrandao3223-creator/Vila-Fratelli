@@ -5,7 +5,7 @@ import { SITE_URL } from "./env";
 const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 /** Dados estruturados schema.org/Restaurant — só inclui o que foi configurado (nada inventado). */
-export function restaurantJsonLd(s: Settings, hours: HoursRow[], reviews?: { count: number; average: number }) {
+export function restaurantJsonLd(s: Settings, hours: HoursRow[], reviews?: { count: number; average: number }, extra: { neighborhoods?: string[]; priceRange?: string } = {}) {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -29,6 +29,18 @@ export function restaurantJsonLd(s: Settings, hours: HoursRow[], reviews?: { cou
       postalCode: s.address.cep || undefined,
       addressCountry: "BR",
     };
+  // localização exata (do link do mapa cadastrado, quando tiver coordenadas)
+  const geo = s.address.mapsUrl.match(/(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/);
+  if (geo) data.geo = { "@type": "GeoCoordinates", latitude: Number(geo[1]), longitude: Number(geo[2]) };
+  if (s.address.mapsUrl) data.hasMap = s.address.mapsUrl;
+  if (!data.telephone && s.contact.whatsapp) data.telephone = `+55${s.contact.whatsapp.replace(/\D/g, "")}`;
+  if (s.address.city) data.areaServed = (extra.neighborhoods?.length ? extra.neighborhoods.map((n) => ({ "@type": "Place", name: `${n}, ${s.address.city}` })) : [{ "@type": "City", name: s.address.city }]);
+  if (extra.priceRange) data.priceRange = extra.priceRange;
+  data.currenciesAccepted = "BRL";
+  const pay = [s.payments.cashEnabled && "Dinheiro", s.payments.cardOnDeliveryEnabled && "Cartão de crédito e débito", (s.payments.pixEnabled || s.payments.pixOnDeliveryEnabled) && "Pix"].filter(Boolean);
+  if (pay.length) data.paymentAccepted = pay.join(", ");
+  data.logo = `${SITE_URL}/icon-512.png`;
+  if (s.legal.companyName) data.legalName = s.legal.companyName;
   if (hours.length)
     data.openingHoursSpecification = hours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${DAY[h.dayOfWeek]}`, opens: h.opensAt, closes: h.closesAt }));
   const sameAs = [s.contact.instagram && (s.contact.instagram.startsWith("http") ? s.contact.instagram : `https://instagram.com/${s.contact.instagram.replace("@", "")}`), s.contact.facebook].filter(Boolean);

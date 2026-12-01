@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Bike, HeartHandshake, ShieldCheck, Wheat, Quote, Store } from "lucide-react";
 import { getCatalog } from "@/lib/services/catalog";
 import { getSettings } from "@/lib/services/settings";
-import { getHours, getStoreStatus } from "@/lib/services/store";
+import { getActiveNeighborhoods, getHours, getStoreStatus } from "@/lib/services/store";
 import { getApprovedReviews, getReviewStats } from "@/lib/services/reviews";
 import { ProductCard } from "@/components/site/product-card";
 import { StoreStatusPill } from "@/components/site/store-status";
@@ -24,8 +24,16 @@ const PILLARS = [
   { icon: HeartHandshake, title: "Feito com amor", text: "Receitas preparadas com carinho, como em casa de família." },
 ];
 
+/** Faixa de preço real do cardápio (menor e maior preço), para o Google. */
+function priceRange(products: { price: { price: number } | null }[]) {
+  const prices = products.map((p) => p.price?.price).filter((n): n is number => typeof n === "number" && n > 0);
+  if (!prices.length) return undefined;
+  const fmt = (c: number) => `R$ ${Math.round(c / 100)}`;
+  return `${fmt(Math.min(...prices))}–${fmt(Math.max(...prices))}`;
+}
+
 export default async function HomePage() {
-  const [catalog, s, status, hours, stats, reviews] = await Promise.all([getCatalog(), getSettings(), getStoreStatus(), getHours(), getReviewStats(), getApprovedReviews(3)]);
+  const [catalog, s, status, hours, stats, reviews, hoods] = await Promise.all([getCatalog(), getSettings(), getStoreStatus(), getHours(), getReviewStats(), getApprovedReviews(3), getActiveNeighborhoods()]);
 
   const hasSales = catalog.products.some((p) => p.soldCount > 0);
   const best = [...catalog.products]
@@ -49,7 +57,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={restaurantJsonLd(s, hours, stats)} />
+      <JsonLd data={restaurantJsonLd(s, hours, stats, { neighborhoods: hoods.map((n) => n.name), priceRange: priceRange(catalog.products) })} />
 
       {/* ───────── Hero ───────── */}
       <section className="relative overflow-hidden">

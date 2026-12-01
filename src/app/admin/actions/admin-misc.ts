@@ -280,3 +280,12 @@ export async function disableClockAction(): Promise<AdminState> {
   revalidatePath("/admin/configuracoes");
   return { ok: true, message: "Relógio desligado." };
 }
+
+/** Envia um e-mail para o próprio administrador, para conferir se o e-mail automático está funcionando. */
+export async function verifyEmailAction(): Promise<AdminState> {
+  const user = await requireStaff("settings");
+  const { emailConfigured, sendEmail } = await import("@/lib/services/email");
+  if (!emailConfigured()) return { error: "O e-mail ainda não está configurado no servidor (veja os passos abaixo)." };
+  const ok = await sendEmail(user.email, "E-mail automático funcionando ✅", `Olá, ${user.name.split(" ")[0]}!\nOs e-mails automáticos da Vila Fratelli estão funcionando: confirmação de pedido, avisos de entrega e “esqueci minha senha”.`);
+  return ok ? { ok: true, message: `E-mail enviado para ${user.email}. Confira a caixa de entrada (e o spam).` } : { error: "O servidor de e-mail recusou o envio. Confira usuário e senha de app nas variáveis da Vercel." };
+}

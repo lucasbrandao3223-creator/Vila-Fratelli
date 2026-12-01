@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { formatMoney } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +7,7 @@ import { Suspense } from "react";
 import { ChevronLeft, Clock, Leaf } from "lucide-react";
 import { getProductBySlug, customizerData } from "@/lib/services/catalog";
 import { getStoreStatus } from "@/lib/services/store";
+import { getSettings } from "@/lib/services/settings";
 import { Customizer } from "@/components/site/customizer";
 import { ProductCard } from "@/components/site/product-card";
 import { PizzaPlaceholder } from "@/components/site/pizza-placeholder";
@@ -20,11 +22,14 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { product } = await getProductBySlug(slug);
+  const [{ product }, s] = await Promise.all([getProductBySlug(slug), getSettings().catch(() => null)]);
   if (!product) return { title: "Produto não encontrado" };
+  const city = s?.address.city;
+  const kind = product.type === "pizza" ? (product.categorySlug.includes("doce") ? "Pizza doce" : "Pizza") : product.categoryName;
+  const price = product.price ? ` ${product.price.hasSizes ? "A partir de " : ""}${formatMoney(product.price.price)}.` : "";
   return {
-    title: product.name,
-    description: `${product.description} Peça online na Vila Fratelli.`.slice(0, 160),
+    title: `${product.type === "pizza" ? `Pizza ${product.name}` : product.name}${city ? ` em ${city}` : ""}`,
+    description: `${kind} ${product.name} da ${s?.store.name ?? "Vila Fratelli"}${city ? ` em ${city}` : ""}${product.description ? `: ${product.description}` : ""}.${price} Peça online para entrega.`.replace(/\.\./g, ".").slice(0, 160),
     alternates: { canonical: `/cardapio/${product.slug}` },
     openGraph: { title: product.name, description: product.description, images: product.imageUrl ? [{ url: product.imageUrl }] : undefined },
   };

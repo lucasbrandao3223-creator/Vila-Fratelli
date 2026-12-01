@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { requireStaff } from "@/lib/auth/session";
 import { getSettings } from "@/lib/services/settings";
-import { saveSettingsAction, enableClockAction, disableClockAction } from "../../actions/admin-misc";
+import { saveSettingsAction, enableClockAction, disableClockAction, verifyEmailAction } from "../../actions/admin-misc";
 import { CopyButton } from "@/components/site/copy-button";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminHeader, Panel } from "@/components/admin/ui";
@@ -12,6 +12,7 @@ import { whatsappCloudConfigured } from "@/lib/services/notifications";
 import { emailConfigured } from "@/lib/services/email";
 import { assistantConfigured } from "@/lib/services/assistant";
 import { formatPhone } from "@/lib/utils";
+import { SITE_URL } from "@/lib/env";
 
 export const metadata = { title: "Configurações" };
 
@@ -231,6 +232,31 @@ export default async function SettingsAdmin() {
           <Status ok={!!s.contact.whatsapp} label="WhatsApp da loja (envio do pedido pelo cliente)" />
           <Status ok={assistantConfigured()} label="Assistente virtual com IA (Anthropic)" />
         </ul>
+        <div id="email" className="mb-6 rounded-2xl bg-cream-50 p-4 text-sm text-ink-700">
+          <p className="font-semibold text-ink-900">E-mail automático (confirmação de pedido, “saiu para entrega” e “esqueci minha senha”)</p>
+          {emailConfigured() ? (
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-basil-50 px-3 py-1 font-semibold text-basil-700">Ligado</span>
+              <ActionForm action={verifyEmailAction} submitLabel="Enviar e-mail para mim, para conferir" submitVariant="secondary" submitSize="sm" className="space-y-0">
+                {null}
+              </ActionForm>
+            </div>
+          ) : (
+            <>
+              <p className="mt-1">Dá para usar um Gmail da pizzaria, de graça (até 500 e-mails por dia):</p>
+              <ol className="mt-2 list-decimal space-y-1 pl-5">
+                <li>Na conta Google da pizzaria, ative a “Verificação em duas etapas” (myaccount.google.com → Segurança).</li>
+                <li>Ainda em Segurança, abra “Senhas de app”, crie uma chamada “Site” e copie a senha de 16 letras.</li>
+                <li>
+                  Na Vercel: Settings → Environment Variables, crie: <code>SMTP_HOST</code> = <code>smtp.gmail.com</code> · <code>SMTP_PORT</code> = <code>465</code> · <code>SMTP_USER</code> = o Gmail ·{" "}
+                  <code>SMTP_PASSWORD</code> = a senha de app · <code>SMTP_FROM</code> = <code>Vila Fratelli &lt;o Gmail&gt;</code>
+                </li>
+                <li>Faça Redeploy e volte aqui para conferir.</li>
+              </ol>
+              <p className="mt-2 text-xs text-ink-500">Não mande essa senha por mensagem para ninguém: ela vai só na Vercel.</p>
+            </>
+          )}
+        </div>
         <ActionForm action={saveSettingsAction}>
           <input type="hidden" name="section" value="integrations" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -297,6 +323,23 @@ export default async function SettingsAdmin() {
           <Field label="Descrição (até 170 caracteres)" htmlFor="seoDesc"><Textarea id="seoDesc" name="description" defaultValue={s.seo.description} maxLength={170} rows={2} /></Field>
           <Field label="Palavras-chave" htmlFor="seoKw" hint="Separadas por vírgula, ex.: pizzaria em [bairro], pizza delivery [cidade]"><Input id="seoKw" name="keywords" defaultValue={s.seo.keywords} maxLength={300} /></Field>
         </ActionForm>
+        <div className="mt-6 space-y-3 rounded-2xl bg-cream-50 p-4 text-sm text-ink-700">
+          <p className="font-semibold text-ink-900">Para aparecer bem no Google (feito uma vez, pela pizzaria)</p>
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>
+              <strong>Perfil da Empresa no Google</strong> (o que mais traz cliente: aparece no Maps e na busca “pizzaria perto de mim”): acesse <strong>business.google.com</strong>, procure
+              “{s.store.name}”, reivindique ou crie o perfil e confirme pelo código que o Google envia. No perfil, em “Site”, coloque <code className="break-all">{SITE_URL}</code> e, em “Pedido on-line”, coloque{" "}
+              <code className="break-all">{SITE_URL}/cardapio</code>. Depois copie o link de “Pedir avaliações” e cole em “Avaliações no Google”, aqui nas Configurações.
+            </li>
+            <li>
+              <strong>Google Search Console</strong> (o Google passa a ler todas as páginas do site): acesse <strong>search.google.com/search-console</strong> → “Prefixo do URL” → <code className="break-all">{SITE_URL}</code> →
+              método “Tag HTML”. Copie só o código de dentro de <code>content=&quot;…&quot;</code>, cole em Integrações → “Google Search Console”, salve e clique em “Verificar” lá. Depois, em “Sitemaps”, envie{" "}
+              <code className="break-all">{SITE_URL}/sitemap.xml</code>.
+            </li>
+            <li>Com domínio próprio (ex.: .com.br), refaça o passo 2 com o endereço novo.</li>
+          </ol>
+          <p className="text-xs text-ink-500">O site já informa ao Google: endereço e localização no mapa, horários, telefone, bairros atendidos, formas de pagamento, faixa de preço, cardápio completo com preços e perguntas frequentes.</p>
+        </div>
       </Panel>
 
       <Panel id="legal" title="Dados legais" description="Usados na política de privacidade, termos de uso e rodapé.">
