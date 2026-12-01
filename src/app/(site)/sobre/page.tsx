@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getSettings } from "@/lib/services/settings";
+import { getCatalog } from "@/lib/services/catalog";
+import { realPizzaPhotos, STOCK } from "@/lib/real-photos";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -14,7 +16,8 @@ const VALUES = [
 ];
 
 export default async function AboutPage() {
-  const s = await getSettings();
+  const [s, catalog] = await Promise.all([getSettings(), getCatalog()]);
+  const photos = realPizzaPhotos(catalog.products);
   const paragraphs = s.store.aboutText ? s.store.aboutText.split(/\n{1,}/).filter(Boolean) : null;
   return (
     <>
@@ -38,7 +41,7 @@ export default async function AboutPage() {
           </LinkButton>
         </div>
         <div className="arch relative aspect-[4/5] overflow-hidden border-[10px] border-paper shadow-lift">
-          <Image src="/images/hero-forno.webp" alt="Pizza saindo do forno — imagem ilustrativa" fill sizes="(min-width:1024px) 45vw, 92vw" className="object-cover" priority />
+          <Image src={photos[0]?.src ?? STOCK.hero} alt={photos[0] ? `Pizza da ${s.store.name}` : "Pizza saindo do forno — imagem ilustrativa"} fill sizes="(min-width:1024px) 45vw, 92vw" className={photos[0] ? "scale-[1.15] object-cover" : "object-cover"} priority />
         </div>
       </section>
       <section className="bg-paper py-16 md:py-20">
@@ -57,12 +60,12 @@ export default async function AboutPage() {
       </section>
       <section className="container-page grid gap-5 pt-16 md:grid-cols-2">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
-          <Image src="/images/sobre-mesa.webp" alt="Pessoas compartilhando pizza — imagem ilustrativa" fill sizes="(min-width:768px) 50vw, 92vw" className="object-cover" />
+          <Image src={photos[1]?.src ?? STOCK.about} alt={photos[1] ? `Pizza da ${s.store.name}` : "Pizza compartilhada — imagem ilustrativa"} fill sizes="(min-width:768px) 50vw, 92vw" className={photos[1] ? "scale-[1.15] object-cover" : "object-cover"} />
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
-          <Image src="/images/menu/bufala.webp" alt="Pizza margherita de búfala — imagem ilustrativa" fill sizes="(min-width:768px) 50vw, 92vw" className="object-cover" />
+          <Image src={photos[2]?.src ?? STOCK.extra} alt={photos[2] ? `Pizza da ${s.store.name}` : "Pizza margherita — imagem ilustrativa"} fill sizes="(min-width:768px) 50vw, 92vw" className={photos[2] ? "scale-[1.15] object-cover" : "object-cover"} />
         </div>
-        <p className="text-xs text-ink-400 md:col-span-2">Imagens ilustrativas.</p>
+        {photos.length < 3 && <p className="text-xs text-ink-400 md:col-span-2">Imagens ilustrativas.</p>}
       </section>
     </>
   );

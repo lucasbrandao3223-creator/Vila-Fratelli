@@ -42,7 +42,8 @@ export function CartBadgeLink({ className }: { className?: string }) {
   );
 }
 
-export function HeaderClient({ logoUrl, userName, storeOpen }: { logoUrl?: string; userName?: string | null; storeOpen: boolean }) {
+export function HeaderClient({ logoUrl, userName, storeOpen, showPromos = true }: { logoUrl?: string; userName?: string | null; storeOpen: boolean; showPromos?: boolean }) {
+  const nav = showPromos ? NAV : NAV.filter((n) => n.href !== "/promocoes");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -73,7 +74,7 @@ export function HeaderClient({ logoUrl, userName, storeOpen }: { logoUrl?: strin
           <Logo logoUrl={logoUrl} />
         </Link>
         <nav className="ml-6 hidden flex-1 items-center gap-1 lg:flex" aria-label="Principal">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <Link
               key={n.href}
               href={n.href}
@@ -105,7 +106,7 @@ export function HeaderClient({ logoUrl, userName, storeOpen }: { logoUrl?: strin
     {/* Fora do <header>: o backdrop-filter do cabeçalho faria o menu "fixed" ficar preso à altura dele */}
       <div id="menu-mobile" hidden={!open} className="fixed inset-x-0 top-[4.5rem] bottom-0 z-50 overflow-y-auto bg-paper lg:hidden">
         <nav className="container-page flex flex-col py-6" aria-label="Menu móvel">
-          {NAV.map((n, i) => (
+          {nav.map((n, i) => (
             <Link key={n.href} href={n.href} className={cn("animate-fade-up border-b border-ink-200/60 py-4 font-display text-2xl", isActive(n.href) ? "text-rosso-600" : "text-ink-900")} style={{ animationDelay: `${i * 35}ms` }}>
               {n.label}
             </Link>

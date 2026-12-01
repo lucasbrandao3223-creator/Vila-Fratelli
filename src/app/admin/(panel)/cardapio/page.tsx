@@ -42,83 +42,24 @@ function CategoryRow({ c, nextOrder }: { c?: typeof schema.categories.$inferSele
 
 export default async function MenuConfig() {
   await requireStaff("catalog");
-  const [categories, sizes, groups, options] = await Promise.all([
+  const [categories, sizes, groups, options, links, productNames] = await Promise.all([
     db.select().from(schema.categories).orderBy(asc(schema.categories.sortOrder)),
     db.select().from(schema.sizes).orderBy(asc(schema.sizes.sortOrder)),
     db.select().from(schema.optionGroups).orderBy(asc(schema.optionGroups.sortOrder)),
     db.select().from(schema.options).orderBy(asc(schema.options.sortOrder), asc(schema.options.name)),
+    db.select().from(schema.productOptionGroups),
+    db.select({ id: schema.products.id, name: schema.products.name }).from(schema.products),
   ]);
 
 
-  return (
-    <div className="space-y-6">
-      <AdminHeader title="Categorias e opções" description="Organize o cardápio: categorias, tamanhos de pizza, bordas recheadas e adicionais." />
+  const productName = new Map(productNames.map((p) => [p.id, p.name]));
+  const usage = (gid: string) => links.filter((l) => l.groupId === gid).map((l) => productName.get(l.productId) ?? "");
+  // Grupos usados por um único produto (ex.: "Tamanho — Fritas") são variações; o resto são bordas/adicionais compartilhados
+  const isVariation = (g: (typeof groups)[number]) => g.kind === "other" && usage(g.id).length <= 1 && /—/.test(g.name);
+  const shared = groups.filter((g) => !isVariation(g));
+  const variations = groups.filter(isVariation);
+  const renderGroup = (g: (typeof groups)[number] | null) => (
 
-      <Panel title="Categorias" description='Categorias do tipo "Sabores de pizza" podem ser combinadas em meio a meio.'>
-        <div className="space-y-4 divide-y divide-ink-200/60">
-          {categories.map((c) => (
-            <div key={c.id} className="flex flex-wrap items-end gap-2 pt-4 first:pt-0">
-              <div className="min-w-0 flex-1">
-                <CategoryRow c={c} nextOrder={categories.length + 1} />
-              </div>
-              <ActionForm action={deleteCategoryAction} hideSubmit className="space-y-0">
-                <input type="hidden" name="id" value={c.id} />
-                <ConfirmButton submit variant="ghost" title={`Excluir "${c.name}"?`} description="Só é possível excluir categorias sem produtos.">
-                  Excluir
-                </ConfirmButton>
-              </ActionForm>
-            </div>
-          ))}
-          <div className="pt-4">
-            <p className="mb-2 text-sm font-semibold text-ink-800">Nova categoria</p>
-            <CategoryRow nextOrder={categories.length + 1} />
-          </div>
-        </div>
-      </Panel>
-
-      <Panel title="Tamanhos de pizza" description="Cada sabor tem um preço por tamanho (definido no cadastro do produto). “Máx. sabores” controla o meio a meio.">
-        <div className="space-y-4 divide-y divide-ink-200/60">
-          {[...sizes, null].map((s) => (
-            <div key={s?.id ?? "new"} className="flex flex-wrap items-end gap-2 pt-4 first:pt-0">
-              {!s && <p className="w-full text-sm font-semibold text-ink-800">Novo tamanho</p>}
-              <ActionForm action={saveSizeAction} submitLabel={s ? "Salvar" : "Adicionar"} submitSize="sm" submitVariant={s ? "secondary" : "primary"} resetOnSuccess={!s} className="grid flex-1 items-end gap-3 space-y-0 sm:grid-cols-[1.5fr_1fr_1fr_1fr_5rem_auto_auto]">
-                {s && <input type="hidden" name="id" value={s.id} />}
-                <label>
-                  <span className={lbl}>Nome</span>
-                  <Input name="name" defaultValue={s?.name} maxLength={40} required />
-                </label>
-                <label>
-                  <span className={lbl}>Fatias</span>
-                  <Input name="slices" type="number" min={1} defaultValue={s?.slices ?? ""} />
-                </label>
-                <label>
-                  <span className={lbl}>Diâmetro (cm)</span>
-                  <Input name="diameterCm" type="number" min={10} defaultValue={s?.diameterCm ?? ""} />
-                </label>
-                <label>
-                  <span className={lbl}>Máx. sabores</span>
-                  <Input name="maxFlavors" type="number" min={1} max={4} defaultValue={s?.maxFlavors ?? 1} />
-                </label>
-                <label>
-                  <span className={lbl}>Ordem</span>
-                  <Input name="sortOrder" type="number" min={0} defaultValue={s?.sortOrder ?? sizes.length + 1} />
-                </label>
-                <Checkbox name="active" defaultChecked={s?.active ?? true} label="Ativo" className="pb-3" />
-              </ActionForm>
-              {s && (
-                <ActionForm action={deleteSizeAction} hideSubmit className="space-y-0">
-                  <input type="hidden" name="id" value={s.id} />
-                  <ConfirmButton submit variant="ghost" title={`Excluir tamanho "${s.name}"?`} description="Os preços de todos os sabores nesse tamanho serão apagados. Para ocultar temporariamente, desative.">
-                    Excluir
-                  </ConfirmButton>
-                </ActionForm>
-              )}
-            </div>
-          ))}
-        </div>
-      </Panel>
-
-      {[...groups, null].map((g) => (
         <Panel
           key={g?.id ?? "new"}
           title={g ? g.name : "Novo grupo de opções"}
@@ -205,7 +146,115 @@ export default async function MenuConfig() {
             </div>
           )}
         </Panel>
-      ))}
+  );
+  const collapsible = (g: (typeof groups)[number]) => {
+    const used = usage(g.id);
+    const count = options.filter((o) => o.groupId === g.id).length;
+    return (
+      <details key={g.id} className="group rounded-3xl border border-ink-200/70 bg-paper shadow-soft open:shadow-lift">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-5 py-4">
+          <span>
+            <span className="font-semibold text-ink-900">{g.name}</span>
+            <span className="ml-2 text-sm text-ink-500">
+              {g.kind === "crust" ? "Borda" : g.kind === "extra" ? "Adicionais" : "Outros"} · {count} opç{count === 1 ? "ão" : "ões"} · {used.length ? `em ${used.length} produto${used.length > 1 ? "s" : ""}` : "não usado"}
+              {!g.active && " · inativo"}
+            </span>
+          </span>
+          <span className="text-sm font-semibold text-rosso-600 group-open:hidden">Editar</span>
+          <span className="hidden text-sm font-semibold text-ink-500 group-open:inline">Fechar</span>
+        </summary>
+        <div className="border-t border-ink-200/60 px-1 pb-1">{renderGroup(g)}</div>
+      </details>
+    );
+  };
+
+  return (
+    <div className="space-y-6">
+      <AdminHeader title="Categorias e opções" description="Organize o cardápio: categorias, tamanhos de pizza, bordas recheadas e adicionais." />
+
+      <Panel title="Categorias" description='Categorias do tipo "Sabores de pizza" podem ser combinadas em meio a meio.'>
+        <div className="space-y-4 divide-y divide-ink-200/60">
+          {categories.map((c) => (
+            <div key={c.id} className="flex flex-wrap items-end gap-2 pt-4 first:pt-0">
+              <div className="min-w-0 flex-1">
+                <CategoryRow c={c} nextOrder={categories.length + 1} />
+              </div>
+              <ActionForm action={deleteCategoryAction} hideSubmit className="space-y-0">
+                <input type="hidden" name="id" value={c.id} />
+                <ConfirmButton submit variant="ghost" title={`Excluir "${c.name}"?`} description="Só é possível excluir categorias sem produtos.">
+                  Excluir
+                </ConfirmButton>
+              </ActionForm>
+            </div>
+          ))}
+          <div className="pt-4">
+            <p className="mb-2 text-sm font-semibold text-ink-800">Nova categoria</p>
+            <CategoryRow nextOrder={categories.length + 1} />
+          </div>
+        </div>
+      </Panel>
+
+      <Panel title="Tamanhos de pizza" description="Cada sabor tem um preço por tamanho (definido no cadastro do produto). “Máx. sabores” controla o meio a meio.">
+        <div className="space-y-4 divide-y divide-ink-200/60">
+          {[...sizes, null].map((s) => (
+            <div key={s?.id ?? "new"} className="flex flex-wrap items-end gap-2 pt-4 first:pt-0">
+              {!s && <p className="w-full text-sm font-semibold text-ink-800">Novo tamanho</p>}
+              <ActionForm action={saveSizeAction} submitLabel={s ? "Salvar" : "Adicionar"} submitSize="sm" submitVariant={s ? "secondary" : "primary"} resetOnSuccess={!s} className="grid flex-1 items-end gap-3 space-y-0 sm:grid-cols-[1.5fr_1fr_1fr_1fr_5rem_auto_auto]">
+                {s && <input type="hidden" name="id" value={s.id} />}
+                <label>
+                  <span className={lbl}>Nome</span>
+                  <Input name="name" defaultValue={s?.name} maxLength={40} required />
+                </label>
+                <label>
+                  <span className={lbl}>Fatias</span>
+                  <Input name="slices" type="number" min={1} defaultValue={s?.slices ?? ""} />
+                </label>
+                <label>
+                  <span className={lbl}>Diâmetro (cm)</span>
+                  <Input name="diameterCm" type="number" min={10} defaultValue={s?.diameterCm ?? ""} />
+                </label>
+                <label>
+                  <span className={lbl}>Máx. sabores</span>
+                  <Input name="maxFlavors" type="number" min={1} max={4} defaultValue={s?.maxFlavors ?? 1} />
+                </label>
+                <label>
+                  <span className={lbl}>Ordem</span>
+                  <Input name="sortOrder" type="number" min={0} defaultValue={s?.sortOrder ?? sizes.length + 1} />
+                </label>
+                <Checkbox name="active" defaultChecked={s?.active ?? true} label="Ativo" className="pb-3" />
+              </ActionForm>
+              {s && (
+                <ActionForm action={deleteSizeAction} hideSubmit className="space-y-0">
+                  <input type="hidden" name="id" value={s.id} />
+                  <ConfirmButton submit variant="ghost" title={`Excluir tamanho "${s.name}"?`} description="Os preços de todos os sabores nesse tamanho serão apagados. Para ocultar temporariamente, desative.">
+                    Excluir
+                  </ConfirmButton>
+                </ActionForm>
+              )}
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      <section aria-labelledby="grupos-titulo" className="space-y-3">
+        <h2 id="grupos-titulo" className="font-display text-2xl font-semibold text-ink-900">
+          Bordas e adicionais <span className="text-base font-normal text-ink-500">({shared.length})</span>
+        </h2>
+        {shared.map(collapsible)}
+        <details className="rounded-3xl border border-dashed border-ink-300 bg-paper">
+          <summary className="cursor-pointer list-none px-5 py-4 font-semibold text-rosso-600">+ Criar novo grupo de opções</summary>
+          <div className="px-1 pb-1">{renderGroup(null)}</div>
+        </details>
+      </section>
+      {variations.length > 0 && (
+        <section aria-labelledby="variacoes-titulo" className="space-y-3">
+          <h2 id="variacoes-titulo" className="font-display text-2xl font-semibold text-ink-900">
+            Variações de produtos <span className="text-base font-normal text-ink-500">({variations.length})</span>
+          </h2>
+          <p className="text-sm text-ink-600">Opções de um produto só, como meia/inteira nas porções e tamanho dos sucos. Também dá para editar dentro de cada produto.</p>
+          {variations.map(collapsible)}
+        </section>
+      )}
     </div>
   );
 }

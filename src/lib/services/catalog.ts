@@ -215,3 +215,13 @@ export async function productNamesByIds(ids: string[]) {
   const rows = await db.select({ id: schema.products.id, name: schema.products.name }).from(schema.products).where(inArray(schema.products.id, ids));
   return new Map(rows.map((r) => [r.id, r.name]));
 }
+
+/** Categorias de bebida alcoólica (pelo endereço da categoria) ou produtos marcados com a etiqueta "alcoolico". */
+export const ALCOHOL_CATEGORY = /cerveja|vinho|drink|caipi|dose|licor|saque|destilad|alcool/;
+export async function alcoholicProductIds(): Promise<string[]> {
+  const rows = await db
+    .select({ id: schema.products.id, tags: schema.products.tags, slug: schema.categories.slug })
+    .from(schema.products)
+    .innerJoin(schema.categories, eq(schema.categories.id, schema.products.categoryId));
+  return rows.filter((r) => ALCOHOL_CATEGORY.test(r.slug) || r.tags.includes("alcoolico")).map((r) => r.id);
+}

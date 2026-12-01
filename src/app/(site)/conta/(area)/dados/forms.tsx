@@ -33,6 +33,7 @@ export function ProfileForm({ user }: { user: U }) {
         <Select id="fp" name="favoritePayment" defaultValue={user.preferences.favoritePayment ?? ""}>
           <option value="">Sem preferência</option>
           <option value="pix">Pix</option>
+          <option value="pix_on_delivery">Pix na entrega</option>
           <option value="cash">Dinheiro</option>
           <option value="card_on_delivery">Cartão na entrega</option>
         </Select>

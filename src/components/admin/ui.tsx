@@ -54,9 +54,10 @@ export function StatTile({ label, value, hint, href }: { label: string; value: s
 export const th = "px-4 py-3 text-left text-xs font-semibold tracking-wide text-ink-500 uppercase";
 export const td = "px-4 py-3 align-top";
 
-export function Table({ children, className }: { children: ReactNode; className?: string }) {
+export function Table({ children, className, label = "Tabela" }: { children: ReactNode; className?: string; label?: string }) {
   return (
-    <div className={cn("overflow-x-auto rounded-3xl border border-ink-200/70 bg-paper shadow-soft", className)}>
+    // tabIndex: permite rolar a tabela para os lados pelo teclado
+    <div tabIndex={0} role="region" aria-label={label} className={cn("overflow-x-auto rounded-3xl border border-ink-200/70 bg-paper shadow-soft focus-visible:outline-2", className)}>
       <table className="w-full min-w-[40rem] text-sm">{children}</table>
     </div>
   );

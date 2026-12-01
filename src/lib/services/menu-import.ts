@@ -3,6 +3,7 @@ import { eq, ilike, inArray, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getSettings, saveSettings } from "./settings";
 import menu from "@/data/cardapio-vila-fratelli.json";
+import { normalizeDescription, normalizeIngredient, normalizeName } from "@/lib/text-normalize";
 
 /**
  * Importa o cardápio real da Vila Fratelli (copiado do cardápio digital da pizzaria na CityFoods
@@ -85,9 +86,9 @@ export async function importRealMenu() {
         .values(
           c.products.map((p) => ({
             slug: p.slug,
-            name: p.name,
-            description: p.description,
-            ingredients: p.ingredients,
+            name: normalizeName(p.name),
+            description: normalizeDescription(p.description),
+            ingredients: p.ingredients.map(normalizeIngredient),
             categoryId: catId[c.slug]!,
             type: p.type,
             basePriceCents: p.type === "pizza" ? null : (p.priceCents ?? 0),

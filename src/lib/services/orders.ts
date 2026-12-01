@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, ne, or, sql } from "drizzle-orm";
 import { db, schema, type Tx } from "@/lib/db";
 import { priceLine, evaluateCoupon, computeTotal, type PricedLine } from "@/lib/pricing/engine";
-import { getCatalog } from "./catalog";
+import { alcoholicProductIds, getCatalog } from "./catalog";
 import { getSettings, onlinePaymentAvailable } from "./settings";
 import { getActiveNeighborhoods, getStoreStatus } from "./store";
 import { getBalance, redeemPoints, LoyaltyError, reverseOrderPoints, awardOrderPoints } from "./loyalty";
@@ -170,10 +170,18 @@ export async function createOrder(input: CheckoutInput, user: SessionUser | null
   const p = settings.payments;
   const methodOk =
     (input.paymentMethod === "pix" && p.pixEnabled && !!p.pixKey) ||
+    (input.paymentMethod === "pix_on_delivery" && p.pixOnDeliveryEnabled) ||
     (input.paymentMethod === "cash" && p.cashEnabled) ||
     (input.paymentMethod === "card_on_delivery" && p.cardOnDeliveryEnabled) ||
     (input.paymentMethod === "online" && onlinePaymentAvailable(settings));
   if (!methodOk) return { ok: false, error: "Forma de pagamento indisponível.", field: "paymentMethod" };
+
+  // Bebida alcoólica: venda proibida a menores de 18 anos (ECA, art. 243)
+  if (!input.ageConfirmed) {
+    const alcohol = new Set(await alcoholicProductIds());
+    if (input.items.some((i) => alcohol.has(i.productId)))
+      return { ok: false, error: "Seu pedido tem bebida alcoólica: confirme que você tem 18 anos ou mais.", field: "ageConfirmed" };
+  }
 
   try {
     const created = await db.transaction(async (tx) => {
@@ -314,6 +322,7 @@ export const STATUS_LABELS: Record<schema.OrderStatus, string> = {
 
 export const PAYMENT_LABELS: Record<schema.PaymentMethod, string> = {
   pix: "Pix",
+  pix_on_delivery: "Pix na entrega",
   cash: "Dinheiro",
   card_on_delivery: "Cartão na entrega",
   online: "Pagamento online",

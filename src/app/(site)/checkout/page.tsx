@@ -7,23 +7,26 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { userAddresses } from "@/lib/services/customers";
 import { getBalance } from "@/lib/services/loyalty";
 import { CheckoutForm } from "@/components/site/checkout-form";
+import { alcoholicProductIds } from "@/lib/services/catalog";
 
 export const metadata: Metadata = { title: "Finalizar pedido", robots: { index: false } };
 
 export default async function CheckoutPage() {
   const [s, status, neighborhoods, user] = await Promise.all([getSettings(), getStoreStatus(), getActiveNeighborhoods(), getCurrentUser()]);
-  const [addresses, rewards, balance] = await Promise.all([
+  const [addresses, rewards, balance, alcoholIds] = await Promise.all([
     user ? userAddresses(user.id) : Promise.resolve([]),
     s.loyalty.enabled ? db.select().from(schema.loyaltyRewards).where(eq(schema.loyaltyRewards.active, true)).orderBy(asc(schema.loyaltyRewards.pointsCost)) : Promise.resolve([]),
     user && s.loyalty.enabled ? getBalance(user.id) : Promise.resolve(null),
+    alcoholicProductIds(),
   ]);
   const p = s.payments;
   const methods = [
     p.pixEnabled && p.pixKey && { value: "pix" as const, label: "Pix", hint: "Após confirmar, mostramos o QR Code e o código copia e cola." },
+    p.pixOnDeliveryEnabled && !(p.pixEnabled && p.pixKey) && { value: "pix_on_delivery" as const, label: "Pix na entrega", hint: "Você paga por Pix na hora de receber o pedido." },
     p.cashEnabled && { value: "cash" as const, label: "Dinheiro", hint: "Pagamento na entrega ou retirada." },
     p.cardOnDeliveryEnabled && { value: "card_on_delivery" as const, label: "Cartão na entrega", hint: p.cardBrandsNote || "Crédito ou débito na maquininha." },
     onlinePaymentAvailable(s) && { value: "online" as const, label: "Pagar online", hint: "Cartão ou Pix pelo Mercado Pago, em ambiente seguro." },
-  ].filter(Boolean) as { value: "pix" | "cash" | "card_on_delivery" | "online"; label: string; hint: string }[];
+  ].filter(Boolean) as { value: "pix" | "pix_on_delivery" | "cash" | "card_on_delivery" | "online"; label: string; hint: string }[];
 
   return (
     <div className="container-page pt-8 pb-16 md:pt-12">
@@ -36,6 +39,7 @@ export default async function CheckoutPage() {
         deliveryEnabled={s.ordering.deliveryEnabled}
         pickupEnabled={s.ordering.pickupEnabled}
         whatsapp={s.contact.whatsapp}
+        alcoholIds={alcoholIds}
         pickupEta={s.ordering.pickupEtaMinutes}
         storeAddress={[s.address.street, s.address.number, s.address.neighborhood].filter(Boolean).join(", ")}
         methods={methods}

@@ -294,7 +294,7 @@ export const businessHours = pgTable("business_hours", {
 // ───────────────────────── Pedidos ─────────────────────────
 
 export type OrderStatus = "received" | "confirmed" | "preparing" | "out_for_delivery" | "ready_for_pickup" | "delivered" | "canceled";
-export type PaymentMethod = "pix" | "cash" | "card_on_delivery" | "online";
+export type PaymentMethod = "pix" | "pix_on_delivery" | "cash" | "card_on_delivery" | "online";
 export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
 
 export type OrderItemDetails = {

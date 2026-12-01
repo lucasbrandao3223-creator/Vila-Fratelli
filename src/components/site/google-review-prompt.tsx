@@ -8,7 +8,7 @@ import { buttonClass } from "@/components/ui/button";
  * então copiamos o comentário para a área de transferência e abrimos a página de avaliação.
  * Mostrado para qualquer nota (pedir avaliação só a quem gostou é proibido pelas regras do Google).
  */
-export function GoogleReviewPrompt({ url, comment }: { url: string; comment?: string | null }) {
+export function GoogleReviewPrompt({ url, comment, direct = true }: { url: string; comment?: string | null; direct?: boolean }) {
   const [copied, setCopied] = useState(false);
   const open = async () => {
     if (comment) {
@@ -26,6 +26,7 @@ export function GoogleReviewPrompt({ url, comment }: { url: string; comment?: st
       <p className="mt-1 text-sm text-ink-600">
         Leva menos de um minuto e ajuda outras pessoas a conhecer a pizzaria.
         {comment ? " Ao tocar no botão, copiamos seu comentário: lá no Google é só colar e escolher as estrelas." : " Lá no Google, é só escolher as estrelas e escrever."}
+        {!direct && " No Google Maps, toque em “Avaliações” e depois em “Escrever uma avaliação”."}
       </p>
       <a href={url} target="_blank" rel="noopener noreferrer" onClick={open} className={`${buttonClass("secondary", "sm")} mt-3`}>
         Avaliar no Google <ExternalLink className="size-4" aria-hidden />

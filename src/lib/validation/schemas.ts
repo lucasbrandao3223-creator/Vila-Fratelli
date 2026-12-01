@@ -79,7 +79,9 @@ export const checkoutSchema = z
     fulfillment: z.enum(["delivery", "pickup"]),
     address: addressSchema.optional(),
     scheduledFor: z.iso.datetime({ offset: true }).nullish(),
-    paymentMethod: z.enum(["pix", "cash", "card_on_delivery", "online"]),
+    paymentMethod: z.enum(["pix", "pix_on_delivery", "cash", "card_on_delivery", "online"]),
+    /** Obrigatório quando o carrinho tem bebida alcoólica. */
+    ageConfirmed: z.boolean().optional(),
     changeForCents: z.number().int().min(0).max(10_000_00).nullish(),
     couponCode: text(40).optional(),
     rewardId: uuid.nullish(),

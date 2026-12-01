@@ -6,6 +6,10 @@ import { can } from "@/lib/auth/permissions";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
 import { advanceDueOrders } from "@/lib/services/order-automation";
+import { listAdjustments } from "@/lib/services/adjustments";
+import { applyAdjustmentsAction } from "../actions/admin-misc";
+import { ActionForm } from "@/components/admin/action-form";
+import { Checkbox } from "@/components/ui/field";
 import { getDashboard, PERIOD_LABELS, type Period } from "@/lib/services/dashboard";
 import { PAYMENT_LABELS, STATUS_LABELS } from "@/lib/services/orders";
 import { setupChecklist } from "@/lib/settings-schema";
@@ -29,6 +33,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const c = counts.rows[0]!;
   const checklist = setupChecklist(s, { neighborhoods: Number(c.n), hours: Number(c.h), products: Number(c.p) && !s.meta.demoData ? Number(c.p) : 0 });
   const missing = checklist.filter((i) => !i.done);
+  const adjustments = can(user.role, "settings") ? await listAdjustments() : [];
   const totalPay = d.byPayment.reduce((a, b) => a + Number(b.n), 0);
 
   return (
@@ -37,9 +42,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         title="Dashboard"
         description={`Olá, ${user.name.split(" ")[0]}! Resumo de ${PERIOD_LABELS[period].toLowerCase()}.`}
         actions={
-          <nav className="flex rounded-full border border-ink-200 bg-paper p-1 text-sm" aria-label="Período">
+          <nav className="no-scrollbar -mx-1 flex max-w-full overflow-x-auto rounded-full border border-ink-200 bg-paper p-1 text-sm" aria-label="Período">
             {(Object.keys(PERIOD_LABELS) as Period[]).map((p) => (
-              <Link key={p} href={`/admin?periodo=${p}`} aria-current={p === period ? "page" : undefined} className={cn("rounded-full px-3 py-1.5 font-semibold", p === period ? "bg-ink-900 text-cream-50" : "text-ink-600 hover:text-ink-900")}>
+              <Link key={p} href={`/admin?periodo=${p}`} aria-current={p === period ? "page" : undefined} className={cn("shrink-0 rounded-full px-3 py-1.5 font-semibold whitespace-nowrap", p === period ? "bg-ink-900 text-cream-50" : "text-ink-600 hover:text-ink-900")}>
                 {PERIOD_LABELS[p]}
               </Link>
             ))}
@@ -47,18 +52,44 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         }
       />
 
+      {adjustments.length > 0 && (
+        <Panel title="Ajustes recomendados" description="Melhorias prontas para aplicar no site com um clique. Marque as que quiser." className="border-rosso-500/30 bg-rosso-50/40">
+          <ActionForm action={applyAdjustmentsAction} submitLabel="Aplicar ajustes selecionados">
+            <div className="space-y-3">
+              {adjustments.map((a) => (
+                <Checkbox key={a.id} name="adj" value={a.id} defaultChecked={a.available} disabled={!a.available} label={a.title} description={a.waitingFor ? `${a.description} ${a.waitingFor}` : a.description} />
+              ))}
+            </div>
+          </ActionForm>
+        </Panel>
+      )}
+
       {missing.length > 0 && can(user.role, "settings") && (
-        <Panel title="Antes de publicar" description="Itens que ainda precisam ser configurados. Nenhuma informação da pizzaria é inventada pelo sistema.">
+        <Panel title="Antes de publicar" description={`${checklist.length - missing.length} de ${checklist.length} itens prontos. Faltam:`}>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {checklist.map((i) => (
+            {missing.map((i) => (
               <li key={i.label}>
                 <Link href={i.href} className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm hover:bg-cream-100">
-                  {i.done ? <CheckCircle2 className="size-4 text-basil-600" /> : <Circle className="size-4 text-ink-300" />}
-                  <span className={i.done ? "text-ink-400 line-through" : "font-medium text-ink-800"}>{i.label}</span>
+                  <Circle className="size-4 shrink-0 text-ink-400" />
+                  <span className="font-medium text-ink-800">{i.label}</span>
                 </Link>
               </li>
             ))}
           </ul>
+          {checklist.length > missing.length && (
+            <details className="mt-3 text-sm">
+              <summary className="cursor-pointer font-semibold text-ink-600">Ver itens já prontos</summary>
+              <ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+                {checklist
+                  .filter((i) => i.done)
+                  .map((i) => (
+                    <li key={i.label} className="flex items-center gap-2 px-2 py-1 text-ink-600">
+                      <CheckCircle2 className="size-4 shrink-0 text-basil-600" /> {i.label}
+                    </li>
+                  ))}
+              </ul>
+            </details>
+          )}
         </Panel>
       )}
 

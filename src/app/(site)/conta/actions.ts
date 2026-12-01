@@ -81,7 +81,7 @@ export async function updateProfileAction(_: FormState, fd: FormData): Promise<F
       name: z.string().trim().min(3, "Informe seu nome.").max(80),
       phone: phoneSchema,
       favoriteFulfillment: z.enum(["delivery", "pickup", ""]).optional(),
-      favoritePayment: z.enum(["pix", "cash", "card_on_delivery", "online", ""]).optional(),
+      favoritePayment: z.enum(["pix", "pix_on_delivery", "cash", "card_on_delivery", "online", ""]).optional(),
       prefNotes: z.string().trim().max(300).optional(),
     })
     .safeParse(Object.fromEntries(fd));

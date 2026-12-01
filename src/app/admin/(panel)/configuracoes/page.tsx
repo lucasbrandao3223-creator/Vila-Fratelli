@@ -152,6 +152,7 @@ export default async function SettingsAdmin() {
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="space-y-3">
               <Checkbox name="cashEnabled" defaultChecked={s.payments.cashEnabled} label="Dinheiro (com opção de troco)" />
+              <Checkbox name="pixOnDeliveryEnabled" defaultChecked={s.payments.pixOnDeliveryEnabled} label="Pix na entrega ou retirada" description="O cliente paga por Pix na hora de receber (QR da maquininha ou chave informada pelo entregador). Não precisa cadastrar chave aqui." />
               <Checkbox name="cardOnDeliveryEnabled" defaultChecked={s.payments.cardOnDeliveryEnabled} label="Cartão na entrega/retirada" />
               <Field label="Bandeiras aceitas (texto para o cliente)" htmlFor="cardBrandsNote"><Input id="cardBrandsNote" name="cardBrandsNote" defaultValue={s.payments.cardBrandsNote} maxLength={160} placeholder="Ex.: Visa, Mastercard, Elo — crédito e débito" /></Field>
               <Checkbox name="onlineEnabled" defaultChecked={s.payments.onlineEnabled} label="Pagamento online (Mercado Pago)" description={mercadoPagoConfigured() ? "Credenciais encontradas no servidor." : "Requer MERCADOPAGO_ACCESS_TOKEN e MERCADOPAGO_WEBHOOK_SECRET no servidor. Sem elas, a opção não aparece no checkout."} />

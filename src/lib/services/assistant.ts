@@ -75,6 +75,7 @@ export async function buildAssistantContext() {
   L.push("\nPAGAMENTO");
   const pay = [
     s.payments.pixEnabled && s.payments.pixKey && "Pix (QR Code e copia e cola exibidos após confirmar o pedido)",
+    s.payments.pixOnDeliveryEnabled && !(s.payments.pixEnabled && s.payments.pixKey) && "Pix na hora da entrega ou retirada",
     s.payments.cashEnabled && "dinheiro (com opção de troco)",
     s.payments.cardOnDeliveryEnabled && `cartão na entrega${s.payments.cardBrandsNote ? ` (${s.payments.cardBrandsNote})` : ""}`,
     onlinePaymentAvailable(s) && "pagamento online pelo Mercado Pago",

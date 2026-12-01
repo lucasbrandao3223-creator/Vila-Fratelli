@@ -6,11 +6,11 @@ import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
 import { PAYMENT_LABELS, PAYMENT_STATUS_LABELS, STATUS_LABELS, statusFlow } from "@/lib/services/orders";
-import { updatePaymentAction, updateStatusAction } from "../../../actions/orders";
+import { editOrderAction, updatePaymentAction, updateStatusAction } from "../../../actions/orders";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminHeader, Panel, OrderStatusBadge, PaymentBadge } from "@/components/admin/ui";
 import { PrintButton } from "@/components/admin/print-button";
-import { Input } from "@/components/ui/field";
+import { Field, Input } from "@/components/ui/field";
 import { buttonClass } from "@/components/ui/button";
 import { formatMoney, formatPhone, whatsappLink, formatCep } from "@/lib/utils";
 import { formatDateTime, formatSlotLabel } from "@/lib/time";
@@ -110,6 +110,41 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
               <div className="flex justify-between pt-2 text-lg font-bold"><dt>Total</dt><dd className="tabular-nums">{formatMoney(order.totalCents)}</dd></div>
             </dl>
           </Panel>
+
+          {!final && (
+            <details className="rounded-3xl border border-ink-200/70 bg-paper p-5 shadow-soft print:hidden">
+              <summary className="cursor-pointer font-display text-lg font-semibold text-ink-900">Editar itens e valores</summary>
+              <ActionForm action={editOrderAction} submitLabel="Salvar alterações" submitVariant="secondary" className="mt-4">
+                <input type="hidden" name="id" value={order.id} />
+                <ul className="space-y-2">
+                  {items.map((it) => (
+                    <li key={it.id} className="flex items-center justify-between gap-3 text-sm">
+                      <label htmlFor={`qty_${it.id}`} className="min-w-0 flex-1">
+                        {it.name}
+                        {it.details.sizeName ? ` (${it.details.sizeName})` : ""} <span className="text-ink-500">· {formatMoney(it.unitPriceCents)} cada</span>
+                      </label>
+                      <Input id={`qty_${it.id}`} name={`qty_${it.id}`} type="number" min={0} max={99} defaultValue={it.quantity} className="w-20 text-center" aria-label={`Quantidade de ${it.name}`} />
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-xs text-ink-500">Quantidade 0 remove o item. Para trocar um item por outro, remova e combine o novo com o cliente (ou faça um novo pedido).</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {order.fulfillment === "delivery" && (
+                    <Field label="Taxa de entrega (R$)" htmlFor="deliveryFee">
+                      <Input id="deliveryFee" name="deliveryFee" inputMode="decimal" defaultValue={(order.deliveryFeeCents / 100).toFixed(2).replace(".", ",")} />
+                    </Field>
+                  )}
+                  <Field label="Desconto extra (R$)" htmlFor="extraDiscount" hint="Somado ao desconto que já existe.">
+                    <Input id="extraDiscount" name="extraDiscount" inputMode="decimal" placeholder="0,00" />
+                  </Field>
+                </div>
+                <Field label="Motivo da alteração" htmlFor="reason" required hint="Ex.: cliente pediu para tirar o refrigerante. Fica registrado.">
+                  <Input id="reason" name="reason" maxLength={200} />
+                </Field>
+                {order.paymentStatus === "paid" && <p className="text-sm font-semibold text-rosso-700">Atenção: este pedido já está pago. Se o valor diminuir, combine a devolução da diferença com o cliente.</p>}
+              </ActionForm>
+            </details>
+          )}
 
           <Panel title="Histórico" className="print:hidden">
             <ol className="space-y-2 text-sm">

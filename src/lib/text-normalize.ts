@@ -1,0 +1,31 @@
+/** Padronização de textos importados (funções puras, testáveis). */
+// ───────── Textos importados em "Maiúscula Em Toda Palavra" ─────────
+const SMALL = new Set(["de", "do", "da", "dos", "das", "e", "com", "em", "na", "no", "nas", "nos", "ao", "à", "a", "o", "ou", "para", "sem", "c/"]);
+/** Marcas e nomes próprios que continuam com maiúscula. */
+const KEEP = ["Catupiry", "Nutella", "Suflair", "Sonho de Valsa", "Ninho", "Cheddar", "Cream Cheese", "Kit Kat", "Coca-Cola", "Fanta", "Sprite", "Guaraná", "Romeu", "Julieta"];
+export function sentenceItem(item: string) {
+  let t = item.trim().toLocaleLowerCase("pt-BR");
+  for (const k of KEEP) t = t.replace(new RegExp(`\\b${k.toLocaleLowerCase("pt-BR")}\\b`, "g"), k);
+  return t ? t[0]!.toLocaleUpperCase("pt-BR") + t.slice(1) : t;
+}
+/** "Molho De Tomate, Muçarela, Presunto Picado" → "Molho de tomate, muçarela, presunto picado". */
+export function normalizeDescription(text: string) {
+  if (!text) return text;
+  const words = text.split(/\s+/).filter((w) => /^[A-Za-zÀ-ÿ]/.test(w));
+  const capitalized = words.filter((w) => /^[A-ZÀ-Ý]/.test(w)).length;
+  if (words.length < 3 || capitalized / words.length < 0.6) return text; // já está em texto normal
+  const parts = text.split(",").map((p, i) => {
+    const t = sentenceItem(p);
+    if (i === 0 || KEEP.some((k) => t.startsWith(k))) return t;
+    return t.charAt(0).toLocaleLowerCase("pt-BR") + t.slice(1);
+  });
+  return parts.join(", ");
+}
+/** Nome do produto: mantém as maiúsculas, mas "Frango Com Legumes Na Manteiga" → "Frango com Legumes na Manteiga". */
+export function normalizeName(name: string) {
+  return name
+    .split(" ")
+    .map((w, i) => (i > 0 && SMALL.has(w.toLocaleLowerCase("pt-BR")) ? w.toLocaleLowerCase("pt-BR") : w))
+    .join(" ");
+}
+export const normalizeIngredient = (i: string) => sentenceItem(i);

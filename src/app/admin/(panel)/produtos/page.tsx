@@ -19,7 +19,7 @@ import { formatMoney, normalizeText } from "@/lib/utils";
 
 export const metadata = { title: "Produtos" };
 
-export default async function ProductsAdmin({ searchParams }: { searchParams: Promise<{ q?: string; categoria?: string; status?: string }> }) {
+export default async function ProductsAdmin({ searchParams }: { searchParams: Promise<{ q?: string; categoria?: string; status?: string; pagina?: string }> }) {
   const user = await requireStaff("catalog");
   const sp = await searchParams;
   const [s, imported] = await Promise.all([getSettings(), realMenuImported()]);
@@ -33,9 +33,14 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
   ]);
   const catName = new Map(categories.map((c) => [c.id, c.name]));
   const q = normalizeText(sp.q ?? "");
-  const list = products.filter(
+  const filtered = products.filter(
     (p) => (!q || normalizeText(p.name).includes(q)) && (!sp.categoria || p.categoryId === sp.categoria) && (!sp.status || (sp.status === "ativos" ? p.active : !p.active)),
   );
+  const PER = 25;
+  const pages = Math.max(1, Math.ceil(filtered.length / PER));
+  const page = Math.min(pages, Math.max(1, Number(sp.pagina) || 1));
+  const list = filtered.slice((page - 1) * PER, page * PER);
+  const pageHref = (n: number) => `?${new URLSearchParams(Object.entries({ q: sp.q ?? "", categoria: sp.categoria ?? "", status: sp.status ?? "", pagina: String(n) }).filter(([, v]) => v)).toString()}`;
   return (
     <div>
       <AdminHeader title="Produtos" description="Cadastre sabores, bebidas e combos. Produtos inativos não aparecem no site." actions={<LinkButton href="/admin/produtos/novo" icon={<Plus className="size-4" />}>Novo produto</LinkButton>} />
@@ -76,7 +81,9 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
               <th className={th}>Categoria</th>
               <th className={th}>Preço</th>
               <th className={th}>Situação</th>
-              <th className={th}></th>
+              <th className={th}>
+                <span className="sr-only">Ações</span>
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-ink-200/60">
@@ -102,13 +109,14 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
                   <td className={td}>{catName.get(p.categoryId)}</td>
                   <td className={`${td} tabular-nums`}>
                     {p.type === "pizza"
-                      ? sizes
-                          .filter((s) => pp.some((x) => x.sizeId === s.id))
-                          .map((s) => (
-                            <div key={s.id}>
-                              <span className="text-ink-500">{s.name}:</span> {formatMoney(pp.find((x) => x.sizeId === s.id)!.priceCents)}
-                            </div>
-                          ))
+                      ? (
+                          <span className="block max-w-56 text-sm leading-relaxed">
+                            {sizes
+                              .filter((s) => pp.some((x) => x.sizeId === s.id))
+                              .map((s) => `${s.name} ${formatMoney(pp.find((x) => x.sizeId === s.id)!.priceCents)}`)
+                              .join(" · ")}
+                          </span>
+                        )
                       : p.basePriceCents !== null
                         ? formatMoney(p.basePriceCents)
                         : "—"}
@@ -133,6 +141,23 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
         </Table>
       ) : (
         <Empty>Nenhum produto encontrado.</Empty>
+      )}
+      {filtered.length > 0 && (
+        <nav className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm" aria-label="Paginação">
+          {page > 1 && (
+            <Link href={pageHref(page - 1)} className="rounded-full border border-ink-200 bg-paper px-4 py-2 font-semibold">
+              ← Anterior
+            </Link>
+          )}
+          <span className="text-ink-600">
+            Página {page} de {pages} · {filtered.length} produto(s)
+          </span>
+          {page < pages && (
+            <Link href={pageHref(page + 1)} className="rounded-full border border-ink-200 bg-paper px-4 py-2 font-semibold">
+              Próxima →
+            </Link>
+          )}
+        </nav>
       )}
     </div>
   );

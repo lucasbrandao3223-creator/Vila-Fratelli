@@ -8,6 +8,7 @@ import { getApprovedReviews, getReviewStats } from "@/lib/services/reviews";
 import { ProductCard } from "@/components/site/product-card";
 import { StoreStatusPill } from "@/components/site/store-status";
 import { PizzaPlaceholder } from "@/components/site/pizza-placeholder";
+import { realPizzaPhotos, STOCK } from "@/lib/real-photos";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading, Stars, Badge } from "@/components/ui/misc";
@@ -40,6 +41,11 @@ export default async function HomePage() {
   const promos = catalog.activePromotions.filter((p) => p.showOnHome).slice(0, 3);
   const catImage = (catId: string) => catalog.products.find((p) => p.categoryId === catId && p.imageUrl)?.imageUrl ?? null;
   const today = WEEKDAYS_SHORT[new Date().getDay()];
+  // Fotos reais das pizzas da casa nas áreas grandes (as ilustrativas só se ainda não houver fotos)
+  const photos = realPizzaPhotos(catalog.products);
+  const heroPhoto = photos[0];
+  const aboutPhoto = photos[1];
+  const ctaPhoto = photos[2];
 
   return (
     <>
@@ -88,7 +94,11 @@ export default async function HomePage() {
 
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="arch relative aspect-[4/5] overflow-hidden border-[10px] border-paper bg-cream-200 shadow-lift sm:aspect-[5/6]">
-              <Image src="/images/hero-forno.webp" alt="Pizza artesanal recém-saída do forno a lenha — imagem ilustrativa" fill priority quality={60} sizes="(min-width:1024px) 46vw, 92vw" className="object-cover object-[58%_center]" />
+              {heroPhoto ? (
+                <Image src={heroPhoto.src} alt={`Pizza da ${s.store.name}`} fill priority quality={70} sizes="(min-width:1024px) 46vw, 92vw" className="scale-[1.18] object-cover" />
+              ) : (
+                <Image src={STOCK.hero} alt="Pizza artesanal recém-saída do forno — imagem ilustrativa" fill priority quality={60} sizes="(min-width:1024px) 46vw, 92vw" className="object-cover object-[58%_center]" />
+              )}
             </div>
             <div className="absolute -bottom-5 -left-2 flex items-center gap-3 rounded-2xl border border-ink-200/60 bg-paper px-4 py-3 shadow-lift sm:-left-8">
               <span className="grid size-10 place-items-center rounded-full bg-rosso-50 text-rosso-500">
@@ -204,7 +214,11 @@ export default async function HomePage() {
         <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative order-2 lg:order-1">
             <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-cream-200 shadow-lift">
-              <Image src="/images/sobre-mesa.webp" alt="Amigos compartilhando pizza à mesa — imagem ilustrativa" fill sizes="(min-width:1024px) 45vw, 92vw" className="object-cover" />
+              {aboutPhoto ? (
+                <Image src={aboutPhoto.src} alt={`Pizza da ${s.store.name}`} fill sizes="(min-width:1024px) 45vw, 92vw" className="scale-[1.15] object-cover" />
+              ) : (
+                <Image src={STOCK.about} alt="Pizza compartilhada à mesa — imagem ilustrativa" fill sizes="(min-width:1024px) 45vw, 92vw" className="object-cover" />
+              )}
             </div>
             <div aria-hidden className="absolute -right-4 -bottom-6 -z-0 hidden h-40 w-40 rounded-full border-[14px] border-rosso-500/10 lg:block" />
           </Reveal>
@@ -278,7 +292,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="relative h-64 md:h-full md:min-h-[24rem]">
-              <Image src="/images/cta-fatia.webp" alt="" fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover md:[mask-image:linear-gradient(to_right,transparent,black_30%)]" />
+              <Image src={ctaPhoto?.src ?? STOCK.cta} alt="" fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover md:[mask-image:linear-gradient(to_right,transparent,black_30%)]" />
             </div>
           </div>
         </Reveal>

@@ -23,7 +23,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <div className="min-h-dvh bg-cream-50 lg:flex">
       <AdminSidebar allowed={ALL.filter((p) => can(user.role, p))} pending={Number(pending?.n ?? 0)} />
       <div className="min-w-0 flex-1">
-        <div className="sticky top-16 z-30 flex flex-wrap print:hidden items-center justify-between gap-3 border-b border-ink-200/60 bg-paper/95 px-4 py-3 backdrop-blur sm:px-6 lg:top-0">
+        <div role="region" aria-label="Situação da loja" className="sticky top-16 z-30 flex flex-wrap print:hidden items-center justify-between gap-3 border-b border-ink-200/60 bg-paper/95 px-4 py-3 backdrop-blur sm:px-6 lg:top-0">
           <form action={toggleStoreAction} className="flex items-center gap-3">
             <input type="hidden" name="open" value={open ? "0" : "1"} />
             <span className={cn("inline-flex items-center gap-2 text-sm font-semibold", open ? "text-basil-700" : "text-rosso-700")}>

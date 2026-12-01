@@ -8,7 +8,7 @@ import { Alert } from "@/components/ui/misc";
 import { cn } from "@/lib/utils";
 import { GoogleReviewPrompt } from "./google-review-prompt";
 
-export function ReviewForm({ token, googleReviewUrl }: { token: string; googleReviewUrl?: string }) {
+export function ReviewForm({ token, googleReviewUrl, googleDirect = true }: { token: string; googleReviewUrl?: string; googleDirect?: boolean }) {
   const [state, action, pending] = useFormAction(submitReviewAction, null);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
@@ -16,7 +16,7 @@ export function ReviewForm({ token, googleReviewUrl }: { token: string; googleRe
     return (
       <>
         <Alert tone="success">{state.message}</Alert>
-        {googleReviewUrl && <GoogleReviewPrompt url={googleReviewUrl} comment={comment.trim()} />}
+        {googleReviewUrl && <GoogleReviewPrompt url={googleReviewUrl} comment={comment.trim()} direct={googleDirect} />}
       </>
     );
   return (

@@ -64,6 +64,8 @@ export const settingsSchema = z.object({
       pixMerchantName: str(25),
       pixMerchantCity: str(15),
       cashEnabled: z.boolean().default(true),
+      /** Pix pago na hora da entrega/retirada (sem chave cadastrada no site). */
+      pixOnDeliveryEnabled: z.boolean().default(true),
       cardOnDeliveryEnabled: z.boolean().default(true),
       cardBrandsNote: str(160),
       onlineEnabled: z.boolean().default(false),
@@ -175,4 +177,16 @@ export function setupChecklist(s: Settings, counts: { neighborhoods: number; hou
     { label: "Link de avaliação no Google (opcional)", done: !!s.reviews.googleReviewUrl, href: "/admin/configuracoes#avaliacoes-google" },
   ];
   return items;
+}
+
+/**
+ * Onde o cliente avalia no Google: o link oficial de avaliação, se cadastrado; senão, a pizzaria no
+ * Google Maps (pelo nome e endereço), onde ele toca em "Avaliações" → "Escrever uma avaliação".
+ */
+export function googleReviewTarget(s: Settings): { url: string; direct: boolean } | null {
+  if (s.reviews.googleReviewUrl) return { url: s.reviews.googleReviewUrl, direct: true };
+  const a = s.address;
+  if (!s.store.name || !a.city) return null;
+  const q = [s.store.name, a.street && `${a.street}${a.number ? `, ${a.number}` : ""}`, a.city, a.state].filter(Boolean).join(", ");
+  return { url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, direct: false };
 }

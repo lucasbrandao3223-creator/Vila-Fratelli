@@ -4,6 +4,7 @@ import { InstagramIcon as Instagram, FacebookIcon as Facebook } from "@/componen
 import { Logo } from "@/components/ui/logo";
 import { getSettings, } from "@/lib/services/settings";
 import { getHours } from "@/lib/services/store";
+import { getCatalog } from "@/lib/services/catalog";
 import { storeAddressLine } from "@/lib/settings-schema";
 import { formatPhone } from "@/lib/utils";
 import { WEEKDAYS_SHORT } from "@/lib/time";
@@ -25,7 +26,7 @@ export function groupHours(hours: { dayOfWeek: number; opensAt: string; closesAt
 }
 
 export async function SiteFooter() {
-  const [s, hours] = await Promise.all([getSettings(), getHours()]);
+  const [s, hours, catalog] = await Promise.all([getSettings(), getHours(), getCatalog()]);
   const address = storeAddressLine(s);
   const year = new Date().getFullYear();
   return (
@@ -53,7 +54,7 @@ export async function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
               ["/cardapio", "Cardápio"],
-              ["/promocoes", "Promoções"],
+              ...(catalog.activePromotions.length ? [["/promocoes", "Promoções"]] : []),
               ["/sobre", "Sobre nós"],
               ["/avaliacoes", "Avaliações"],
               ["/contato", "Contato"],

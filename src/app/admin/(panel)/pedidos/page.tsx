@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { and, desc, eq, gte, ilike, inArray, lt, or, sql, type SQL } from "drizzle-orm";
+import { ChevronRight, Download } from "lucide-react";
+import { can } from "@/lib/auth/permissions";
+import { desc, sql } from "drizzle-orm";
 import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
@@ -8,39 +9,23 @@ import { PAYMENT_LABELS, PAYMENT_STATUS_LABELS, STATUS_LABELS } from "@/lib/serv
 import { AdminHeader, Table, th, td, OrderStatusBadge, PaymentBadge, Empty } from "@/components/admin/ui";
 import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { advanceDueOrders } from "@/lib/services/order-automation";
+import { orderFilters } from "@/lib/services/order-filters";
 import { Input, Select } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
-import { formatMoney, onlyDigits, formatPhone } from "@/lib/utils";
-import { formatDateTime, formatSlotLabel, zonedToUtc } from "@/lib/time";
+import { formatMoney, formatPhone } from "@/lib/utils";
+import { formatDateTime, formatSlotLabel } from "@/lib/time";
 
 export const metadata = { title: "Pedidos" };
 const PER_PAGE = 30;
 
 export default async function OrdersAdmin({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  await requireStaff("orders");
+  const user = await requireStaff("orders");
+  const canExport = can(user.role, "customers");
   const sp = await searchParams;
   const s = await getSettings();
   await advanceDueOrders({ settings: s });
   const page = Math.max(1, Number(sp.pagina) || 1);
-  const conds: SQL[] = [];
-  const status = sp.status ?? "ativos";
-  if (status === "ativos") conds.push(inArray(schema.orders.status, ["received", "confirmed", "preparing", "out_for_delivery", "ready_for_pickup"]));
-  else if (status !== "todos" && status in STATUS_LABELS) conds.push(eq(schema.orders.status, status as schema.OrderStatus));
-  const q = (sp.q ?? "").trim().slice(0, 80);
-  if (q) {
-    const n = Number(q.replace(/^#/, ""));
-    const digits = onlyDigits(q);
-    const or_: SQL[] = [ilike(schema.orders.customerName, `%${q.replace(/[%_]/g, "")}%`)];
-    if (Number.isInteger(n) && n > 0 && n < 2 ** 31) or_.push(eq(schema.orders.number, n));
-    if (digits.length >= 4) or_.push(ilike(schema.orders.customerPhone, `%${digits}%`));
-    conds.push(or(...or_)!);
-  }
-  const parseDay = (v?: string) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.split("-").map(Number) : null);
-  const from = parseDay(sp.de);
-  const to = parseDay(sp.ate);
-  if (from) conds.push(gte(schema.orders.createdAt, zonedToUtc(from[0]!, from[1]!, from[2]!, 0, 0, s.timezone)));
-  if (to) conds.push(lt(schema.orders.createdAt, new Date(zonedToUtc(to[0]!, to[1]!, to[2]!, 0, 0, s.timezone).getTime() + 86_400_000)));
-  const where = conds.length ? and(...conds) : undefined;
+  const { status, where } = orderFilters(sp, s.timezone);
 
   const [rows, countRows, [latest]] = await Promise.all([
     db.select().from(schema.orders).where(where).orderBy(desc(schema.orders.createdAt)).limit(PER_PAGE).offset((page - 1) * PER_PAGE),
@@ -56,9 +41,18 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
 
   return (
     <div>
-      <AdminHeader title="Pedidos" description={`${n} pedido(s) encontrados.`} actions={<AutoRefresh latest={Number(latest?.max ?? 0)} />} />
+      <AdminHeader title="Pedidos" description={`${n} pedido(s) encontrados.`} actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {canExport && (
+              <a href={`/admin/exportar/pedidos?${new URLSearchParams(Object.entries({ q: sp.q ?? "", status: sp.status ?? "todos", de: sp.de ?? "", ate: sp.ate ?? "" }).filter(([, v]) => v)).toString()}`} className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-700 hover:bg-cream-100">
+                <Download className="size-3.5" /> Exportar planilha
+              </a>
+            )}
+            <AutoRefresh latest={Number(latest?.max ?? 0)} />
+          </div>
+        } />
       <form className="mb-5 grid gap-3 rounded-3xl border border-ink-200/70 bg-paper p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]" role="search">
-        <Input name="q" defaultValue={q} placeholder="Nº do pedido, nome ou telefone" aria-label="Buscar pedidos" />
+        <Input name="q" defaultValue={sp.q ?? ""} placeholder="Nº do pedido, nome ou telefone" aria-label="Buscar pedidos" />
         <Select name="status" defaultValue={status} aria-label="Status">
           <option value="ativos">Em andamento</option>
           <option value="todos">Todos</option>

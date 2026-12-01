@@ -15,7 +15,7 @@ import { useToast } from "@/components/ui/toast";
 import { cn, formatMoney, onlyDigits, parseMoney, formatPhone, formatCep } from "@/lib/utils";
 import { formatSlotLabel } from "@/lib/time";
 
-type Method = { value: "pix" | "cash" | "card_on_delivery" | "online"; label: string; hint: string };
+type Method = { value: "pix" | "pix_on_delivery" | "cash" | "card_on_delivery" | "online"; label: string; hint: string };
 type Props = {
   user: { name: string; email: string; phone: string; preferences: { favoriteFulfillment?: "delivery" | "pickup"; favoritePayment?: string } } | null;
   addresses: { id: string; label: string; cep: string; street: string; number: string; complement: string; neighborhoodId: string; reference: string; isDefault: boolean }[];
@@ -23,6 +23,7 @@ type Props = {
   deliveryEnabled: boolean;
   pickupEnabled: boolean;
   whatsapp?: string;
+  alcoholIds?: string[];
   pickupEta: number | null;
   storeAddress: string;
   methods: Method[];
@@ -66,6 +67,8 @@ export function CheckoutForm(props: Props) {
   const [addressId, setAddressId] = useState<string>(defaultAddress?.id ?? "new");
   const [addr, setAddr] = useState(() => ({ cep: defaultAddress?.cep ?? "", street: defaultAddress?.street ?? "", number: defaultAddress?.number ?? "", complement: defaultAddress?.complement ?? "", reference: defaultAddress?.reference ?? "" }));
   const [saveAddress, setSaveAddress] = useState(true);
+  const [ageOk, setAgeOk] = useState(false);
+  const hasAlcohol = !!props.alcoholIds?.length && state.lines.some((l) => props.alcoholIds!.includes(l.config.productId));
   const [when, setWhen] = useState<"now" | "scheduled">(props.status.open ? "now" : "scheduled");
   const [slot, setSlot] = useState(props.status.slots[0] ?? "");
   const pref = props.user?.preferences.favoritePayment;
@@ -140,6 +143,7 @@ export function CheckoutForm(props: Props) {
     }
     if (when === "scheduled" && !slot) errs.scheduledFor = "Escolha um horário.";
     if (!method) errs.paymentMethod = "Escolha a forma de pagamento.";
+    if (hasAlcohol && !ageOk) errs.ageConfirmed = "Confirme que você tem 18 anos ou mais.";
     let changeForCents: number | null = null;
     if (method === "cash" && needChange) {
       changeForCents = parseMoney(changeFor);
@@ -170,6 +174,7 @@ export function CheckoutForm(props: Props) {
           rewardId: state.rewardId || null,
           notes: notes.trim() || undefined,
           saveAddress: !!props.user && addressId === "new" && saveAddress,
+          ageConfirmed: hasAlcohol ? ageOk : undefined,
         }),
       });
       const data = await res.json().catch(() => ({ ok: false, error: "Resposta inválida do servidor." }));
@@ -418,6 +423,18 @@ export function CheckoutForm(props: Props) {
         <Button type="submit" size="lg" className="w-full" loading={submitting} disabled={noOrdering || !quote || props.methods.length === 0 || (quote?.errors.length ?? 0) > 0}>
           {submitting ? "Enviando pedido…" : `Confirmar pedido${quote ? ` · ${formatMoney(quote.totalCents)}` : ""}`}
         </Button>
+        {hasAlcohol && (
+          <div data-field="ageConfirmed">
+            <Checkbox
+              label="Confirmo que tenho 18 anos ou mais"
+              description="Seu pedido tem bebida alcoólica. A venda é proibida para menores de 18 anos, e o entregador pode pedir um documento com foto."
+              checked={ageOk}
+              onChange={(e) => setAgeOk(e.target.checked)}
+              aria-invalid={!!err("ageConfirmed")}
+            />
+            {err("ageConfirmed") && <p className="mt-1 text-sm text-rosso-600">{err("ageConfirmed")}</p>}
+          </div>
+        )}
         <p className="text-center text-xs leading-relaxed text-ink-500">
           Ao confirmar, você concorda com os{" "}
           <Link href="/termos" className="underline">

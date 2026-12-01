@@ -10,6 +10,7 @@ import { OrderTracker } from "@/components/site/order-tracker";
 import { CopyButton } from "@/components/site/copy-button";
 import { ReviewForm } from "@/components/site/review-form";
 import { GoogleReviewPrompt } from "@/components/site/google-review-prompt";
+import { googleReviewTarget } from "@/lib/settings-schema";
 import { ReorderButton } from "@/components/site/reorder-button";
 import { LinkButton, buttonClass } from "@/components/ui/button";
 import { Alert, Badge, Stars } from "@/components/ui/misc";
@@ -26,6 +27,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const [data, s] = await Promise.all([getOrderByToken(token), getSettings()]);
   if (!data) notFound();
   const { order, items, history, review } = data;
+  const google = googleReviewTarget(s);
   const flow = statusFlow(order.fulfillment);
   const times: Record<string, string> = {};
   for (const h of history) times[h.status] = formatTime(h.createdAt, s.timezone);
@@ -110,10 +112,10 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                     <Stars value={review.rating} size={20} />
                     {review.comment && <p className="mt-2 text-ink-700">{review.comment}</p>}
                     <p className="mt-2 text-xs text-ink-500">{review.status === "approved" ? "Publicada" : review.status === "pending" ? "Aguardando revisão" : "Não publicada"}</p>
-                    {s.reviews.googleReviewUrl && <GoogleReviewPrompt url={s.reviews.googleReviewUrl} comment={review.comment} />}
+                    {google && <GoogleReviewPrompt url={google.url} comment={review.comment} direct={google.direct} />}
                   </div>
                 ) : (
-                  <ReviewForm token={order.publicToken} googleReviewUrl={s.reviews.googleReviewUrl || undefined} />
+                  <ReviewForm token={order.publicToken} googleReviewUrl={google?.url} googleDirect={google?.direct} />
                 )}
               </div>
             </section>

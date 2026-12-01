@@ -90,6 +90,7 @@ export async function saveSettingsAction(_: AdminState, fd: FormData): Promise<A
           pixMerchantName: str(fd, "pixMerchantName", 25),
           pixMerchantCity: str(fd, "pixMerchantCity", 15),
           cashEnabled: bool(fd, "cashEnabled"),
+          pixOnDeliveryEnabled: bool(fd, "pixOnDeliveryEnabled"),
           cardOnDeliveryEnabled: bool(fd, "cardOnDeliveryEnabled"),
           cardBrandsNote: str(fd, "cardBrandsNote", 160),
           onlineEnabled: bool(fd, "onlineEnabled"),
@@ -241,4 +242,17 @@ export async function toggleCustomerAction(_: AdminState, fd: FormData): Promise
   await audit(user, u.active ? "customer_enable" : "customer_block", "user", u.id);
   revalidatePath(`/admin/clientes/${u.id}`);
   return { ok: true, message: u.active ? "Conta reativada." : "Conta bloqueada." };
+}
+
+// ───────── Ajustes recomendados ─────────
+
+export async function applyAdjustmentsAction(_: AdminState, fd: FormData): Promise<AdminState> {
+  const user = await requireStaff("settings");
+  const ids = fd.getAll("adj").map(String).filter((x) => /^[a-z]{2,20}$/.test(x));
+  if (!ids.length) return { error: "Marque pelo menos um ajuste." };
+  const { applyAdjustments } = await import("@/lib/services/adjustments");
+  const done = await applyAdjustments(ids);
+  await audit(user, "adjustments_apply", "settings", null, { done });
+  revalidatePath("/", "layout");
+  return done.length ? { ok: true, message: `Ajustes aplicados: ${done.join("; ")}.` } : { error: "Nenhum ajuste pôde ser aplicado agora." };
 }

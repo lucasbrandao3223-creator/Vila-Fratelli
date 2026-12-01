@@ -38,7 +38,7 @@ export function AdminSidebar({ allowed, pending }: { allowed: Permission[]; pend
     <nav aria-label="Painel" className="space-y-6">
       {groups.map((g) => (
         <div key={g}>
-          <p className="mb-2 px-3 text-[0.68rem] font-bold tracking-[0.18em] text-cream-300/50 uppercase">{g}</p>
+          <p className="mb-2 px-3 text-[0.72rem] font-bold tracking-[0.16em] text-cream-200/85 uppercase">{g}</p>
           <ul className="space-y-0.5">
             {items
               .filter((i) => i.group === g)
@@ -46,7 +46,7 @@ export function AdminSidebar({ allowed, pending }: { allowed: Permission[]; pend
                 const active = i.href === "/admin" ? path === "/admin" : path.startsWith(i.href);
                 return (
                   <li key={i.href}>
-                    <Link href={i.href} aria-current={active ? "page" : undefined} className={cn("flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors", active ? "bg-white/10 text-white" : "text-cream-300/80 hover:bg-white/5 hover:text-white")}>
+                    <Link href={i.href} aria-current={active ? "page" : undefined} className={cn("flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors", active ? "bg-white/10 text-white" : "text-cream-100/90 hover:bg-white/5 hover:text-white")}>
                       <i.icon className="size-4.5" />
                       <span className="flex-1">{i.label}</span>
                       {i.href === "/admin/pedidos" && pending > 0 && <span className="rounded-full bg-rosso-500 px-2 py-0.5 text-xs font-bold text-white">{pending}</span>}
@@ -57,26 +57,26 @@ export function AdminSidebar({ allowed, pending }: { allowed: Permission[]; pend
           </ul>
         </div>
       ))}
-      <Link href="/" target="_blank" className="flex items-center gap-2 px-3 text-sm text-cream-300/70 hover:text-white">
+      <Link href="/" target="_blank" className="flex items-center gap-2 px-3 text-sm text-cream-100/85 hover:text-white">
         <ExternalLink className="size-4" /> Ver site
       </Link>
     </nav>
   );
   return (
     <>
-      <div className="sticky top-0 z-40 flex h-16 items-center justify-between bg-ink-900 px-4 lg:hidden print:hidden">
-        <Link href="/admin">
-          <Logo light className="scale-90" />
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between bg-ink-900 px-4 lg:hidden print:hidden">
+        <Link href="/admin" aria-label="Painel — início">
+          <Logo light tagline={false} className="px-3 py-2" />
         </Link>
         <button onClick={() => setOpen((v) => !v)} className="grid size-11 place-items-center rounded-full text-white hover:bg-white/10" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
-      </div>
+      </header>
       {open && <div className="fixed inset-0 top-16 z-40 overflow-y-auto bg-ink-900 p-4 lg:hidden">{nav}</div>}
       <aside className="sticky top-0 hidden h-dvh w-64 print:!hidden shrink-0 overflow-y-auto bg-ink-900 p-5 lg:block">
         <Link href="/admin" className="mb-8 block px-1">
           <Logo light />
-          <span className="mt-2 block text-[0.65rem] font-bold tracking-[0.2em] text-cream-300/50 uppercase">Painel administrativo</span>
+          <span className="mt-2 block text-[0.7rem] font-bold tracking-[0.18em] text-cream-200/85 uppercase">Painel administrativo</span>
         </Link>
         {nav}
       </aside>

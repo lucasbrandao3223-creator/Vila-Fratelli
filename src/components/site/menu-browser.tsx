@@ -79,6 +79,16 @@ export function MenuBrowser({ products, categories, initial }: { products: MenuP
   const chips = [{ slug: "todos", name: "Todos" }, ...categories, ...(promoCount ? [{ slug: "promocoes", name: "Promoções" }] : [])];
 
   const grouped = cat === "todos" && !dq && sort === "popularidade" && limit >= ceil;
+  // Página leve: na visão geral, uma prévia de cada categoria; nas listas, itens aos poucos
+  const PREVIEW_FIRST = 8;
+  const PREVIEW = 4;
+  const PAGE = 24;
+  const [shown, setShown] = useState(PAGE);
+  useEffect(() => setShown(PAGE), [cat, dq, sort, limit]); // eslint-disable-line react-hooks/set-state-in-effect
+  const openCategory = (slug: string) => {
+    setCat(slug);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const reset = () => {
     setQ("");
     setCat("todos");
@@ -190,9 +200,10 @@ export function MenuBrowser({ products, categories, initial }: { products: MenuP
       {filtered.length === 0 ? (
         <EmptyState className="mt-6" icon={<Search className="size-7" />} title="Nenhum item encontrado" description="Tente outro termo ou remova alguns filtros." action={<Button variant="secondary" onClick={reset}>Ver todo o cardápio</Button>} />
       ) : grouped ? (
-        categories.map((c) => {
-          const items = filtered.filter((p) => p.categoryId === c.id);
-          if (!items.length) return null;
+        categories.map((c, ci) => {
+          const all = filtered.filter((p) => p.categoryId === c.id);
+          if (!all.length) return null;
+          const items = all.slice(0, ci === 0 ? PREVIEW_FIRST : PREVIEW);
           return (
             <section key={c.id} id={c.slug} className="mt-10 scroll-mt-48">
               <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-ink-200/70 pb-3">
@@ -204,14 +215,28 @@ export function MenuBrowser({ products, categories, initial }: { products: MenuP
                   <ProductCard key={p.id} p={p} priority={i < 2 && c === categories[0]} />
                 ))}
               </div>
+              {all.length > items.length && (
+                <div className="mt-5 text-center">
+                  <Button variant="secondary" onClick={() => openCategory(c.slug)}>
+                    Ver todos os {all.length} de {c.name}
+                  </Button>
+                </div>
+              )}
             </section>
           );
         })
       ) : (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map((p) => (
-            <ProductCard key={p.id} p={p} showCategory />
+          {filtered.slice(0, shown).map((p) => (
+            <ProductCard key={p.id} p={p} showCategory={cat === "todos" || cat === "promocoes"} />
           ))}
+          {filtered.length > shown && (
+            <div className="text-center sm:col-span-2 lg:col-span-3 xl:col-span-4">
+              <Button variant="secondary" onClick={() => setShown((n) => n + PAGE)}>
+                Mostrar mais ({filtered.length - shown} restantes)
+              </Button>
+            </div>
+          )}
         </div>
       )}
     </div>
