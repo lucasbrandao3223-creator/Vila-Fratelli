@@ -139,7 +139,7 @@ export const settingsSchema = z.object({
       extraInfo: str(3000),
     })
     .prefault({}),
-  meta: z.object({ demoData: z.boolean().default(false) }).prefault({}),
+  meta: z.object({ demoData: z.boolean().default(false), lastBackupAt: z.string().max(40).nullable().default(null) }).prefault({}),
   timezone: z.string().default("America/Sao_Paulo"),
 });
 

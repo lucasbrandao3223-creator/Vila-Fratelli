@@ -152,7 +152,7 @@ export async function saveSettingsAction(_: AdminState, fd: FormData): Promise<A
     } else if (section === "maintenance") {
       await saveSettings({ maintenance: { enabled: bool(fd, "enabled"), message: str(fd, "message", 300) } });
     } else if (section === "publish") {
-      await saveSettings({ meta: { demoData: !bool(fd, "reviewed") } });
+      await saveSettings({ meta: { ...s.meta, demoData: !bool(fd, "reviewed") } });
     } else return { error: "Seção inválida." };
   } catch (e) {
     if (e instanceof UploadError) return { error: e.message };

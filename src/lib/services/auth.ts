@@ -25,7 +25,8 @@ export async function findUserByEmail(email: string) {
 /** Login com limite por IP e bloqueio temporário da conta após falhas consecutivas. Mensagens genéricas evitam enumeração. */
 export async function login(email: string, password: string, ip: string): Promise<AuthResult> {
   const GENERIC = "E-mail ou senha incorretos.";
-  const ipLimit = await rateLimit(`login:ip:${ip}`, 20, 15 * 60);
+  // 20 tentativas por IP a cada 15 min (ajustável só para testes automatizados)
+  const ipLimit = await rateLimit(`login:ip:${ip}`, Number(process.env.LOGIN_IP_LIMIT) || 20, 15 * 60);
   const emailLimit = await rateLimit(`login:email:${email.toLowerCase()}`, 10, 15 * 60);
   if (!ipLimit.ok || !emailLimit.ok) return { ok: false, error: `Muitas tentativas. Tente novamente em ${Math.ceil(Math.max(ipLimit.retryAfter, emailLimit.retryAfter) / 60)} minuto(s).` };
 

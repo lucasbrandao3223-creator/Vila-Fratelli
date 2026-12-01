@@ -1,6 +1,8 @@
+import { formatDateTime } from "@/lib/time";
+import { buttonClass } from "@/components/ui/button";
 import Link from "next/link";
 import { sql } from "drizzle-orm";
-import { CheckCircle2, Circle } from "lucide-react";
+import { Download, CheckCircle2, Circle } from "lucide-react";
 import { requireStaff } from "@/lib/auth/session";
 import { can } from "@/lib/auth/permissions";
 import { db, schema } from "@/lib/db";
@@ -21,6 +23,11 @@ import { formatTime } from "@/lib/time";
 
 export const metadata = { title: "Dashboard" };
 
+/** Dias desde uma data (renderizado no servidor a cada visita). */
+function ageInDays(d: Date) {
+  return (Date.now() - d.getTime()) / 86_400_000;
+}
+
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ periodo?: string }> }) {
   const user = await requireStaff("dashboard");
   const sp = await searchParams;
@@ -35,6 +42,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const checklist = setupChecklist(s, { neighborhoods: Number(c.n), hours: Number(c.h), products: Number(c.p) && !s.meta.demoData ? Number(c.p) : 0 });
   const missing = checklist.filter((i) => !i.done);
   const adjustments = can(user.role, "settings") ? await listAdjustments() : [];
+  const lastBackup = s.meta.lastBackupAt ? new Date(s.meta.lastBackupAt) : null;
+  const backupLate = !lastBackup || ageInDays(lastBackup) > 7;
   const totalPay = d.byPayment.reduce((a, b) => a + Number(b.n), 0);
 
   return (
@@ -56,6 +65,23 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {can(user.role, "orders") && (
         <Panel title="Aviso de pedido novo no celular" description="Ligue em cada celular ou computador que deve tocar quando chegar pedido — funciona mesmo com o site fechado. No iPhone, primeiro adicione o site à Tela de Início.">
           <PushToggle />
+        </Panel>
+      )}
+
+      {can(user.role, "team") && (
+        <Panel
+          title="Cópia de segurança (backup)"
+          description="Baixa um arquivo com cardápio, configurações, clientes, pedidos e avaliações. Faça toda semana e guarde em local seguro (tem dados de clientes). Não inclui senhas nem as fotos enviadas pelo painel."
+          className={backupLate ? "border-amber-500/50 bg-[#fdf6e9]" : undefined}
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="/admin/exportar/backup" className={buttonClass(backupLate ? "primary" : "secondary", "sm")} download>
+              <Download className="size-4" /> Baixar backup agora
+            </a>
+            <span className={cn("text-sm", backupLate ? "font-semibold text-[#7a4f0e]" : "text-ink-600")}>
+              {lastBackup ? `Último backup: ${formatDateTime(lastBackup, s.timezone)}${backupLate ? " — já passou de 7 dias" : ""}` : "Nenhum backup baixado ainda."}
+            </span>
+          </div>
         </Panel>
       )}
 

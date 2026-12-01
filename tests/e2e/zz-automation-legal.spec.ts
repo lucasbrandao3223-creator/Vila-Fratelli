@@ -346,3 +346,22 @@ test("cozinha: impressão automática e notificações disponíveis", async ({ b
   const r = await admin.request.get(anyOrder!.replace("&auto=1", ""));
   expect(r.headers()["x-frame-options"]).toBe("SAMEORIGIN");
 });
+
+test("backup: só administrador baixa, sem senhas, e o painel lembra a data", async ({ browser, page }) => {
+  expect((await page.request.get("/admin/exportar/backup", { maxRedirects: 0 })).status()).toBe(307); // sem login, não baixa
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin");
+  await expect(admin.getByText("Nenhum backup baixado ainda.").or(admin.getByText(/Último backup:/))).toBeVisible();
+  const res = await admin.request.get("/admin/exportar/backup");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-disposition"]).toContain("backup-vila-fratelli-");
+  const text = await res.text();
+  const data = JSON.parse(text);
+  expect(data.tables.products.length).toBeGreaterThan(0);
+  expect(data.tables.orders.length).toBeGreaterThan(0);
+  expect(text).not.toContain("passwordHash");
+  expect(text).not.toContain("$argon2");
+  await admin.reload();
+  await expect(admin.getByText(/Último backup:/)).toBeVisible();
+});

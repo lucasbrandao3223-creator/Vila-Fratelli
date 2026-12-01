@@ -34,6 +34,8 @@ export default defineConfig({
       SITE_URL: `http://localhost:${PORT}`,
       APP_SECRET: "e2e-secret-0123456789abcdef0123456789abcdef",
       NODE_ENV: "production",
+      // os testes fazem dezenas de logins seguidos do mesmo endereço
+      LOGIN_IP_LIMIT: "500",
     },
   },
 });

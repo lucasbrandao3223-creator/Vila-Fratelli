@@ -131,7 +131,7 @@ export async function importRealMenu() {
       cardBrandsNote: s.payments.cardBrandsNote || "Crédito e débito",
     },
     seo: { ...s.seo, title: s.seo.title || `Vila Fratelli Pizzaria | ${st.address.city}-${st.address.state}` },
-    meta: { demoData: false },
+    meta: { ...s.meta, demoData: false },
   });
   return summary;
 }
