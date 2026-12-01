@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { and, desc, eq, gte, ilike, inArray, lt, or, sql, type SQL } from "drizzle-orm";
 import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
@@ -73,44 +74,83 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
       </form>
 
       {rows.length ? (
-        <Table>
-          <thead className="border-b border-ink-200/70 bg-cream-50">
-            <tr>
-              <th className={th}>Pedido</th>
-              <th className={th}>Cliente</th>
-              <th className={th}>Entrega</th>
-              <th className={th}>Pagamento</th>
-              <th className={th}>Status</th>
-              <th className={`${th} text-right`}>Total</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-ink-200/60">
+        <>
+          {/* Celular: cada pedido é um cartão inteiro clicável */}
+          <ul className="space-y-3 md:hidden">
             {rows.map((o) => (
-              <tr key={o.id} className="hover:bg-cream-50">
-                <td className={td}>
-                  <Link href={`/admin/pedidos/${o.id}`} className="font-display text-base font-semibold text-ink-900 hover:text-rosso-600">
-                    #{o.number}
-                  </Link>
-                  <p className="text-xs text-ink-500">{formatDateTime(o.createdAt, s.timezone)}</p>
-                  {o.scheduledFor && <p className="text-xs font-semibold text-rosso-600">Agendado: {formatSlotLabel(o.scheduledFor, s.timezone)}</p>}
-                </td>
-                <td className={td}>
-                  <p className="font-medium text-ink-800">{o.customerName}</p>
-                  <p className="text-xs text-ink-500">{formatPhone(o.customerPhone)}</p>
-                </td>
-                <td className={td}>{o.fulfillment === "delivery" ? <span>{o.neighborhoodName}</span> : <span className="text-ink-600">Retirada</span>}</td>
-                <td className={td}>
-                  <p>{PAYMENT_LABELS[o.paymentMethod]}</p>
-                  <PaymentBadge status={o.paymentStatus} label={PAYMENT_STATUS_LABELS[o.paymentStatus]} />
-                </td>
-                <td className={td}>
-                  <OrderStatusBadge status={o.status} label={STATUS_LABELS[o.status]} />
-                </td>
-                <td className={`${td} text-right font-semibold tabular-nums`}>{formatMoney(o.totalCents)}</td>
-              </tr>
+              <li key={o.id}>
+                <Link href={`/admin/pedidos/${o.id}`} className="block rounded-3xl border border-ink-200/70 bg-paper p-4 shadow-soft active:bg-cream-50">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-display text-lg font-semibold text-ink-900">#{o.number}</p>
+                      <p className="text-xs text-ink-500">{formatDateTime(o.createdAt, s.timezone)}</p>
+                    </div>
+                    <OrderStatusBadge status={o.status} label={STATUS_LABELS[o.status]} />
+                  </div>
+                  {o.scheduledFor && <p className="mt-1 text-xs font-semibold text-rosso-600">Agendado: {formatSlotLabel(o.scheduledFor, s.timezone)}</p>}
+                  <p className="mt-3 font-medium text-ink-800">{o.customerName}</p>
+                  <p className="text-sm text-ink-600">
+                    {o.fulfillment === "delivery" ? `Entrega · ${o.neighborhoodName}` : "Retirada"} · {PAYMENT_LABELS[o.paymentMethod]}
+                  </p>
+                  <div className="mt-3 flex items-center justify-between">
+                    <span className="text-lg font-semibold text-ink-900 tabular-nums">{formatMoney(o.totalCents)}</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rosso-500 px-4 py-2 text-sm font-semibold text-white">
+                      Abrir pedido <ChevronRight className="size-4" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
             ))}
-          </tbody>
-        </Table>
+          </ul>
+          {/* Computador: tabela; a linha inteira abre o pedido */}
+          <Table className="hidden md:block">
+            <thead className="border-b border-ink-200/70 bg-cream-50">
+              <tr>
+                <th className={th}>Pedido</th>
+                <th className={th}>Cliente</th>
+                <th className={th}>Entrega</th>
+                <th className={th}>Pagamento</th>
+                <th className={th}>Status</th>
+                <th className={`${th} text-right`}>Total</th>
+                <th className={th}>
+                  <span className="sr-only">Abrir</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-200/60">
+              {rows.map((o) => (
+                <tr key={o.id} className="relative cursor-pointer hover:bg-cream-50">
+                  <td className={td}>
+                    {/* o ::after deste link cobre a linha toda */}
+                    <Link href={`/admin/pedidos/${o.id}`} className="font-display text-base font-semibold text-ink-900 after:absolute after:inset-0 after:content-[''] hover:text-rosso-600">
+                      #{o.number}
+                    </Link>
+                    <p className="text-xs text-ink-500">{formatDateTime(o.createdAt, s.timezone)}</p>
+                    {o.scheduledFor && <p className="text-xs font-semibold text-rosso-600">Agendado: {formatSlotLabel(o.scheduledFor, s.timezone)}</p>}
+                  </td>
+                  <td className={td}>
+                    <p className="font-medium text-ink-800">{o.customerName}</p>
+                    <p className="text-xs text-ink-500">{formatPhone(o.customerPhone)}</p>
+                  </td>
+                  <td className={td}>{o.fulfillment === "delivery" ? <span>{o.neighborhoodName}</span> : <span className="text-ink-600">Retirada</span>}</td>
+                  <td className={td}>
+                    <p>{PAYMENT_LABELS[o.paymentMethod]}</p>
+                    <PaymentBadge status={o.paymentStatus} label={PAYMENT_STATUS_LABELS[o.paymentStatus]} />
+                  </td>
+                  <td className={td}>
+                    <OrderStatusBadge status={o.status} label={STATUS_LABELS[o.status]} />
+                  </td>
+                  <td className={`${td} text-right font-semibold tabular-nums`}>{formatMoney(o.totalCents)}</td>
+                  <td className={`${td} text-right`}>
+                    <span aria-hidden className="inline-flex items-center gap-1 rounded-full bg-rosso-500 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white">
+                      Abrir <ChevronRight className="size-3.5" />
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </>
       ) : (
         <Empty>Nenhum pedido encontrado com esses filtros.</Empty>
       )}
