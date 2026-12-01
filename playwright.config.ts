@@ -19,8 +19,10 @@ export default defineConfig({
   reporter: [["list"]],
   use: { baseURL: `http://localhost:${PORT}`, locale: "pt-BR", timezoneId: "America/Sao_Paulo", trace: "off" },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /\.mobile\.spec\.ts/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: [/\.mobile\.spec\.ts/, /zzz-real-menu\.spec\.ts/] },
     { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /\.mobile\.spec\.ts/ },
+    // troca o cardápio de exemplo pelo real: roda depois de todos os outros
+    { name: "import", use: { ...devices["Desktop Chrome"] }, testMatch: /zzz-real-menu\.spec\.ts/, dependencies: ["desktop", "mobile"] },
   ],
   webServer: {
     command: `npm run build && npx next start -p ${PORT}`,

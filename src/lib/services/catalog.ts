@@ -36,6 +36,8 @@ export type MenuProduct = {
   soldCount: number;
   popularity: number;
   price: { original: number; price: number; hasSizes: boolean } | null;
+  /** Tem escolha obrigatória (ex.: meia/inteira, tipo de pão): abre a tela do produto em vez de ir direto ao carrinho. */
+  needsChoice: boolean;
   promoName: string | null;
   comboIncludes: string[];
 };
@@ -143,6 +145,9 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
     const basePrices = cp.type === "pizza" ? Object.values(cp.prices) : [cp.basePriceCents ?? 0];
     const promo = basePrices.map((b) => bestPromotionPrice(b, cp, promotions, now, pricing.tz).promotion).find(Boolean) ?? null;
     const soldCount = sold.get(p.id) ?? 0;
+    const required = cp.groupIds.map((g) => groups[g]).filter((g) => g && g.minSelect > 0 && g.options.length > 0);
+    // variação obrigatória com acréscimo (ex.: porção inteira): o preço mostrado é "a partir de"
+    if (required.some((g) => g!.options.some((o) => o.priceCents > 0))) price.hasSizes = true;
     products.push({
       id: p.id,
       slug: p.slug,
@@ -163,6 +168,7 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
       soldCount,
       popularity: soldCount + 3 * (favs.get(p.id) ?? 0) + (p.featured ? 5 : 0),
       price,
+      needsChoice: required.length > 0,
       promoName: promo?.name ?? null,
       comboIncludes: p.comboConfig?.includes ?? [],
     });

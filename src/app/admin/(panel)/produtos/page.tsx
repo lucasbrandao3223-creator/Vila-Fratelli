@@ -4,7 +4,12 @@ import { asc } from "drizzle-orm";
 import { Plus } from "lucide-react";
 import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
-import { toggleProductAction } from "../../actions/catalog";
+import { importRealMenuAction, toggleProductAction } from "../../actions/catalog";
+import { menuImportSummary, realMenuImported } from "@/lib/services/menu-import";
+import { getSettings } from "@/lib/services/settings";
+import { can } from "@/lib/auth/permissions";
+import { Panel } from "@/components/admin/ui";
+import { Checkbox } from "@/components/ui/field";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminHeader, Table, th, td, Empty } from "@/components/admin/ui";
 import { LinkButton } from "@/components/ui/button";
@@ -15,8 +20,11 @@ import { formatMoney, normalizeText } from "@/lib/utils";
 export const metadata = { title: "Produtos" };
 
 export default async function ProductsAdmin({ searchParams }: { searchParams: Promise<{ q?: string; categoria?: string; status?: string }> }) {
-  await requireStaff("catalog");
+  const user = await requireStaff("catalog");
   const sp = await searchParams;
+  const [s, imported] = await Promise.all([getSettings(), realMenuImported()]);
+  const offerImport = can(user.role, "settings") && !imported;
+  const sum = menuImportSummary();
   const [products, categories, sizes, prices] = await Promise.all([
     db.select().from(schema.products).orderBy(asc(schema.products.sortOrder), asc(schema.products.name)),
     db.select().from(schema.categories).orderBy(asc(schema.categories.sortOrder)),
@@ -31,6 +39,18 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
   return (
     <div>
       <AdminHeader title="Produtos" description="Cadastre sabores, bebidas e combos. Produtos inativos não aparecem no site." actions={<LinkButton href="/admin/produtos/novo" icon={<Plus className="size-4" />}>Novo produto</LinkButton>} />
+      {offerImport && (
+        <Panel
+          title="Importar o cardápio real da Vila Fratelli"
+          description={`${sum.products} produtos em ${sum.categories} categorias (${sum.withPhoto} com foto), copiados do cardápio digital da pizzaria na CityFoods: pizzas nos 4 tamanhos, bordas, adicionais, pratos, porções, lanches, bebidas e preços. Também preenche endereço, CNPJ, telefones e horários (18h às 23h59, todos os dias).`}
+          className="mb-6 border-rosso-500/30 bg-rosso-50/40"
+        >
+          <ActionForm action={importRealMenuAction} submitLabel="Importar cardápio real">
+            {s.meta.demoData ? null : <p className="text-sm font-semibold text-rosso-700">Atenção: o cardápio atual não está marcado como exemplo.</p>}
+            <Checkbox name="confirm" label="Entendo que o cardápio atual (produtos, categorias, tamanhos, bordas e adicionais) será substituído pelo cardápio real." description="Pedidos já feitos não mudam. O cupom e a promoção de exemplo são desativados e os bairros de exemplo, removidos." />
+          </ActionForm>
+        </Panel>
+      )}
       <form className="mb-5 grid gap-3 rounded-3xl border border-ink-200/70 bg-paper p-4 sm:grid-cols-[2fr_1fr_1fr_auto]" role="search">
         <Input name="q" defaultValue={sp.q} placeholder="Buscar por nome" aria-label="Buscar produtos" />
         <Select name="categoria" defaultValue={sp.categoria ?? ""} aria-label="Categoria">

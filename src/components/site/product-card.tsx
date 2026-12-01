@@ -51,7 +51,7 @@ export function ProductCard({ p, priority, className, showCategory }: { p: MenuP
             </div>
           )}
           <div className="relative z-10">
-            <QuickAdd product={{ id: p.id, slug: p.slug, name: p.name, type: p.type, imageUrl: p.imageUrl, priceCents: p.price?.price ?? 0 }} />
+            <QuickAdd product={{ id: p.id, slug: p.slug, name: p.name, type: p.type, imageUrl: p.imageUrl, priceCents: p.price?.price ?? 0, needsChoice: p.needsChoice }} />
           </div>
         </div>
       </div>

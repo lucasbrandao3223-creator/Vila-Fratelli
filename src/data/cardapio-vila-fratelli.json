@@ -1,0 +1,5224 @@
+{
+ "source": "Cardápio digital da Vila Fratelli na CityFoods (vilafratellipizzaria.cityfoods.com.br)",
+ "capturedAt": "2026-12-01",
+ "store": {
+  "companyName": "Vila Fratelli Pizzaria LTDA",
+  "cnpj": "10.673.829/0001-09",
+  "whatsapp": "19992132183",
+  "phone": "1920423554",
+  "address": {
+   "street": "Avenida Santana",
+   "number": "1071",
+   "complement": "",
+   "neighborhood": "Jardim Amanda I",
+   "city": "Hortolândia",
+   "state": "SP",
+   "cep": "13184-210",
+   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-22.893640,-47.230417"
+  },
+  "hours": [
+   {
+    "dayOfWeek": 0,
+    "opensAt": "18:00",
+    "closesAt": "23:59"
+   },
+   {
+    "dayOfWeek": 1,
+    "opensAt": "18:00",
+    "closesAt": "23:59"
+   },
+   {
+    "dayOfWeek": 2,
+    "opensAt": "18:00",
+    "closesAt": "23:59"
+   },
+   {
+    "dayOfWeek": 3,
+    "opensAt": "18:00",
+    "closesAt": "23:59"
+   },
+   {
+    "dayOfWeek": 4,
+    "opensAt": "18:00",
+    "closesAt": "23:59"
+   },
+   {
+    "dayOfWeek": 5,
+    "opensAt": "18:00",
+    "closesAt": "23:59"
+   },
+   {
+    "dayOfWeek": 6,
+    "opensAt": "18:00",
+    "closesAt": "23:59"
+   }
+  ],
+  "payments": [
+   "Cartão de Crédito",
+   "Cartão de Débito",
+   "Pix",
+   "Dinheiro",
+   "Pix Online"
+  ]
+ },
+ "sizes": [
+  {
+   "key": "broto",
+   "name": "Broto",
+   "slices": null,
+   "maxFlavors": 1,
+   "sortOrder": 1
+  },
+  {
+   "key": "media",
+   "name": "Média",
+   "slices": 6,
+   "maxFlavors": 2,
+   "sortOrder": 2
+  },
+  {
+   "key": "grande",
+   "name": "Grande",
+   "slices": 8,
+   "maxFlavors": 2,
+   "sortOrder": 3
+  },
+  {
+   "key": "familia",
+   "name": "Família",
+   "slices": 12,
+   "maxFlavors": 2,
+   "sortOrder": 4
+  }
+ ],
+ "groups": [
+  {
+   "key": "bordas",
+   "name": "Borda recheada",
+   "kind": "crust",
+   "minSelect": 0,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Calabresa",
+     "priceCents": 2250
+    },
+    {
+     "name": "Catupiry Original",
+     "priceCents": 2300
+    },
+    {
+     "name": "Cheddar",
+     "priceCents": 2100
+    },
+    {
+     "name": "Cream Cheese",
+     "priceCents": 2300
+    },
+    {
+     "name": "Frango",
+     "priceCents": 2300
+    },
+    {
+     "name": "Muçarela",
+     "priceCents": 2200
+    },
+    {
+     "name": "Nutella",
+     "priceCents": 3690
+    }
+   ]
+  },
+  {
+   "key": "bordas-doces",
+   "name": "Borda recheada",
+   "kind": "crust",
+   "minSelect": 0,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Calabresa",
+     "priceCents": 1750
+    },
+    {
+     "name": "Catupiry Original",
+     "priceCents": 1800
+    },
+    {
+     "name": "Cheddar",
+     "priceCents": 1600
+    },
+    {
+     "name": "Cream Cheese",
+     "priceCents": 1800
+    },
+    {
+     "name": "Frango",
+     "priceCents": 1800
+    },
+    {
+     "name": "Muçarela",
+     "priceCents": 1700
+    },
+    {
+     "name": "Nutella",
+     "priceCents": 3190
+    }
+   ]
+  },
+  {
+   "key": "adicionais-pratos",
+   "name": "Adicionais",
+   "kind": "extra",
+   "minSelect": 0,
+   "maxSelect": 8,
+   "options": [
+    {
+     "name": "Filet Frango",
+     "priceCents": 1590
+    },
+    {
+     "name": "Filet Mignon",
+     "priceCents": 2990
+    },
+    {
+     "name": "Mussarela",
+     "priceCents": 840
+    },
+    {
+     "name": "Ovo",
+     "priceCents": 740
+    },
+    {
+     "name": "Picanha 1 Fatia",
+     "priceCents": 2990
+    },
+    {
+     "name": "Vinagrete",
+     "priceCents": 990
+    },
+    {
+     "name": "Contra Filet",
+     "priceCents": 1900
+    },
+    {
+     "name": "Cebola",
+     "priceCents": 840
+    }
+   ]
+  },
+  {
+   "key": "adicionais-kids",
+   "name": "Adicionais",
+   "kind": "extra",
+   "minSelect": 0,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Ovo",
+     "priceCents": 740
+    }
+   ]
+  },
+  {
+   "key": "feijao",
+   "name": "Com feijão?",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com Feijão",
+     "priceCents": 0
+    },
+    {
+     "name": "Sem Feijão",
+     "priceCents": 0
+    }
+   ]
+  },
+  {
+   "key": "acompanhamento-kids",
+   "name": "Acompanhamento",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Batata Sorriso",
+     "priceCents": 0
+    },
+    {
+     "name": "Fritas",
+     "priceCents": 0
+    }
+   ]
+  },
+  {
+   "key": "saches",
+   "name": "Sachês",
+   "kind": "extra",
+   "minSelect": 0,
+   "maxSelect": 5,
+   "options": [
+    {
+     "name": "Ketchup",
+     "priceCents": 300
+    },
+    {
+     "name": "Maionese temperada de Azeitona",
+     "priceCents": 300
+    },
+    {
+     "name": "Maionese temperada de Salsinha",
+     "priceCents": 300
+    }
+   ]
+  },
+  {
+   "key": "pao",
+   "name": "Pão",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Pão de hambúrguer",
+     "priceCents": 0
+    },
+    {
+     "name": "Baguete",
+     "priceCents": 0
+    }
+   ]
+  },
+  {
+   "key": "fritas-lanche",
+   "name": "Acompanhamento",
+   "kind": "extra",
+   "minSelect": 0,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Porção de fritas",
+     "priceCents": 1700
+    }
+   ]
+  },
+  {
+   "key": "adicionais-caldos",
+   "name": "Adicionais",
+   "kind": "extra",
+   "minSelect": 0,
+   "maxSelect": 3,
+   "options": [
+    {
+     "name": "Torrada",
+     "priceCents": 600
+    },
+    {
+     "name": "Parmesão",
+     "priceCents": 890
+    },
+    {
+     "name": "Torresmo",
+     "priceCents": 800
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-arroz",
+   "name": "Tamanho — Arroz",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 680
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-batata-sorriso",
+   "name": "Tamanho — Batata Sorriso",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1195
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-calabresa",
+   "name": "Tamanho — Calabresa",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1675
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-feijao",
+   "name": "Tamanho — Feijão",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 680
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-costelinha-com-mandioca",
+   "name": "Tamanho — Costelinha Com Mandioca",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 2155
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-contra-filet",
+   "name": "Tamanho — Contra Filet",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 2475
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-frango-gratinado",
+   "name": "Tamanho — Frango Gratinado",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1995
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-fritas-com-cheddar-e-bacon",
+   "name": "Tamanho — Fritas Com Cheddar E Bacon",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1755
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-fritas-gratinada",
+   "name": "Tamanho — Fritas Gratinada",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1555
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-filet-mignon-acebolado",
+   "name": "Tamanho — Filet Mignon Acebolado",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 2475
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-filet-mignon-catupiry",
+   "name": "Tamanho — Filet Mignon Catupiry",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 3195
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-gorgonzola",
+   "name": "Tamanho — Gorgonzola",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1395
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-fritas-com-catupiry",
+   "name": "Tamanho — Fritas Com Catupiry",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1670
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-isca-de-frango",
+   "name": "Tamanho — Isca De Frango",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1836
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-fritas",
+   "name": "Tamanho — Fritas",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1195
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-frango-a-passarinho",
+   "name": "Tamanho — Frango À Passarinho",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1995
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-isca-de-tilapia",
+   "name": "Tamanho — Isca De Tilápia",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 2155
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-mandioca",
+   "name": "Tamanho — Mandioca",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1315
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-picanha",
+   "name": "Tamanho — Picanha",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 3195
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-salame",
+   "name": "Tamanho — Salame",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1595
+    }
+   ]
+  },
+  {
+   "key": "var-porcoes-polenta",
+   "name": "Tamanho — Polenta",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Meia porção",
+     "priceCents": 0
+    },
+    {
+     "name": "Porção inteira",
+     "priceCents": 1335
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-abacaxi",
+   "name": "Opção — Abacaxi",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1500
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-acai",
+   "name": "Opção — Açaí",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1290
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1690
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-acerola",
+   "name": "Opção — Acerola",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1300
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-amora",
+   "name": "Opção — Amora",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1300
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-caju",
+   "name": "Opção — Caju",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1300
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-coco",
+   "name": "Opção — Coco",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1300
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-frutas-vermelhas",
+   "name": "Opção — Frutas Vermelhas",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 50
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 150
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1340
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1360
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1740
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-laracreme-laranja-sorvete",
+   "name": "Opção — Laracreme (Laranja/Sorvete",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "1 litro",
+     "priceCents": 1290
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-laranja",
+   "name": "Opção — Laranja",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-limao",
+   "name": "Opção — Limão",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1200
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-limonada-suica",
+   "name": "Opção — Limonada Suíça",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1400
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-mamao",
+   "name": "Opção — Mamão",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-manga",
+   "name": "Opção — Manga",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1300
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-maracuja",
+   "name": "Opção — Maracujá",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1300
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-morango",
+   "name": "Opção — Morango",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1300
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-uva",
+   "name": "Opção — Uva",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com leite e leite condensado · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1100
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1300
+    },
+    {
+     "name": "Com leite e leite condensado · 1 litro",
+     "priceCents": 1500
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-vitamina-mista",
+   "name": "Opção — Vitamina Mista",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "1 litro",
+     "priceCents": 1340
+    }
+   ]
+  },
+  {
+   "key": "var-sucos-detox",
+   "name": "Opção — Detox",
+   "kind": "other",
+   "minSelect": 1,
+   "maxSelect": 1,
+   "options": [
+    {
+     "name": "Com água · 500 ml",
+     "priceCents": 0
+    },
+    {
+     "name": "Com laranja · 500 ml",
+     "priceCents": 100
+    },
+    {
+     "name": "Com laranja · 1 litro",
+     "priceCents": 1360
+    },
+    {
+     "name": "Com água · 1 litro",
+     "priceCents": 1440
+    }
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "slug": "pizzas",
+   "name": "Pizzas",
+   "kind": "pizza",
+   "description": "Broto (1 sabor), Média (6 pedaços), Grande (8 pedaços) e Família (12 pedaços). Até 2 sabores nas pizzas Média, Grande e Família.",
+   "products": [
+    {
+     "slug": "atum",
+     "name": "Atum",
+     "description": "Molho de tomate, Muçarela, Atum, Orégano, Cebola, Azeitona",
+     "ingredients": [
+      "Molho de tomate",
+      "Muçarela",
+      "Atum",
+      "Orégano",
+      "Cebola",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/atum.webp"
+    },
+    {
+     "slug": "abobrinha",
+     "name": "Abobrinha",
+     "description": "Molho de tomate, Fatias de abobrinha refogadas no alho e azeite, Muçarela, Parmesão",
+     "ingredients": [
+      "Molho de tomate",
+      "Fatias de abobrinha refogadas no alho e azeite",
+      "Muçarela",
+      "Parmesão"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10450,
+      "grande": 10150,
+      "media": 9950,
+      "broto": 9650
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "agua-na-boca",
+     "name": "Água na Boca",
+     "description": "Molho de tomate, Muçarela, Lombo defumado, Ovos picados, Calabresa moída, Bacon, Cebola, Champignon, Palmito, Orégano, Azeitona.",
+     "ingredients": [
+      "Molho de tomate",
+      "Muçarela",
+      "Lombo defumado",
+      "Ovos picados",
+      "Calabresa moída",
+      "Bacon",
+      "Cebola",
+      "Champignon",
+      "Palmito",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10350,
+      "grande": 10050,
+      "media": 9850,
+      "broto": 9050
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "aliche",
+     "name": "Aliche",
+     "description": "Molho de tomate, Muçarela, Aliche, Tomate, Parmesão, Orégano, Azeitona",
+     "ingredients": [
+      "Molho de tomate",
+      "Muçarela",
+      "Aliche",
+      "Tomate",
+      "Parmesão",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/aliche.webp"
+    },
+    {
+     "slug": "americana",
+     "name": "Americana",
+     "description": "Molho de tomate, Muçarela, Presunto picado, Tomate em rodelas, Orégano, Azeitona",
+     "ingredients": [
+      "Molho de tomate",
+      "Muçarela",
+      "Presunto picado",
+      "Tomate em rodelas",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9950,
+      "grande": 9750,
+      "media": 9450,
+      "broto": 8650
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "atum-especial",
+     "name": "Atum Especial",
+     "description": "Molho De Tomate, Muçarela, Atum, Orégano, Catupiry Original, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Atum",
+      "Orégano",
+      "Catupiry Original",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/atum-especial.webp"
+    },
+    {
+     "slug": "bacon",
+     "name": "Bacon",
+     "description": "Molho De Tomate, Muçarela, Fatias De Bacon, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Fatias De Bacon",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10250,
+      "grande": 9950,
+      "media": 9750,
+      "broto": 8950
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "berinjela-com-carne-moida",
+     "name": "Berinjela com Carne Moída",
+     "description": "Molho De Tomate, Muçarela, Carne Moída, Berinjela Puxada No Azeite, Parmesão, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Carne Moída",
+      "Berinjela Puxada No Azeite",
+      "Parmesão",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9950,
+      "grande": 9750,
+      "media": 9450,
+      "broto": 8650
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "brocolis",
+     "name": "Brócolis",
+     "description": "Molho De Tomate, Muçarela, Brócolis, Alho, Bacon, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Brócolis",
+      "Alho",
+      "Bacon",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8650
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/brocolis.webp"
+    },
+    {
+     "slug": "brocolis-especial",
+     "name": "Brócolis Especial",
+     "description": "Molho De Tomate, Muçarela, Brócolis, Alho, Tomate Seco, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Brócolis",
+      "Alho",
+      "Tomate Seco",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/brocolis-especial.webp"
+    },
+    {
+     "slug": "calabresa",
+     "name": "Calabresa",
+     "description": "Molho De Tomate, Muçarela, Calabresa, Orégano, Cebola, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Calabresa",
+      "Orégano",
+      "Cebola",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/calabresa.webp"
+    },
+    {
+     "slug": "camarao",
+     "name": "Camarão",
+     "description": "Camarão Limpo, Cebola e Tomate Picados, Catupiry, Pimenta-do-reino, Azeitona Preta, Azeite",
+     "ingredients": [
+      "Camarão Limpo",
+      "Cebola",
+      "Tomate Picados",
+      "Catupiry",
+      "Pimenta-do-reino",
+      "Azeitona Preta",
+      "Azeite"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 11500,
+      "grande": 11200,
+      "media": 11000,
+      "broto": 10200
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "calabresa-especial",
+     "name": "Calabresa Especial",
+     "description": "Molho De Tomate, Muçarela, Calabresa, Orégano, Catupiry Original, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Calabresa",
+      "Orégano",
+      "Catupiry Original",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/calabresa-especial.webp"
+    },
+    {
+     "slug": "carne-seca",
+     "name": "Carne Seca",
+     "description": "Molho De Tomate, Muçarela, Carne Seca, Cebola, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Carne Seca",
+      "Cebola",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 9050
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/carne-seca.webp"
+    },
+    {
+     "slug": "cavelagna",
+     "name": "Cavelagna",
+     "description": "Molho De Tomate, Muçarela, Lombinho, Roast Beef Caseiro, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Lombinho",
+      "Roast Beef Caseiro",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10450,
+      "grande": 10150,
+      "media": 9950,
+      "broto": 9150
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/cavelagna.webp"
+    },
+    {
+     "slug": "5-queijos",
+     "name": "5 Queijos",
+     "description": "Molho De Tomate, Muçarela, Catupiry, Provolone, Gorgonzola, Parmesão, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Catupiry",
+      "Provolone",
+      "Gorgonzola",
+      "Parmesão",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10650,
+      "grande": 10350,
+      "media": 10150,
+      "broto": 9350
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/5-queijos.webp"
+    },
+    {
+     "slug": "costela-cremosa",
+     "name": "Costela Cremosa",
+     "description": "Molho de tomate, Muçarela, Costela desfiada ao creme branco, cream cheese, oregano e Azeitona",
+     "ingredients": [
+      "Molho de tomate",
+      "Muçarela",
+      "Costela desfiada ao creme branco",
+      "Cream cheese",
+      "Oregano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10150,
+      "grande": 9850,
+      "media": 9650,
+      "broto": 9150
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "costela-especial",
+     "name": "Costela Especial",
+     "description": "Molho de tomate, Costela desfiada com cebola roxa e tomates picados, Cream cheese, Rucúla, Orégano e Azeitona",
+     "ingredients": [
+      "Molho de tomate",
+      "Costela desfiada com cebola roxa e tomates picados",
+      "Cream cheese",
+      "Rucúla",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10550,
+      "grande": 10250,
+      "media": 10050,
+      "broto": 9550
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "costela-premium",
+     "name": "Costela Premium",
+     "description": "Molho De Tomate, Muçarela, Costela Desfiada, Cebola Roxa, Catupiry, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Costela Desfiada",
+      "Cebola Roxa",
+      "Catupiry",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10650,
+      "grande": 10350,
+      "media": 10150,
+      "broto": 9350
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "escarola",
+     "name": "Escarola",
+     "description": "Molho De Tomate, Muçarela, Escarola Puxada Na Manteiga Com Bacon E Alho, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Escarola Puxada Na Manteiga Com Bacon E Alho",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/escarola.webp"
+    },
+    {
+     "slug": "filet-mignon",
+     "name": "Filet Mignon",
+     "description": "Molho De Tomate, Muçarela, Filé Mignon, Creme De Champignon, Bacon, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Filé Mignon",
+      "Creme De Champignon",
+      "Bacon",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10650,
+      "grande": 10350,
+      "media": 10150,
+      "broto": 9350
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/filet-mignon.webp"
+    },
+    {
+     "slug": "frango",
+     "name": "Frango",
+     "description": "Molho De Tomate, Muçarela, Frango, Milho, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Frango",
+      "Milho",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10150,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/frango.webp"
+    },
+    {
+     "slug": "frango-com-catupiry",
+     "name": "Frango com Catupiry",
+     "description": "Molho De Tomate, Muçarela, Frango, Catupiry, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Frango",
+      "Catupiry",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/frango-com-catupiry.webp"
+    },
+    {
+     "slug": "frango-com-cream-cheese",
+     "name": "Frango com Cream Cheese",
+     "description": "Molho De Tomate, Muçarela, Frango Desfiado, Cream Cheese, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Frango Desfiado",
+      "Cream Cheese",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "frango-com-creme-de-milho",
+     "name": "Frango com Creme de Milho",
+     "description": "Molho De Tomate, Muçarela, Frango, Creme de Milho, Batata Palha, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Frango",
+      "Creme de Milho",
+      "Batata Palha",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9950,
+      "grande": 9650,
+      "media": 9450,
+      "broto": 8950
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/frango-com-creme-de-milho.webp"
+    },
+    {
+     "slug": "frango-especial",
+     "name": "Frango Especial",
+     "description": "Molho de tomate, Muçarela, Frango desfiado, Milho, Bacon, Catupiry original, Orégano e Azeitona",
+     "ingredients": [
+      "Molho de tomate",
+      "Muçarela",
+      "Frango desfiado",
+      "Milho",
+      "Bacon",
+      "Catupiry original",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9950,
+      "grande": 9650,
+      "media": 9450,
+      "broto": 8950
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "fratelli",
+     "name": "Fratelli",
+     "description": "M. Tomate, Muçarela, Calabresa Moída, Champignon, Bacon, Cebola, Catupiry, Tomate Picado, Orégano, Azeitona",
+     "ingredients": [
+      "M. Tomate",
+      "Muçarela",
+      "Calabresa Moída",
+      "Champignon",
+      "Bacon",
+      "Cebola",
+      "Catupiry",
+      "Tomate Picado",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10650,
+      "grande": 10350,
+      "media": 10150,
+      "broto": 9350
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/fratelli.webp"
+    },
+    {
+     "slug": "lombo",
+     "name": "Lombo",
+     "description": "Molho De Tomate, Muçarela, Lombo, Catupiry, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Lombo",
+      "Catupiry",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8850
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/lombo.webp"
+    },
+    {
+     "slug": "lombo-especial",
+     "name": "Lombo Especial",
+     "description": "Molho De Tomate, Muçarela, Lombo, Catupiry, Orégano, Azeitona, Bacon",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Lombo",
+      "Catupiry",
+      "Orégano",
+      "Azeitona",
+      "Bacon"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/lombo-especial.webp"
+    },
+    {
+     "slug": "marguerita",
+     "name": "Marguerita",
+     "description": "Molho De Tomate, Muçarela, Manjericão, Parmesão, Tomate Em Rodelas, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Manjericão",
+      "Parmesão",
+      "Tomate Em Rodelas",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/marguerita.webp"
+    },
+    {
+     "slug": "milho-com-catupiry",
+     "name": "Milho com Catupiry",
+     "description": "Molho De Tomate, Muçarela, Milho, Catupiry, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Milho",
+      "Catupiry",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9950,
+      "grande": 9650,
+      "media": 9450,
+      "broto": 8650
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "mucarela",
+     "name": "Muçarela",
+     "description": "Molho De Tomate, Muçarela, Orégano, Tomate em Rodelas, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Orégano",
+      "Tomate em Rodelas",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9650,
+      "grande": 9350,
+      "media": 9150,
+      "broto": 8350
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/mucarela.webp"
+    },
+    {
+     "slug": "napolitana",
+     "name": "Napolitana",
+     "description": "Molho De Tomate, Muçarela, Tomate, Parmesão, Alho Crocante, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Tomate",
+      "Parmesão",
+      "Alho Crocante",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9950,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/napolitana.webp"
+    },
+    {
+     "slug": "palmito",
+     "name": "Palmito",
+     "description": "Molho De Tomate, Muçarela, Palmito Em Rodelas, Legítimo Catupiry, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Palmito Em Rodelas",
+      "Legítimo Catupiry",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10250,
+      "grande": 9950,
+      "media": 9750,
+      "broto": 8950
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/palmito.webp"
+    },
+    {
+     "slug": "peito-de-peru",
+     "name": "Peito de Peru",
+     "description": "Molho De Tomate, Muçarela, Peito De Peru Coberto Com O Legítimo Catupiry, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Peito De Peru Coberto Com O Legítimo Catupiry",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/peito-de-peru.webp"
+    },
+    {
+     "slug": "peito-de-peru-com-cream-cheese",
+     "name": "Peito de Peru com Cream Cheese",
+     "description": "Molho De Tomate, Muçarela, Peito De Peru, Cream Cheese, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Peito De Peru",
+      "Cream Cheese",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "peito-de-peru-especial",
+     "name": "Peito de Peru Especial",
+     "description": "Molho De Tomate, Muçarela, Peito De Peru Com Cream Cheese, Ovos Picados, Cebola, Palmito, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Peito De Peru Com Cream Cheese",
+      "Ovos Picados",
+      "Cebola",
+      "Palmito",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10250,
+      "grande": 9950,
+      "media": 9750,
+      "broto": 8950
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "pepperoni",
+     "name": "Pepperoni",
+     "description": "Molho De Tomate, Muçarela, Salame Pepperoni, Parmesão, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Salame Pepperoni",
+      "Parmesão",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9950,
+      "grande": 9650,
+      "media": 9450,
+      "broto": 8650
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/pepperoni.webp"
+    },
+    {
+     "slug": "pepperoni-com-cream-cheese",
+     "name": "Pepperoni com Cream Cheese",
+     "description": "Molho De Tomate, Muçarela, Salame Pepperoni, Cream Cheese, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Salame Pepperoni",
+      "Cream Cheese",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9950,
+      "grande": 9650,
+      "media": 9450,
+      "broto": 8650
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "picanha-com-provolone",
+     "name": "Picanha com Provolone",
+     "description": "Molho De Tomate, Muçarela, Picanha, Provolone, Champignon, Tomate Em Rodelas, Rúcula, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Picanha",
+      "Provolone",
+      "Champignon",
+      "Tomate Em Rodelas",
+      "Rúcula",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10850,
+      "grande": 10550,
+      "media": 10350,
+      "broto": 9550
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "portuguesa",
+     "name": "Portuguesa",
+     "description": "Molho De Tomate, Muçarela, Presunto Picado, Ovos Picados, Ervilha, Cebola, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Presunto Picado",
+      "Ovos Picados",
+      "Ervilha",
+      "Cebola",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/portuguesa.webp"
+    },
+    {
+     "slug": "portuguesa-especial",
+     "name": "Portuguesa Especial",
+     "description": "Molho De Tomate, Muçarela, Presunto Picado, Ovos Picados, Ervilha, Cebola, Palmito, Bacon, Catupiry, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Presunto Picado",
+      "Ovos Picados",
+      "Ervilha",
+      "Cebola",
+      "Palmito",
+      "Bacon",
+      "Catupiry",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10050,
+      "grande": 9750,
+      "media": 9550,
+      "broto": 8750
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/portuguesa-especial.webp"
+    },
+    {
+     "slug": "rucula",
+     "name": "Rúcula",
+     "description": "Molho De Tomate, Muçarela, Rúcula À Juliana, Tomate Seco, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Rúcula À Juliana",
+      "Tomate Seco",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/rucula.webp"
+    },
+    {
+     "slug": "rucula-especial",
+     "name": "Rúcula Especial",
+     "description": "Molho De Tomate, Muçarela, Rúcula À Juliana, Tomate Seco, Muçarela De Búfala, Peito De Peru, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Rúcula À Juliana",
+      "Tomate Seco",
+      "Muçarela De Búfala",
+      "Peito De Peru",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10250,
+      "grande": 9950,
+      "media": 9750,
+      "broto": 8950
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/rucula-especial.webp"
+    },
+    {
+     "slug": "siciliana",
+     "name": "Siciliana",
+     "description": "Molho De Tomate, Muçarela, Champignon, Bacon, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Champignon",
+      "Bacon",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/siciliana.webp"
+    },
+    {
+     "slug": "strogonoff-de-filet-mignon",
+     "name": "Strogonoff de Filet Mignon",
+     "description": "Molho De Tomate, Muçarela, Strogonoff De Filet Mignon, Catupiry, Coberto Com Batata Palha, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Strogonoff De Filet Mignon",
+      "Catupiry",
+      "Coberto Com Batata Palha",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10950,
+      "grande": 10650,
+      "media": 10450,
+      "broto": 9650
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "strogonoff-de-frango",
+     "name": "Strogonoff de Frango",
+     "description": "Molho De Tomate, Muçarela, Strogonoff De Frango, Coberto Com Catupiry, Batata Palha, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Strogonoff De Frango",
+      "Coberto Com Catupiry",
+      "Batata Palha",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10350,
+      "grande": 10050,
+      "media": 9850,
+      "broto": 9050
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "turbinada",
+     "name": "Turbinada",
+     "description": "Molho De Tomate, Muçarela, Calabresa Moída, Cebola, Pimentão Amarelo E Vermelho, Pimenta Dedo-De-Moça, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Calabresa Moída",
+      "Cebola",
+      "Pimentão Amarelo E Vermelho",
+      "Pimenta Dedo-De-Moça",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 10350,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/turbinada.webp"
+    },
+    {
+     "slug": "vegetariana",
+     "name": "Vegetariana",
+     "description": "Molho De Tomate, Muçarela, Brócolis, Palmito, Champignon, Orégano, Azeitona",
+     "ingredients": [
+      "Molho De Tomate",
+      "Muçarela",
+      "Brócolis",
+      "Palmito",
+      "Champignon",
+      "Orégano",
+      "Azeitona"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 8550
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/vegetariana.webp"
+    }
+   ]
+  },
+  {
+   "slug": "pizzas-doces",
+   "name": "Pizzas Doces",
+   "kind": "pizza",
+   "description": "Para fechar com chave de ouro.",
+   "products": [
+    {
+     "slug": "romeu-e-julieta",
+     "name": "Romeu E Julieta",
+     "description": "Muçarela, Goiabada",
+     "ingredients": [
+      "Muçarela",
+      "Goiabada"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas-doces"
+     ],
+     "prices": {
+      "familia": 9050,
+      "grande": 8750,
+      "media": 8550,
+      "broto": 7050
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/romeu-e-julieta.webp"
+    },
+    {
+     "slug": "brigadeiro",
+     "name": "Brigadeiro",
+     "description": "Muçarela, Chocolate, Granulado",
+     "ingredients": [
+      "Muçarela",
+      "Chocolate",
+      "Granulado"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas-doces"
+     ],
+     "prices": {
+      "familia": 9050,
+      "grande": 8750,
+      "media": 8550,
+      "broto": 7050
+     },
+     "allowHalf": true,
+     "image": "/images/cardapio/brigadeiro.webp"
+    },
+    {
+     "slug": "banana-com-canela",
+     "name": "Banana Com Canela",
+     "description": "Creme De Leite, Banana Em Rodelas, Canela, Rum",
+     "ingredients": [
+      "Creme De Leite",
+      "Banana Em Rodelas",
+      "Canela",
+      "Rum"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas-doces"
+     ],
+     "prices": {
+      "familia": 9150,
+      "grande": 8850,
+      "media": 8650,
+      "broto": 8350
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "banana-com-leite-condensado",
+     "name": "Banana Com Leite Condensado",
+     "description": "Creme De Leite, Banana Em Rodelas, Leite Condensado",
+     "ingredients": [
+      "Creme De Leite",
+      "Banana Em Rodelas",
+      "Leite Condensado"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas-doces"
+     ],
+     "prices": {
+      "familia": 9150,
+      "grande": 8850,
+      "media": 8650,
+      "broto": 8350
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "nutella",
+     "name": "Nutella",
+     "description": "Creme De Leite, Nutella, Confete",
+     "ingredients": [
+      "Creme De Leite",
+      "Nutella",
+      "Confete"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas-doces"
+     ],
+     "prices": {
+      "familia": 9750,
+      "grande": 9450,
+      "media": 9250,
+      "broto": 7750
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "suflair",
+     "name": "Suflair",
+     "description": "Creme De Leite, Chocolate Ao Leite, Suflair, Chocolate Granulado",
+     "ingredients": [
+      "Creme De Leite",
+      "Chocolate Ao Leite",
+      "Suflair",
+      "Chocolate Granulado"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas-doces"
+     ],
+     "prices": {
+      "familia": 9150,
+      "grande": 8850,
+      "media": 8650,
+      "broto": 7150
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "bombom",
+     "name": "Bombom",
+     "description": "Creme De Leite, Chocolate Ao Leite, Sonho De Valsa, Leite Condensado",
+     "ingredients": [
+      "Creme De Leite",
+      "Chocolate Ao Leite",
+      "Sonho De Valsa",
+      "Leite Condensado"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas-doces"
+     ],
+     "prices": {
+      "familia": 9350,
+      "grande": 9050,
+      "media": 8850,
+      "broto": 8550
+     },
+     "allowHalf": true
+    },
+    {
+     "slug": "banana-nevada",
+     "name": "Banana Nevada",
+     "description": "Muçarela, Rodelas de banana coberta com chocolate branco ao leite, Canela",
+     "ingredients": [
+      "Muçarela",
+      "Rodelas de banana coberta com chocolate branco ao leite",
+      "Canela"
+     ],
+     "type": "pizza",
+     "groups": [
+      "bordas-doces"
+     ],
+     "prices": {
+      "familia": 9850,
+      "grande": 9550,
+      "media": 9350,
+      "broto": 7350
+     },
+     "allowHalf": true
+    }
+   ]
+  },
+  {
+   "slug": "entradas",
+   "name": "Entradas",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "corneccione",
+     "name": "Corneccione",
+     "description": "Massa fina de Pizza, parmesão, azeite",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 3290
+    },
+    {
+     "slug": "torrada",
+     "name": "Torrada",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 600
+    },
+    {
+     "slug": "pao-na-faca",
+     "name": "Pão na Faca",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 350
+    }
+   ]
+  },
+  {
+   "slug": "porcoes",
+   "name": "Porções",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "arroz",
+     "name": "Arroz",
+     "description": "Porção individual",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-arroz",
+      "saches"
+     ],
+     "priceCents": 1520
+    },
+    {
+     "slug": "batata-sorriso",
+     "name": "Batata Sorriso",
+     "description": "Inteira - 12 unidades | Meia - 6 unidades",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-batata-sorriso",
+      "saches"
+     ],
+     "priceCents": 2295
+    },
+    {
+     "slug": "calabresa-porcoes",
+     "name": "Calabresa",
+     "description": "Calabresa Acebolada, Pão",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-calabresa",
+      "saches"
+     ],
+     "priceCents": 3015
+    },
+    {
+     "slug": "feijao",
+     "name": "Feijão",
+     "description": "Porção individual",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-feijao",
+      "saches"
+     ],
+     "priceCents": 1520
+    },
+    {
+     "slug": "costelinha-com-mandioca",
+     "name": "Costelinha Com Mandioca",
+     "description": "Costelinha Suína com Mandioca Frita",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-costelinha-com-mandioca",
+      "saches"
+     ],
+     "priceCents": 3735
+    },
+    {
+     "slug": "contra-filet",
+     "name": "Contra Filet",
+     "description": "Contra Filet Acebolado, Tomate, Pão",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-contra-filet",
+      "saches"
+     ],
+     "priceCents": 4215,
+     "image": "/images/cardapio/contra-filet.webp"
+    },
+    {
+     "slug": "frango-gratinado",
+     "name": "Frango Gratinado",
+     "description": "Filet de Frango, Catupiry, Parmesão ralado",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-frango-gratinado",
+      "saches"
+     ],
+     "priceCents": 3495
+    },
+    {
+     "slug": "fritas-com-cheddar-e-bacon",
+     "name": "Fritas Com Cheddar E Bacon",
+     "description": "Fritas com Cheddar e Bacon",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-fritas-com-cheddar-e-bacon",
+      "saches"
+     ],
+     "priceCents": 3135
+    },
+    {
+     "slug": "fritas-gratinada",
+     "name": "Fritas Gratinada",
+     "description": "Batatas Fritas com Parmesão Ralado",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-fritas-gratinada",
+      "saches"
+     ],
+     "priceCents": 2835
+    },
+    {
+     "slug": "filet-mignon-acebolado",
+     "name": "Filet Mignon Acebolado",
+     "description": "Filet Mignon Acebolado",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-filet-mignon-acebolado",
+      "saches"
+     ],
+     "priceCents": 4215
+    },
+    {
+     "slug": "filet-mignon-catupiry",
+     "name": "Filet Mignon Catupiry",
+     "description": "Gratinado com Parmesão e Catupiry legítimo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-filet-mignon-catupiry",
+      "saches"
+     ],
+     "priceCents": 5295
+    },
+    {
+     "slug": "gorgonzola",
+     "name": "Gorgonzola",
+     "description": "Porção de Gorgonzola",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-gorgonzola",
+      "saches"
+     ],
+     "priceCents": 2595
+    },
+    {
+     "slug": "fritas-com-catupiry",
+     "name": "Fritas Com Catupiry",
+     "description": "Fritas com Catupiry legítimo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-fritas-com-catupiry",
+      "saches"
+     ],
+     "priceCents": 3010
+    },
+    {
+     "slug": "isca-de-frango",
+     "name": "Isca De Frango",
+     "description": "Isca de Frango à Milanesa",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-isca-de-frango",
+      "saches"
+     ],
+     "priceCents": 3254,
+     "image": "/images/cardapio/isca-de-frango.webp"
+    },
+    {
+     "slug": "fritas",
+     "name": "Fritas",
+     "description": "Batata frita",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-fritas",
+      "saches"
+     ],
+     "priceCents": 2295
+    },
+    {
+     "slug": "frango-a-passarinho",
+     "name": "Frango À Passarinho",
+     "description": "Frango à Passarinho com Alho Frito",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-frango-a-passarinho",
+      "saches"
+     ],
+     "priceCents": 3495
+    },
+    {
+     "slug": "isca-de-tilapia",
+     "name": "Isca De Tilápia",
+     "description": "Isca de Tilápia à Milanesa",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-isca-de-tilapia",
+      "saches"
+     ],
+     "priceCents": 3735
+    },
+    {
+     "slug": "mandioca",
+     "name": "Mandioca",
+     "description": "Mandioca Palito Frita",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-mandioca",
+      "saches"
+     ],
+     "priceCents": 2475
+    },
+    {
+     "slug": "picanha",
+     "name": "Picanha",
+     "description": "Picanha Acebolada, Pão",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-picanha",
+      "saches"
+     ],
+     "priceCents": 5295
+    },
+    {
+     "slug": "salame",
+     "name": "Salame",
+     "description": "Salame Fatiado",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-salame",
+      "saches"
+     ],
+     "priceCents": 2895
+    },
+    {
+     "slug": "polenta",
+     "name": "Polenta",
+     "description": "Polenta Palito Gratinada com Parmesão – Frita",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-porcoes-polenta",
+      "saches"
+     ],
+     "priceCents": 2455
+    }
+   ]
+  },
+  {
+   "slug": "lanches",
+   "name": "Lanches",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "calabresa-lanches",
+     "name": "Calabresa",
+     "description": "Calabresa Fatiada, Presunto, Muçarela",
+     "ingredients": [
+      "Calabresa Fatiada",
+      "Presunto",
+      "Muçarela"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3340
+    },
+    {
+     "slug": "calabresa-bacon",
+     "name": "Calabresa Bacon",
+     "description": "Calabresa Fatiada, Presunto, Muçarela, Bacon, Alface, Tomate",
+     "ingredients": [
+      "Calabresa Fatiada",
+      "Presunto",
+      "Muçarela",
+      "Bacon",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3590
+    },
+    {
+     "slug": "calabresa-egg",
+     "name": "Calabresa Egg",
+     "description": "Calabresa Fatiada, Presunto, Muçarela, Ovo, Alface, Tomate",
+     "ingredients": [
+      "Calabresa Fatiada",
+      "Presunto",
+      "Muçarela",
+      "Ovo",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3440
+    },
+    {
+     "slug": "calabresa-especial-lanches",
+     "name": "Calabresa Especial",
+     "description": "Calabresa Fatiada, Presunto, Muçarela, Ovo, Bacon, Alface, Tomate",
+     "ingredients": [
+      "Calabresa Fatiada",
+      "Presunto",
+      "Muçarela",
+      "Ovo",
+      "Bacon",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3740
+    },
+    {
+     "slug": "calabresa-salada",
+     "name": "Calabresa Salada",
+     "description": "Calabresa Fatiada, Presunto, Muçarela, Alface, Tomate",
+     "ingredients": [
+      "Calabresa Fatiada",
+      "Presunto",
+      "Muçarela",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3390
+    },
+    {
+     "slug": "carne-seca-especial",
+     "name": "Carne Seca Especial",
+     "description": "Carne Seca Desfiada, Baguete, Azeite, Muçarela, Rúcula, Tomate, Cebola",
+     "ingredients": [
+      "Carne Seca Desfiada",
+      "Baguete",
+      "Azeite",
+      "Muçarela",
+      "Rúcula",
+      "Tomate",
+      "Cebola"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4090
+    },
+    {
+     "slug": "costela-na-baguete",
+     "name": "Costela na Baguete",
+     "description": "Costela Desfiada, Queijo Prato, Vinagrete, Rúcula",
+     "ingredients": [
+      "Costela Desfiada",
+      "Queijo Prato",
+      "Vinagrete",
+      "Rúcula"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4290
+    },
+    {
+     "slug": "churrasco-bacon",
+     "name": "Churrasco Bacon",
+     "description": "Contra Filet, Presunto, Muçarela, Bacon, Alface, Tomate",
+     "ingredients": [
+      "Contra Filet",
+      "Presunto",
+      "Muçarela",
+      "Bacon",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4290
+    },
+    {
+     "slug": "churrasco-egg",
+     "name": "Churrasco Egg",
+     "description": "Contra Filet, Presunto, Muçarela, Ovo, Alface, Tomate",
+     "ingredients": [
+      "Contra Filet",
+      "Presunto",
+      "Muçarela",
+      "Ovo",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3840
+    },
+    {
+     "slug": "churrasco-especial",
+     "name": "Churrasco Especial",
+     "description": "Contra Filet, Presunto, Muçarela, Bacon, Ovo, Alface, Tomate",
+     "ingredients": [
+      "Contra Filet",
+      "Presunto",
+      "Muçarela",
+      "Bacon",
+      "Ovo",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4790
+    },
+    {
+     "slug": "churrasco-salada",
+     "name": "Churrasco Salada",
+     "description": "Contra Filet, Presunto, Muçarela, Alface, Tomate",
+     "ingredients": [
+      "Contra Filet",
+      "Presunto",
+      "Muçarela",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4540
+    },
+    {
+     "slug": "frango-bacon",
+     "name": "Frango Bacon",
+     "description": "Filet Frango, Presunto, Muçarela, Bacon, Alface, Tomate",
+     "ingredients": [
+      "Filet Frango",
+      "Presunto",
+      "Muçarela",
+      "Bacon",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3890
+    },
+    {
+     "slug": "frango-egg",
+     "name": "Frango Egg",
+     "description": "Filet Frango, Presunto, Muçarela, Ovo, Alface, Tomate",
+     "ingredients": [
+      "Filet Frango",
+      "Presunto",
+      "Muçarela",
+      "Ovo",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3490
+    },
+    {
+     "slug": "frango-especial-lanches",
+     "name": "Frango Especial",
+     "description": "Filet Frango, Presunto, Muçarela, Ovo, Bacon, Alface, Tomate",
+     "ingredients": [
+      "Filet Frango",
+      "Presunto",
+      "Muçarela",
+      "Ovo",
+      "Bacon",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4390
+    },
+    {
+     "slug": "frango-salada",
+     "name": "Frango Salada",
+     "description": "Filet Frango, Presunto, Muçarela, Alface, Tomate",
+     "ingredients": [
+      "Filet Frango",
+      "Presunto",
+      "Muçarela",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4090
+    },
+    {
+     "slug": "mignon-i",
+     "name": "Mignon I",
+     "description": "Filet Mignon, Pão Baguete, Alho Frito, Cebola, Muçarela, Alface, Tomate",
+     "ingredients": [
+      "Filet Mignon",
+      "Pão Baguete",
+      "Alho Frito",
+      "Cebola",
+      "Muçarela",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4590
+    },
+    {
+     "slug": "mignon-ii",
+     "name": "Mignon II",
+     "description": "Filet Mignon, Pão Baguete, Gorgonzola, Cebola",
+     "ingredients": [
+      "Filet Mignon",
+      "Pão Baguete",
+      "Gorgonzola",
+      "Cebola"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4790
+    },
+    {
+     "slug": "x-bacon",
+     "name": "X-Bacon",
+     "description": "Hamburger, Presunto, Muçarela, Bacon, Alface, Tomate",
+     "ingredients": [
+      "Hamburger",
+      "Presunto",
+      "Muçarela",
+      "Bacon",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3740
+    },
+    {
+     "slug": "x-burger",
+     "name": "X-Burger",
+     "description": "Hamburger, Presunto, Muçarela",
+     "ingredients": [
+      "Hamburger",
+      "Presunto",
+      "Muçarela"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3040
+    },
+    {
+     "slug": "x-egg",
+     "name": "X-Egg",
+     "description": "Hamburger, Presunto, Muçarela, Ovo, Alface, Tomate",
+     "ingredients": [
+      "Hamburger",
+      "Presunto",
+      "Muçarela",
+      "Ovo",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3240
+    },
+    {
+     "slug": "x-salada",
+     "name": "X-Salada",
+     "description": "Hamburger, Presunto, Muçarela, Alface, Tomate",
+     "ingredients": [
+      "Hamburger",
+      "Presunto",
+      "Muçarela",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 3140
+    },
+    {
+     "slug": "x-tudo",
+     "name": "X-Tudo",
+     "description": "Hamburger, Presunto, Muçarela, Bacon, Ovo, Alface, Tomate",
+     "ingredients": [
+      "Hamburger",
+      "Presunto",
+      "Muçarela",
+      "Bacon",
+      "Ovo",
+      "Alface",
+      "Tomate"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches",
+      "fritas-lanche"
+     ],
+     "priceCents": 4090
+    },
+    {
+     "slug": "kids",
+     "name": "Kids",
+     "description": "Hambúrguer, Pão, Muçarela, Fritas",
+     "ingredients": [
+      "Hambúrguer",
+      "Pão",
+      "Muçarela",
+      "Fritas"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches"
+     ],
+     "priceCents": 2990
+    },
+    {
+     "slug": "kids-sorriso",
+     "name": "Kids Sorriso",
+     "description": "Hambúrguer, Pão, Muçarela, Batatas Sorriso",
+     "ingredients": [
+      "Hambúrguer",
+      "Pão",
+      "Muçarela",
+      "Batatas Sorriso"
+     ],
+     "type": "simple",
+     "groups": [
+      "pao",
+      "saches"
+     ],
+     "priceCents": 2990
+    }
+   ]
+  },
+  {
+   "slug": "pratos-individuais",
+   "name": "Pratos Individuais",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "contra-filet-pratos-individuais",
+     "name": "Contra Filet",
+     "description": "Contra Filet, Cebola, Ovo, Arroz, Fritas",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 4890
+    },
+    {
+     "slug": "picanha-pratos-individuais",
+     "name": "Picanha",
+     "description": "Fatia de Picanha, Fritas, Farofa, Vinagrete, Arroz",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 5690
+    },
+    {
+     "slug": "frango-pratos-individuais",
+     "name": "Frango",
+     "description": "Filet de Frango, Arroz, Fritas, Feijão, Ovo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 4390
+    },
+    {
+     "slug": "frango-com-legumes-na-manteiga",
+     "name": "Frango Com Legumes Na Manteiga",
+     "description": "Filet de Frango, Legumes na Manteiga, Arroz",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 3990
+    },
+    {
+     "slug": "parmegiana-de-filet-mignon",
+     "name": "Parmegiana De Filet Mignon",
+     "description": "Filet Mignon, Queijo, Molho de Tomate, Arroz, Fritas",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 4990
+    },
+    {
+     "slug": "parmegiana-de-frango",
+     "name": "Parmegiana De Frango",
+     "description": "Filet de Frango, Queijo, Molho de Tomate, Arroz, Fritas",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 4390
+    },
+    {
+     "slug": "frango-kids",
+     "name": "Frango (Kids",
+     "description": "Frango Grelhado, Arroz, Fritas ou Batata Sorriso",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-kids",
+      "acompanhamento-kids"
+     ],
+     "priceCents": 2690
+    },
+    {
+     "slug": "contra-filet-kids",
+     "name": "Contra Filet (Kids",
+     "description": "Contra Filet, Arroz, Fritas ou Batata Sorriso",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-kids",
+      "acompanhamento-kids"
+     ],
+     "priceCents": 2890
+    }
+   ]
+  },
+  {
+   "slug": "a-la-carte",
+   "name": "À La Carte",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "contra-filet-2-pessoas",
+     "name": "Contra Filet (2 Pessoas",
+     "description": "Contra Fiet com Ovos e Cebola, Arroz, Feijão, Farofa, Fritas",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 10890
+    },
+    {
+     "slug": "escondidinho-de-camarao",
+     "name": "Escondidinho De Camarão",
+     "description": "Escondidinho de Camarão, Arroz",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 9150
+    },
+    {
+     "slug": "escondidinho-de-carne-seca",
+     "name": "Escondidinho De Carne Seca",
+     "description": "Escondidinho de Carne Seca, Arroz",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 6190
+    },
+    {
+     "slug": "escondidinho-de-filet-mignon",
+     "name": "Escondidinho De Filet Mignon",
+     "description": "Escondidinho de Filet Mignon, Arroz",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 7690
+    },
+    {
+     "slug": "escondidinho-de-frango",
+     "name": "Escondidinho De Frango",
+     "description": "Escondidinho de Frango, Arroz",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 6190
+    },
+    {
+     "slug": "filet-de-frango-2-pessoas",
+     "name": "Filet De Frango (2 Pessoas",
+     "description": "Filet de Frango com Ovos e Cebola, Arroz, Feijão, Farofa, Fritas",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 9690
+    },
+    {
+     "slug": "lasanha-a-bolonhesa",
+     "name": "Lasanha À Bolonhesa",
+     "description": "Acompanha Arroz",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 6690
+    },
+    {
+     "slug": "parmegiana-de-filet-de-frango-2-pessoas",
+     "name": "Parmegiana De Filet De Frango (2 Pessoas",
+     "description": "Filet de Frango, Queijo, Molho de Tomate, Arroz, Fritas",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 10800
+    },
+    {
+     "slug": "parmegiana-de-filet-mignon-2-pessoas",
+     "name": "Parmegiana De Filet Mignon (2 Pessoas",
+     "description": "Filet Mignon, Queijo, Molho de Tomate, Arroz, Fritas",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 12500
+    },
+    {
+     "slug": "picanha-2-pessoas",
+     "name": "Picanha (2 Pessoas",
+     "description": "Fatia de Picanha, Arroz, Fritas, Vinagrete, Farofa",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos",
+      "feijao"
+     ],
+     "priceCents": 12500
+    }
+   ]
+  },
+  {
+   "slug": "saladas",
+   "name": "Saladas",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "salada-caesar",
+     "name": "Salada Caesar",
+     "description": "Alface Americana, Croutons, Molho, Frango Grelhado em Tiras, Parmesão",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos"
+     ],
+     "priceCents": 3600
+    },
+    {
+     "slug": "salada-fratelli",
+     "name": "Salada Fratelli",
+     "description": "Rúcula, Alface, Tomate Seco, Mussarela de Búfala, Torradas",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos"
+     ],
+     "priceCents": 2780
+    },
+    {
+     "slug": "salada-mix",
+     "name": "Salada Mix",
+     "description": "Rúcula, Alface, Maçã, Nozes",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos"
+     ],
+     "priceCents": 2890
+    },
+    {
+     "slug": "salada-vila",
+     "name": "Salada Vila",
+     "description": "Rúcula, Alface, Cebola, Tomate, Palmito",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-pratos"
+     ],
+     "priceCents": 2780
+    }
+   ]
+  },
+  {
+   "slug": "caldos-e-canja",
+   "name": "Caldos & Canja",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "caldo-de-carne-seca-cabotia",
+     "name": "Caldo De Carne Seca Cabotiá",
+     "description": "Caldo de Carne seca com abóbora cabotiá, torrada, parmesão ralado, salsinha",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-caldos"
+     ],
+     "priceCents": 3690
+    },
+    {
+     "slug": "caldo-de-feijao",
+     "name": "Caldo De Feijão",
+     "description": "Caldo Feijão, Bacon em cubinhos, torrada, calabresa, parmesão ralado, salsinha",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-caldos"
+     ],
+     "priceCents": 3690
+    },
+    {
+     "slug": "caldo-humor-do-chef",
+     "name": "Caldo Humor Do Chef",
+     "description": "Caldo á Moda do Chef, parmesão ralado, torrada e salsinha",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-caldos"
+     ],
+     "priceCents": 3690
+    },
+    {
+     "slug": "caldo-de-kenga",
+     "name": "Caldo De Kenga",
+     "description": "Feito com mandioca, legumes, frango desfiado, mandioquinha, torrada, parmesão ralado, salsinha",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-caldos"
+     ],
+     "priceCents": 3690
+    },
+    {
+     "slug": "caldo-de-mocoto",
+     "name": "Caldo De Mocotó",
+     "description": "Caldo Mocotó, torrada, farinha de mandioca, salsinha",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-caldos"
+     ],
+     "priceCents": 3690
+    },
+    {
+     "slug": "canja",
+     "name": "Canja",
+     "description": "Canja quentinha, torrada, parmesão ralado, salsinha",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "adicionais-caldos"
+     ],
+     "priceCents": 3690
+    }
+   ]
+  },
+  {
+   "slug": "sobremesas",
+   "name": "Sobremesas",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "acai-na-tigela",
+     "name": "Açaí Na Tigela",
+     "description": "Banana, leite Ninho, granola e leite condensado",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2300,
+     "image": "/images/cardapio/acai-na-tigela.webp"
+    },
+    {
+     "slug": "creme-de-papaya-c-licor-de-cassis",
+     "name": "Creme De Papaya C/ Licor De Cassis",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1990,
+     "image": "/images/cardapio/creme-de-papaya-c-licor-de-cassis.webp"
+    },
+    {
+     "slug": "petit-gateau",
+     "name": "Petit Gâteau",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2390,
+     "image": "/images/cardapio/petit-gateau.webp"
+    },
+    {
+     "slug": "pudim-de-leite-condensado",
+     "name": "Pudim De Leite Condensado",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1000,
+     "image": "/images/cardapio/pudim-de-leite-condensado.webp"
+    },
+    {
+     "slug": "taca-de-sorvete",
+     "name": "Taça De Sorvete",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1500,
+     "image": "/images/cardapio/taca-de-sorvete.webp"
+    }
+   ]
+  },
+  {
+   "slug": "doces-e-chocolates",
+   "name": "Doces e Chocolates",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "bombom-doces-e-chocolates",
+     "name": "Bombom",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 250
+    },
+    {
+     "slug": "batom",
+     "name": "Batom",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 300
+    },
+    {
+     "slug": "suflair-doces-e-chocolates",
+     "name": "Suflair",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 900
+    },
+    {
+     "slug": "5-stars",
+     "name": "5 stars",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 550
+    },
+    {
+     "slug": "kit-kat",
+     "name": "Kit kat",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 650
+    },
+    {
+     "slug": "trident",
+     "name": "Trident",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 350
+    },
+    {
+     "slug": "trento",
+     "name": "Trento",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 400
+    },
+    {
+     "slug": "laka",
+     "name": "Laka",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 400
+    },
+    {
+     "slug": "diamante-negro",
+     "name": "Diamante negro",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 400
+    }
+   ]
+  },
+  {
+   "slug": "sucos",
+   "name": "Sucos & Cia",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "abacaxi",
+     "name": "Abacaxi",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-abacaxi"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/abacaxi.webp"
+    },
+    {
+     "slug": "abacaxi-com-hortela",
+     "name": "Abacaxi com Hortelã",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2650,
+     "image": "/images/cardapio/abacaxi-com-hortela.webp"
+    },
+    {
+     "slug": "acai",
+     "name": "Açaí",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-acai"
+     ],
+     "priceCents": 1740,
+     "image": "/images/cardapio/acai.webp"
+    },
+    {
+     "slug": "acerola",
+     "name": "Acerola",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-acerola"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/acerola.webp"
+    },
+    {
+     "slug": "amora",
+     "name": "Amora",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-amora"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/amora.webp"
+    },
+    {
+     "slug": "caju",
+     "name": "Caju",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-caju"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/caju.webp"
+    },
+    {
+     "slug": "coco",
+     "name": "Coco",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-coco"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/coco.webp"
+    },
+    {
+     "slug": "frutas-vermelhas",
+     "name": "Frutas Vermelhas",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-frutas-vermelhas"
+     ],
+     "priceCents": 1690,
+     "image": "/images/cardapio/frutas-vermelhas.webp"
+    },
+    {
+     "slug": "laracreme-laranja-sorvete",
+     "name": "Laracreme (Laranja/Sorvete",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-laracreme-laranja-sorvete"
+     ],
+     "priceCents": 1740
+    },
+    {
+     "slug": "laranja",
+     "name": "Laranja",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-laranja"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/laranja.webp"
+    },
+    {
+     "slug": "limao",
+     "name": "Limão",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-limao"
+     ],
+     "priceCents": 1650,
+     "image": "/images/cardapio/limao.webp"
+    },
+    {
+     "slug": "limonada-suica",
+     "name": "Limonada Suíça",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-limonada-suica"
+     ],
+     "priceCents": 1650,
+     "image": "/images/cardapio/limonada-suica.webp"
+    },
+    {
+     "slug": "mamao",
+     "name": "Mamão",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-mamao"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/mamao.webp"
+    },
+    {
+     "slug": "manga",
+     "name": "Manga",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-manga"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/manga.webp"
+    },
+    {
+     "slug": "maracuja",
+     "name": "Maracujá",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-maracuja"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/maracuja.webp"
+    },
+    {
+     "slug": "morango",
+     "name": "Morango",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-morango"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/morango.webp"
+    },
+    {
+     "slug": "uva",
+     "name": "Uva",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-uva"
+     ],
+     "priceCents": 1550,
+     "image": "/images/cardapio/uva.webp"
+    },
+    {
+     "slug": "vitamina-mista",
+     "name": "Vitamina Mista",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-vitamina-mista"
+     ],
+     "priceCents": 1790,
+     "image": "/images/cardapio/vitamina-mista.webp"
+    },
+    {
+     "slug": "detox",
+     "name": "Detox",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [
+      "var-sucos-detox"
+     ],
+     "priceCents": 1690,
+     "image": "/images/cardapio/detox.webp"
+    },
+    {
+     "slug": "soda-italiana-de-frutas-vermelhas",
+     "name": "Soda Italiana de Frutas Vermelhas",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2490,
+     "image": "/images/cardapio/soda-italiana-de-frutas-vermelhas.webp"
+    },
+    {
+     "slug": "soda-italiana-de-laranja-blue",
+     "name": "Soda Italiana de Laranja Blue",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2490,
+     "image": "/images/cardapio/soda-italiana-de-laranja-blue.webp"
+    },
+    {
+     "slug": "soda-italiana-de-limao",
+     "name": "Soda Italiana de Limão",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2490,
+     "image": "/images/cardapio/soda-italiana-de-limao.webp"
+    },
+    {
+     "slug": "soda-italiana-de-maca-verde",
+     "name": "Soda Italiana de Maçã Verde",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2490,
+     "image": "/images/cardapio/soda-italiana-de-maca-verde.webp"
+    },
+    {
+     "slug": "soda-italiana-de-melancia",
+     "name": "Soda Italiana de Melancia",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2490,
+     "image": "/images/cardapio/soda-italiana-de-melancia.webp"
+    }
+   ]
+  },
+  {
+   "slug": "refrigerantes",
+   "name": "Refrigerantes e Água",
+   "kind": "other",
+   "description": null,
+   "products": [
+    {
+     "slug": "coca-cola-lata",
+     "name": "Coca-Cola (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 750
+    },
+    {
+     "slug": "coca-cola-zero-lata",
+     "name": "Coca-Cola Zero (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 700
+    },
+    {
+     "slug": "fanta-laranja-lata",
+     "name": "Fanta Laranja (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 700
+    },
+    {
+     "slug": "fanta-uva-lata",
+     "name": "Fanta Uva (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 700
+    },
+    {
+     "slug": "guarana-antarctica-lata",
+     "name": "Guaraná Antarctica (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 700
+    },
+    {
+     "slug": "guarana-zero-lata",
+     "name": "Guaraná Zero (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 700
+    },
+    {
+     "slug": "sprite-lata",
+     "name": "Sprite (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 700
+    },
+    {
+     "slug": "citrus",
+     "name": "Citrus",
+     "description": "Lata 350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 700
+    },
+    {
+     "slug": "h2oh-limao-pet",
+     "name": "H2OH! Limão (PET",
+     "description": "500ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 800
+    },
+    {
+     "slug": "h2o-limoneto",
+     "name": "H2O Limoneto",
+     "description": "500ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 800
+    },
+    {
+     "slug": "tonica-lata",
+     "name": "Tônica (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 700
+    },
+    {
+     "slug": "coca-cola-2-litros",
+     "name": "Coca-Cola 2 litros",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1590,
+     "image": "/images/cardapio/coca-cola-2-litros.webp"
+    },
+    {
+     "slug": "coca-cola-zero-2-litros",
+     "name": "Coca-Cola Zero 2 litros",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1590,
+     "image": "/images/cardapio/coca-cola-zero-2-litros.webp"
+    },
+    {
+     "slug": "fanta-laranja-2-litros",
+     "name": "Fanta Laranja 2 litros",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1590,
+     "image": "/images/cardapio/fanta-laranja-2-litros.webp"
+    },
+    {
+     "slug": "guarana-antarctica-2-litros",
+     "name": "Guaraná Antarctica 2 litros",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1590,
+     "image": "/images/cardapio/guarana-antarctica-2-litros.webp"
+    },
+    {
+     "slug": "agua-com-gas",
+     "name": "Água com Gás",
+     "description": "300ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 400
+    },
+    {
+     "slug": "agua-s-gas",
+     "name": "Água S/ Gás",
+     "description": "300mL",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 400
+    },
+    {
+     "slug": "energetico",
+     "name": "Energético",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290
+    }
+   ]
+  },
+  {
+   "slug": "cervejas",
+   "name": "Cervejas",
+   "kind": "other",
+   "description": "Venda proibida para menores de 18 anos.",
+   "products": [
+    {
+     "slug": "brahma",
+     "name": "Brahma",
+     "description": "600ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1690,
+     "image": "/images/cardapio/brahma.webp"
+    },
+    {
+     "slug": "heineken",
+     "name": "Heineken",
+     "description": "600ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1890,
+     "image": "/images/cardapio/heineken.webp"
+    },
+    {
+     "slug": "original",
+     "name": "Original",
+     "description": "600ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1690,
+     "image": "/images/cardapio/original.webp"
+    },
+    {
+     "slug": "skol",
+     "name": "Skol",
+     "description": "600ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1690,
+     "image": "/images/cardapio/skol.webp"
+    },
+    {
+     "slug": "brahma-lata",
+     "name": "Brahma (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 850,
+     "image": "/images/cardapio/brahma-lata.webp"
+    },
+    {
+     "slug": "skol-lata",
+     "name": "Skol (Lata",
+     "description": "350ml",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 850,
+     "image": "/images/cardapio/skol-lata.webp"
+    },
+    {
+     "slug": "budweiser",
+     "name": "Budweiser",
+     "description": "Long Neck",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290,
+     "image": "/images/cardapio/budweiser.webp"
+    },
+    {
+     "slug": "corona",
+     "name": "Corona",
+     "description": "Long Neck",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290,
+     "image": "/images/cardapio/corona.webp"
+    },
+    {
+     "slug": "heineken-long-neck",
+     "name": "Heineken (Long Neck",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290,
+     "image": "/images/cardapio/heineken-long-neck.webp"
+    },
+    {
+     "slug": "heineken-zero",
+     "name": "Heineken Zero",
+     "description": "Long Neck",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290,
+     "image": "/images/cardapio/heineken-zero.webp"
+    },
+    {
+     "slug": "malzbier",
+     "name": "Malzbier",
+     "description": "Long Neck",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290,
+     "image": "/images/cardapio/malzbier.webp"
+    },
+    {
+     "slug": "stella-artois",
+     "name": "Stella Artois",
+     "description": "Long Neck",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290,
+     "image": "/images/cardapio/stella-artois.webp"
+    }
+   ]
+  },
+  {
+   "slug": "vinhos",
+   "name": "Vinhos",
+   "kind": "other",
+   "description": "Venda proibida para menores de 18 anos.",
+   "products": [
+    {
+     "slug": "casillero-del-diablo",
+     "name": "Casillero Del Diablo",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 12000,
+     "image": "/images/cardapio/casillero-del-diablo.webp"
+    },
+    {
+     "slug": "chalise-suave",
+     "name": "Chalise (Suave",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/chalise-suave.webp"
+    },
+    {
+     "slug": "gazzaro",
+     "name": "Gazzaro",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 8500,
+     "image": "/images/cardapio/gazzaro.webp"
+    },
+    {
+     "slug": "marcus-james",
+     "name": "Marcus James",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 3990,
+     "image": "/images/cardapio/marcus-james.webp"
+    },
+    {
+     "slug": "miolo-selecao",
+     "name": "Miolo Seleção",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 8000,
+     "image": "/images/cardapio/miolo-selecao.webp"
+    },
+    {
+     "slug": "lambrusco-cella",
+     "name": "Lambrusco Cella",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 9600,
+     "image": "/images/cardapio/lambrusco-cella.webp"
+    },
+    {
+     "slug": "pergola-suave",
+     "name": "Pérgola (Suave",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 5000,
+     "image": "/images/cardapio/pergola-suave.webp"
+    },
+    {
+     "slug": "salton-moscatel-espumante",
+     "name": "Salton Moscatel (Espumante",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 7000,
+     "image": "/images/cardapio/salton-moscatel-espumante.webp"
+    },
+    {
+     "slug": "santa-helena-cabernet",
+     "name": "Santa Helena Cabernet",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 6800,
+     "image": "/images/cardapio/santa-helena-cabernet.webp"
+    },
+    {
+     "slug": "santa-helena-malbec",
+     "name": "Santa Helena Malbec",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 6800,
+     "image": "/images/cardapio/santa-helena-malbec.webp"
+    },
+    {
+     "slug": "santa-helena-merlot",
+     "name": "Santa Helena Merlot",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 6800,
+     "image": "/images/cardapio/santa-helena-merlot.webp"
+    },
+    {
+     "slug": "taca-de-vinho",
+     "name": "Taça de Vinho",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1690,
+     "image": "/images/cardapio/taca-de-vinho.webp"
+    }
+   ]
+  },
+  {
+   "slug": "drinks",
+   "name": "Drinks e Caipirinhas",
+   "kind": "other",
+   "description": "Venda proibida para menores de 18 anos.",
+   "products": [
+    {
+     "slug": "caipirinha-com-limao",
+     "name": "Caipirinha com Limão",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipirinha-com-limao.webp"
+    },
+    {
+     "slug": "caipirinha-com-morango",
+     "name": "Caipirinha com Morango",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipirinha-com-morango.webp"
+    },
+    {
+     "slug": "caipirinha-com-maracuja",
+     "name": "Caipirinha com Maracujá",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipirinha-com-maracuja.webp"
+    },
+    {
+     "slug": "caipirinha-com-abacaxi",
+     "name": "Caipirinha com Abacaxi",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipirinha-com-abacaxi.webp"
+    },
+    {
+     "slug": "caipirinha-com-frutas-vermelhas",
+     "name": "Caipirinha com Frutas Vermelhas",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipirinha-com-frutas-vermelhas.webp"
+    },
+    {
+     "slug": "caipirinha-com-manga-e-pimenta",
+     "name": "Caipirinha com Manga e Pimenta",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipirinha-com-manga-e-pimenta.webp"
+    },
+    {
+     "slug": "caipirinha-com-kiwi",
+     "name": "Caipirinha com Kiwi",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipirinha-com-kiwi.webp"
+    },
+    {
+     "slug": "caipiroska-com-morango",
+     "name": "Caipiroska com Morango",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipiroska-com-morango.webp"
+    },
+    {
+     "slug": "caipiroska-com-maracuja",
+     "name": "Caipiroska com Maracujá",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipiroska-com-maracuja.webp"
+    },
+    {
+     "slug": "caipiroska-com-abacaxi",
+     "name": "Caipiroska com Abacaxi",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipiroska-com-abacaxi.webp"
+    },
+    {
+     "slug": "caipiroska-com-frutas-vermelhas",
+     "name": "Caipiroska com Frutas Vermelhas",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "caipiroska-com-limao",
+     "name": "Caipiroska com Limão",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "caipiroska-com-kiwi",
+     "name": "Caipiroska com Kiwi",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "caipiroska-com-manga-e-pimenta",
+     "name": "Caipiroska com Manga e Pimenta",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "saquerita-de-limao",
+     "name": "Saquerita de limão",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "saquerita-de-morango",
+     "name": "Saquerita de Morango",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "saquerita-de-maracuja",
+     "name": "Saquerita de Maracuja",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "saquerita-de-abacaxi",
+     "name": "Saquerita de Abacaxi",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "saquerita-de-kiwi",
+     "name": "Saquerita de Kiwi",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "saquerita-de-frutas-verm",
+     "name": "Saquerita de Frutas Verm.",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "saquerita-de-manga-c-p",
+     "name": "Saquerita de Manga c/ P.",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990
+    },
+    {
+     "slug": "caipirinha-de-vinho",
+     "name": "Caipirinha de Vinho",
+     "description": "Vinho Tinto, Limão, Açúcar, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2990,
+     "image": "/images/cardapio/caipirinha-de-vinho.webp"
+    },
+    {
+     "slug": "alexander",
+     "name": "Alexander",
+     "description": "Conhaque, Creme de Leite, Licor de Cacau, Canela, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2890
+    },
+    {
+     "slug": "batida-de-coco",
+     "name": "Batida de Coco",
+     "description": "Vodka, Coco, Leite Condensado, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2590
+    },
+    {
+     "slug": "batida-de-maracuja",
+     "name": "Batida de Maracujá",
+     "description": "Vodka, Maracujá, Leite Condensado, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2590
+    },
+    {
+     "slug": "batida-de-morango",
+     "name": "Batida de Morango",
+     "description": "Vodka, Morango, Leite Condensado, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2590
+    },
+    {
+     "slug": "batida-de-morango-com-vinho",
+     "name": "Batida de Morango com Vinho",
+     "description": "Vinho, Morango, Leite Condensado, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2590
+    },
+    {
+     "slug": "coquetel-de-morango-ou-maracuja",
+     "name": "Coquetel de Morango ou Maracujá",
+     "description": "Vinho Tinto, Sorvete de Creme, Leite Condensado",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2890
+    },
+    {
+     "slug": "meia-de-seda",
+     "name": "Meia de Seda",
+     "description": "Licor de Cacau, Leite Condensado, Rum, Pasta de Amendoim, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2590
+    },
+    {
+     "slug": "cuba-libre",
+     "name": "Cuba Libre",
+     "description": "Rum, Suco de Limão, Coca-Cola, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2590
+    },
+    {
+     "slug": "dry-martini",
+     "name": "Dry Martini",
+     "description": "Martini, Gim, Azeitona",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2290
+    },
+    {
+     "slug": "espanhola",
+     "name": "Espanhola",
+     "description": "Vinho Tinto, Abacaxi, Leite Condensado, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2890
+    },
+    {
+     "slug": "gin-tonica",
+     "name": "Gin Tônica",
+     "description": "Gin, Frutas Vermelhas, Chá de Frutas Vermelhas, Água Tônica",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 3090
+    },
+    {
+     "slug": "gin-tropical",
+     "name": "Gin Tropical",
+     "description": "Gin, Red Bull Tropical, Abacaxi, Hortelã, Suco de Laranja",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 3090
+    },
+    {
+     "slug": "margarita",
+     "name": "Margarita",
+     "description": "Tequila, Cointreau, Suco de Limão, Açúcar, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2590
+    },
+    {
+     "slug": "mocktail-drink",
+     "name": "Mocktail Drink",
+     "description": "Laranja, Grenadine, Curaçau Blue",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2890
+    },
+    {
+     "slug": "mojito",
+     "name": "Mojito",
+     "description": "Rum Branco, Suco de Limão, Hortelã, Água com Gás, Açúcar, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 3090
+    },
+    {
+     "slug": "pina-colada",
+     "name": "Piña Colada",
+     "description": "Rum Branco, Suco de Abacaxi, Leite de Coco, Leite Condensado, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 3090
+    },
+    {
+     "slug": "sex-on-the-beach",
+     "name": "Sex On The Beach",
+     "description": "Vodka, Peach, Suco de Laranja, Grenadine, Gelo",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 3090
+    },
+    {
+     "slug": "smirnoff-ice",
+     "name": "Smirnoff Ice",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290
+    }
+   ]
+  },
+  {
+   "slug": "doses-e-licores",
+   "name": "Doses e Licores",
+   "kind": "other",
+   "description": "Venda proibida para menores de 18 anos.",
+   "products": [
+    {
+     "slug": "velho-barreiro",
+     "name": "Velho Barreiro",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 800
+    },
+    {
+     "slug": "cachaca-nega-fulo",
+     "name": "Cachaça Nega Fulô",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1800,
+     "image": "/images/cardapio/cachaca-nega-fulo.webp"
+    },
+    {
+     "slug": "cachaca-salinas",
+     "name": "Cachaça Salinas",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1390
+    },
+    {
+     "slug": "cachaca-boazinha",
+     "name": "Cachaça Boazinha",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290
+    },
+    {
+     "slug": "conhaque-domecq",
+     "name": "Conhaque Domecq",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1000
+    },
+    {
+     "slug": "gin",
+     "name": "Gin",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1590
+    },
+    {
+     "slug": "martini",
+     "name": "Martini",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1690
+    },
+    {
+     "slug": "rum-bacardi",
+     "name": "Rum Bacardi",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1800
+    },
+    {
+     "slug": "saque",
+     "name": "Saquê",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1990
+    },
+    {
+     "slug": "steinhaeger",
+     "name": "Steinhaeger",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1100
+    },
+    {
+     "slug": "vinho-taca",
+     "name": "Vinho (Taça",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1690,
+     "image": "/images/cardapio/vinho-taca.webp"
+    },
+    {
+     "slug": "tequila-oro",
+     "name": "Tequila Oro",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1800
+    },
+    {
+     "slug": "vodka-absolut",
+     "name": "Vodka Absolut",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1590
+    },
+    {
+     "slug": "vodka-smirnoff",
+     "name": "Vodka Smirnoff",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1290
+    },
+    {
+     "slug": "vodka-wyborowa",
+     "name": "Vodka Wyborowa",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1990
+    },
+    {
+     "slug": "whisky-black-label",
+     "name": "Whisky Black Label",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 2880
+    },
+    {
+     "slug": "whisky-jack-daniel-s",
+     "name": "Whisky Jack Daniel's",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1990
+    },
+    {
+     "slug": "whisky-red-label",
+     "name": "Whisky Red Label",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1990
+    },
+    {
+     "slug": "campari",
+     "name": "Campari",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1490
+    },
+    {
+     "slug": "amarula",
+     "name": "Amarula",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1990,
+     "image": "/images/cardapio/amarula.webp"
+    },
+    {
+     "slug": "cacau",
+     "name": "Cacau",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1800,
+     "image": "/images/cardapio/cacau.webp"
+    },
+    {
+     "slug": "chocolate",
+     "name": "Chocolate",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1800,
+     "image": "/images/cardapio/chocolate.webp"
+    },
+    {
+     "slug": "cointreau",
+     "name": "Cointreau",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1800,
+     "image": "/images/cardapio/cointreau.webp"
+    },
+    {
+     "slug": "grenadine",
+     "name": "Grenadine",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1800,
+     "image": "/images/cardapio/grenadine.webp"
+    },
+    {
+     "slug": "peach",
+     "name": "Peach",
+     "description": "",
+     "ingredients": [],
+     "type": "simple",
+     "groups": [],
+     "priceCents": 1800,
+     "image": "/images/cardapio/peach.webp"
+    }
+   ]
+  }
+ ]
+}

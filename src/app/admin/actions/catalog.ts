@@ -334,3 +334,21 @@ export async function deleteOptionAction(_: AdminState, fd: FormData): Promise<A
   revalidateCatalog();
   return { ok: true, message: "Opção excluída." };
 }
+
+// ───────── Importar cardápio real ─────────
+
+/** Troca o cardápio de exemplo pelo cardápio real da Vila Fratelli (só administradores). */
+export async function importRealMenuAction(_: AdminState, fd: FormData): Promise<AdminState> {
+  const user = await requireStaff("settings");
+  if (fd.get("confirm") !== "on") return { error: "Marque a caixa confirmando que o cardápio atual será substituído.", fields: { confirm: "Obrigatório." } };
+  const { importRealMenu } = await import("@/lib/services/menu-import");
+  try {
+    const r = await importRealMenu();
+    await audit(user, "menu_import", "catalog", null, { products: r.products, categories: r.categories, source: r.source });
+    revalidatePath("/", "layout");
+    return { ok: true, message: `Cardápio importado: ${r.products} produtos em ${r.categories} categorias.` };
+  } catch (e) {
+    console.error(e);
+    return { error: "Não foi possível importar agora. Nada foi alterado — tente novamente." };
+  }
+}

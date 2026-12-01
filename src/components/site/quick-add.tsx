@@ -6,10 +6,10 @@ import { useToast } from "@/components/ui/toast";
 import { cart } from "@/lib/cart/store";
 
 /** Produtos simples entram direto no carrinho; pizzas e combos abrem o personalizador. */
-export function QuickAdd({ product }: { product: { id: string; slug: string; name: string; type: string; imageUrl: string | null; priceCents: number } }) {
+export function QuickAdd({ product }: { product: { id: string; slug: string; name: string; type: string; imageUrl: string | null; priceCents: number; needsChoice?: boolean } }) {
   const router = useRouter();
   const toast = useToast();
-  if (product.type !== "simple")
+  if (product.type !== "simple" || product.needsChoice)
     return (
       <Button size="sm" onClick={() => router.push(`/cardapio/${product.slug}`)} aria-label={`Personalizar ${product.name}`}>
         Escolher
