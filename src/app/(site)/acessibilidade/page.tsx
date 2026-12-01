@@ -21,7 +21,7 @@ export default async function AccessibilityPage() {
         <li>Cores com contraste suficiente para leitura, e informação que não depende só da cor (ex.: status do pedido também em texto).</li>
         <li>Textos podem ser ampliados pelo navegador sem quebrar a página, e o site funciona em celulares e computadores.</li>
         <li>Animações são reduzidas para quem ativa essa preferência no sistema.</li>
-        <li>Testamos as páginas principais com ferramentas automáticas de verificação de acessibilidade.</li>
+        <li>As páginas principais passam por verificação automática de acessibilidade.</li>
       </ul>
       <h2>Encontrou alguma barreira?</h2>
       <p>

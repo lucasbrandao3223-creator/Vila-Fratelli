@@ -103,7 +103,7 @@ export async function removePushAction(endpoint: string) {
 export async function testPushAction() {
   const user = await requireStaff("orders");
   const { notifyStaff } = await import("@/lib/services/push");
-  const sent = await notifyStaff({ title: "Teste de notificação ✅", body: `Enviado por ${user.name.split(" ")[0]}. Quando chegar pedido novo, ele aparece assim.`, url: "/admin/cozinha", tag: "teste" });
+  const sent = await notifyStaff({ title: "Notificações funcionando ✅", body: `Enviado por ${user.name.split(" ")[0]}. Quando chegar pedido novo, o aviso aparece assim.`, url: "/admin/cozinha", tag: "conferir" });
   return { sent };
 }
 

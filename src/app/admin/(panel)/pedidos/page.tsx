@@ -51,6 +51,7 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
             <AutoRefresh latest={Number(latest?.max ?? 0)} />
           </div>
         } />
+      {sp.excluido && /^\d+$/.test(sp.excluido) && <p className="mb-4 rounded-2xl bg-basil-50 px-4 py-3 text-sm font-semibold text-basil-700" role="status">Pedido #{sp.excluido} excluído.</p>}
       <form className="mb-5 grid gap-3 rounded-3xl border border-ink-200/70 bg-paper p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]" role="search">
         <Input name="q" defaultValue={sp.q ?? ""} placeholder="Nº do pedido, nome ou telefone" aria-label="Buscar pedidos" />
         <Select name="status" defaultValue={status} aria-label="Status">

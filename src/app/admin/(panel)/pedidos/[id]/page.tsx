@@ -6,7 +6,8 @@ import { requireStaff } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { getSettings } from "@/lib/services/settings";
 import { PAYMENT_LABELS, PAYMENT_STATUS_LABELS, STATUS_LABELS, statusFlow } from "@/lib/services/orders";
-import { editOrderAction, updatePaymentAction, updateStatusAction } from "../../../actions/orders";
+import { deleteOrderAction, editOrderAction, updatePaymentAction, updateStatusAction } from "../../../actions/orders";
+import { can } from "@/lib/auth/permissions";
 import { ActionForm } from "@/components/admin/action-form";
 import { AdminHeader, Panel, OrderStatusBadge, PaymentBadge } from "@/components/admin/ui";
 import { PrintButton } from "@/components/admin/print-button";
@@ -20,7 +21,8 @@ import { advanceDueOrders, nextAutomaticStep } from "@/lib/services/order-automa
 export const metadata = { title: "Pedido" };
 
 export default async function OrderDetail({ params }: { params: Promise<{ id: string }> }) {
-  await requireStaff("orders");
+  const user = await requireStaff("orders");
+  const canDelete = can(user.role, "team");
   const { id } = await params;
   if (!uuid.safeParse(id).success) notFound();
   await advanceDueOrders({ orderId: id });
@@ -142,6 +144,22 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                   <Input id="reason" name="reason" maxLength={200} />
                 </Field>
                 {order.paymentStatus === "paid" && <p className="text-sm font-semibold text-rosso-700">Atenção: este pedido já está pago. Se o valor diminuir, combine a devolução da diferença com o cliente.</p>}
+              </ActionForm>
+            </details>
+          )}
+
+          {canDelete && (
+            <details className="rounded-3xl border border-rosso-500/30 bg-paper p-5 shadow-soft print:hidden">
+              <summary className="cursor-pointer text-sm font-semibold text-rosso-700">Excluir este pedido</summary>
+              <p className="mt-3 text-sm text-ink-700">
+                Use só para pedidos que não aconteceram de verdade (por exemplo, feitos para conferir o site). O pedido some das listas, da cozinha e do faturamento. Pontos de fidelidade e cupom são
+                devolvidos. Para um pedido real que não vai sair, prefira “Cancelar pedido”.
+              </p>
+              <ActionForm action={deleteOrderAction} submitLabel="Excluir pedido de vez" submitVariant="secondary" className="mt-3">
+                <input type="hidden" name="id" value={order.id} />
+                <Field label="Para confirmar, digite EXCLUIR" htmlFor="confirm-delete">
+                  <Input id="confirm-delete" name="confirm" autoComplete="off" maxLength={10} className="max-w-48" />
+                </Field>
               </ActionForm>
             </details>
           )}

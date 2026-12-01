@@ -158,7 +158,7 @@ test("sem e-mail configurado: recuperar senha leva ao atendimento e a equipe ger
 
 test("site em teste avisa o cliente e não diz 'Aberto agora' sem horários", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText(/Site em fase de testes/)).toBeVisible();
+  await expect(page.getByText(/Site em preparação/)).toBeVisible();
 });
 
 test("bairros: cadastro em lista no painel e cliente digita o bairro no carrinho", async ({ page, browser }) => {
@@ -364,4 +364,30 @@ test("backup: só administrador baixa, sem senhas, e o painel lembra a data", as
   expect(text).not.toContain("$argon2");
   await admin.reload();
   await expect(admin.getByText(/Último backup:/)).toBeVisible();
+});
+
+test("excluir pedido (só administrador, com confirmação)", async ({ page, browser }) => {
+  await page.goto("/cardapio");
+  await page.getByRole("button", { name: "Adicionar Suco de laranja 500 ml ao carrinho" }).click();
+  await page.goto("/carrinho");
+  await page.getByRole("radio", { name: "Retirada" }).click();
+  await page.getByRole("link", { name: "Finalizar pedido" }).click();
+  await page.getByLabel("Nome completo").fill("Pedido Para Excluir");
+  await page.getByLabel("Telefone / WhatsApp").fill("11987650333");
+  await page.getByRole("radio", { name: /Dinheiro/ }).check();
+  await page.getByRole("button", { name: /Confirmar pedido/ }).click();
+  await expect(page).toHaveURL(/\/pedido\//);
+  const number = (await page.getByRole("heading", { level: 1 }).textContent())!.match(/#(\d+)/)![1]!;
+
+  const admin = await (await browser.newContext()).newPage();
+  await adminLogin(admin);
+  await admin.goto("/admin/pedidos");
+  await admin.locator("tr", { hasText: `#${number}` }).first().getByRole("link").click();
+  await admin.getByText("Excluir este pedido").click();
+  await admin.getByRole("button", { name: "Excluir pedido de vez" }).click();
+  await expect(admin.getByText("Digite EXCLUIR para confirmar.")).toBeVisible();
+  await admin.getByLabel("Para confirmar, digite EXCLUIR").fill("excluir");
+  await admin.getByRole("button", { name: "Excluir pedido de vez" }).click();
+  await expect(admin.getByText(`Pedido #${number} excluído.`)).toBeVisible();
+  await expect(admin.locator("tr", { hasText: `#${number}` })).toHaveCount(0);
 });

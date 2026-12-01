@@ -45,7 +45,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         </div>
         {s.meta.demoData && (
           <div className="border-b border-[#ecd3a1] bg-[#fbf3e2] print:hidden px-4 py-2.5 text-sm text-[#7a4f0e] sm:px-6">
-            <strong>Dados de demonstração ativos.</strong> Produtos, preços, bairros e cupons atuais são exemplos para teste. Revise tudo antes de publicar
+            <strong>Dados de demonstração ativos.</strong> Produtos, preços, bairros e cupons atuais são apenas exemplos. Revise tudo antes de publicar
             {can(user.role, "settings") ? (
               <>
                 {" — "}

@@ -70,7 +70,7 @@ export function PushToggle() {
   };
   const test = async () => {
     const r = await testPushAction();
-    toast({ tone: r.sent ? "success" : "error", title: r.sent ? "Notificação de teste enviada" : "Nenhum aparelho recebeu" });
+    toast({ tone: r.sent ? "success" : "error", title: r.sent ? "Aviso enviado — confira no aparelho" : "Nenhum aparelho recebeu" });
   };
 
   if (state === "loading") return null;
@@ -82,7 +82,7 @@ export function PushToggle() {
             <BellRing className="size-3.5" /> Notificações ligadas aqui
           </span>
           <Button variant="ghost" size="sm" onClick={test}>
-            Testar
+            Enviar aviso agora
           </Button>
           <Button variant="ghost" size="sm" onClick={disable} loading={busy}>
             Desligar

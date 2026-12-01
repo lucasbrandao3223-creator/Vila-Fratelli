@@ -23,7 +23,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       )}
       {s.meta.demoData && (
         <div role="note" className="bg-[#fbf0dc] px-4 py-2 text-center text-xs font-semibold text-[#6b4510]">
-          Site em fase de testes: produtos, preços, bairros e promoções ainda são exemplos e serão confirmados pela pizzaria.
+          Site em preparação: produtos, preços, bairros e promoções ainda são exemplos e serão confirmados pela pizzaria.
         </div>
       )}
       <SiteHeader />

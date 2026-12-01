@@ -1,7 +1,9 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { reverseOrderPoints } from "@/lib/services/loyalty";
 import { db, schema } from "@/lib/db";
 import { requireStaff } from "@/lib/auth/session";
 import { updateOrderStatus } from "@/lib/services/orders";
@@ -95,4 +97,26 @@ export async function editOrderAction(_: AdminState, fd: FormData): Promise<Admi
   revalidatePath(`/admin/pedidos/${order.id}`);
   revalidatePath("/admin/pedidos");
   return { ok: true, message: `Pedido alterado. Novo total: R$ ${(total / 100).toFixed(2).replace(".", ",")}.` };
+}
+
+/**
+ * Exclui um pedido de vez (ex.: pedidos feitos para testar o site). Só administrador.
+ * Devolve pontos/cupom como num cancelamento e apaga itens, histórico e avaliação do pedido.
+ */
+export async function deleteOrderAction(_: AdminState, fd: FormData): Promise<AdminState> {
+  const user = await requireStaff("team");
+  const id = uuid.safeParse(fd.get("id"));
+  if (!id.success) return { error: "Pedido inválido." };
+  if (String(fd.get("confirm") ?? "").trim().toUpperCase() !== "EXCLUIR") return { error: "Digite EXCLUIR para confirmar.", fields: { confirm: "Digite EXCLUIR." } };
+  const order = await db.query.orders.findFirst({ where: eq(schema.orders.id, id.data) });
+  if (!order) return { error: "Pedido não encontrado." };
+  if (order.status !== "canceled") {
+    await reverseOrderPoints(order.id);
+    if (order.couponCode) await db.update(schema.coupons).set({ usedCount: sql`greatest(${schema.coupons.usedCount} - 1, 0)` }).where(sql`upper(${schema.coupons.code}) = upper(${order.couponCode})`);
+  }
+  await db.delete(schema.orders).where(eq(schema.orders.id, order.id));
+  await audit(user, "order_delete", "order", order.id, { number: order.number, customer: order.customerName, total: order.totalCents });
+  revalidatePath("/admin/pedidos");
+  revalidatePath("/admin");
+  redirect("/admin/pedidos?status=todos&excluido=" + order.number);
 }
