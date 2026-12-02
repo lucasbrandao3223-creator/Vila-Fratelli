@@ -55,16 +55,19 @@ function Step({ n, title, hint, children, id }: { n: number; title: string; hint
 
 function ChoiceCard({ checked, onSelect, type = "radio", name, title, subtitle, right, disabled }: { checked: boolean; onSelect: () => void; type?: "radio" | "checkbox"; name: string; title: string; subtitle?: string; right?: React.ReactNode; disabled?: boolean }) {
   return (
-    <label className={cn("flex cursor-pointer items-center gap-3 rounded-2xl border bg-paper px-4 py-3.5 transition-all", checked ? "border-rosso-500 ring-2 ring-rosso-100" : "border-ink-200 hover:border-ink-300", disabled && !checked && "cursor-not-allowed opacity-45")}>
+    <label className={cn("flex cursor-pointer items-start gap-3 rounded-2xl border bg-paper px-4 py-3.5 transition-all", checked ? "border-rosso-500 ring-2 ring-rosso-100" : "border-ink-200 hover:border-ink-300", disabled && !checked && "cursor-not-allowed opacity-45")}>
       <input type={type} name={name} checked={checked} onChange={onSelect} disabled={disabled && !checked} className="sr-only" />
-      <span className={cn("grid size-5 shrink-0 place-items-center border-2 transition-colors", type === "radio" ? "rounded-full" : "rounded-md", checked ? "border-rosso-500 bg-rosso-500 text-white" : "border-ink-300")}>
+      <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center border-2 transition-colors", type === "radio" ? "rounded-full" : "rounded-md", checked ? "border-rosso-500 bg-rosso-500 text-white" : "border-ink-300")}>
         {checked && (type === "radio" ? <span className="size-2 rounded-full bg-white" /> : <Check className="size-3.5" strokeWidth={3} />)}
       </span>
+      {/* título e preço na mesma linha; em cartões estreitos o preço desce, sem sobrepor o nome */}
       <span className="min-w-0 flex-1">
-        <span className="block font-semibold text-ink-900">{title}</span>
-        {subtitle && <span className="block text-xs text-ink-500">{subtitle}</span>}
+        <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+          <span className="font-semibold break-words text-ink-900">{title}</span>
+          {right && <span className="text-sm font-semibold whitespace-nowrap text-ink-700 tabular-nums">{right}</span>}
+        </span>
+        {subtitle && <span className="mt-0.5 block text-xs text-ink-500">{subtitle}</span>}
       </span>
-      {right && <span className="shrink-0 text-sm font-semibold text-ink-700 tabular-nums">{right}</span>}
     </label>
   );
 }
@@ -183,7 +186,9 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
       <div>
         {product.type === "pizza" && (
           <Step n={++step} title="Escolha o tamanho" id="tamanho">
-            <div className="grid gap-3 sm:grid-cols-2">
+            {/* colunas pelo espaço do cartão (não da tela): no computador a coluna é estreita */}
+            <div className="@container">
+            <div className="grid gap-3 @md:grid-cols-2">
               {sizes.map((s) => {
                 const fp = flavorPrice(productId, s.id);
                 return (
@@ -203,6 +208,7 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
                   />
                 );
               })}
+            </div>
             </div>
           </Step>
         )}
@@ -252,7 +258,8 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
             const picked = combo[i]?.flavorIds ?? [];
             return (
               <Step key={i} n={++step} title={slot.label} hint={slot.maxFlavors > 1 ? `Escolha 1 sabor ou até ${slot.maxFlavors} (meio a meio).` : "Escolha 1 sabor."}>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="@container">
+                <div className="grid gap-2 @md:grid-cols-2">
                   {options.map((p) => {
                     const checked = picked.includes(p.id);
                     return (
@@ -279,6 +286,7 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
                     );
                   })}
                 </div>
+                </div>
               </Step>
             );
           })}
@@ -288,7 +296,8 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
           const radio = g.maxSelect === 1;
           return (
             <Step key={g.id} n={++step} title={g.name} hint={g.minSelect > 0 ? `Obrigatório · escolha ${g.minSelect === g.maxSelect ? g.minSelect : `de ${g.minSelect} a ${g.maxSelect}`}` : radio ? "Opcional" : `Opcional · até ${g.maxSelect}`}>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="@container">
+              <div className="grid gap-2 @md:grid-cols-2">
                 {radio && g.minSelect === 0 && <ChoiceCard name={`g-${g.id}`} checked={selected.length === 0} onSelect={() => setOptionIds((cur) => cur.filter((id) => !g.options.some((o) => o.id === id)))} title={g.kind === "crust" ? "Sem borda recheada" : "Nenhum"} />}
                 {g.options.map((o) => (
                   <ChoiceCard
@@ -302,6 +311,7 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
                     right={`+ ${formatMoney(optionPrice(o, sizeId))}`}
                   />
                 ))}
+              </div>
               </div>
             </Step>
           );

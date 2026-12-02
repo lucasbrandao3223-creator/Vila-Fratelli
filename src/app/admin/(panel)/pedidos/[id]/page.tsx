@@ -186,7 +186,13 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
               {s.automation.enabled && (
                 <p className="mb-4 rounded-2xl bg-basil-50 px-3 py-2 text-sm text-basil-700">
                   {auto
-                    ? <>Automático: vai para <strong>{STATUS_LABELS[auto.status]}</strong> às <strong>{formatDateTime(auto.due, s.timezone).split(", ").pop()}</strong>. Você também pode avançar agora.</>
+                    ? <>
+                        Automático: vai para <strong>{STATUS_LABELS[auto.status]}</strong> às <strong>{formatDateTime(auto.due, s.timezone).split(", ").pop()}</strong>
+                        {order.scheduledFor && order.status === "confirmed"
+                          ? <>, porque o cliente agendou para <strong>{formatDateTime(order.scheduledFor, s.timezone).split(", ").pop()}</strong> (começa a preparar {s.automation.readyAfter + (order.fulfillment === "delivery" ? s.automation.deliveryMinutes : 0)} min antes para ficar pronto no horário)</>
+                          : null}
+                        . Você também pode avançar agora.
+                      </>
                     : order.status === "received" && (order.paymentMethod === "online" || order.paymentMethod === "pix") && order.paymentStatus !== "paid"
                       ? "Automático: confirma assim que o pagamento for marcado como pago."
                       : "A próxima etapa deste pedido é manual."}
