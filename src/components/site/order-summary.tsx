@@ -12,7 +12,7 @@ export function TotalsList({ quote, loading, fulfillment }: { quote: ClientQuote
       </div>
       <div className="flex justify-between text-ink-700">
         <dt>Taxa de entrega</dt>
-        <dd className="tabular-nums">{fulfillment === "pickup" ? "Grátis (retirada)" : quote.neighborhood ? formatMoney(quote.deliveryFeeCents) : "Selecione o bairro"}</dd>
+        <dd className="tabular-nums">{fulfillment === "pickup" ? "Grátis (retirada)" : quote.feeToConfirm ? "A combinar" : quote.neighborhood ? formatMoney(quote.deliveryFeeCents) : "Selecione o bairro"}</dd>
       </div>
       {quote.couponDiscountCents > 0 && (
         <div className="flex justify-between text-basil-700">
@@ -30,6 +30,7 @@ export function TotalsList({ quote, loading, fulfillment }: { quote: ClientQuote
         <dt className="text-base font-semibold">Total</dt>
         <dd className="text-2xl font-bold tabular-nums">{formatMoney(quote.totalCents)}</dd>
       </div>
+      {fulfillment !== "pickup" && quote.feeToConfirm && <p className="text-xs text-ink-500">+ taxa de entrega, que a pizzaria confirma com você pelo WhatsApp.</p>}
     </dl>
   );
 }

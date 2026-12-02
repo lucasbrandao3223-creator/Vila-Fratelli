@@ -86,12 +86,16 @@ export async function saveOrderingAction(_: AdminState, fd: FormData): Promise<A
   const minOrder = parseMoney(String(fd.get("minOrder") || "0"));
   if (minOrder === null || minOrder < 0) return { error: "Pedido mínimo inválido.", fields: { minOrder: "Valor inválido." } };
   const pickupEta = String(fd.get("pickupEta") ?? "").trim();
+  const openFeeRaw = String(fd.get("openDeliveryFee") ?? "").trim();
+  const openFee = openFeeRaw ? parseMoney(openFeeRaw.replace(/^r\$\s*/i, "")) : null;
+  if (openFeeRaw && (openFee === null || openFee < 0 || openFee > 100000)) return { error: "Taxa de entrega inválida.", fields: { openDeliveryFee: "Valor inválido." } };
   const ordering = {
     ...s.ordering,
     deliveryEnabled: bool(fd, "deliveryEnabled"),
     pickupEnabled: bool(fd, "pickupEnabled"),
     pickupEtaMinutes: pickupEta ? n("pickupEta", 0, 600, 30) : null,
     minOrderCents: minOrder,
+    openDeliveryFeeCents: fd.has("openDeliveryFee") ? openFee : s.ordering.openDeliveryFeeCents,
     schedulingEnabled: bool(fd, "schedulingEnabled"),
     schedulingMaxDays: n("schedulingMaxDays", 0, 14, 2),
     schedulingLeadMinutes: n("schedulingLeadMinutes", 0, 1440, 60),

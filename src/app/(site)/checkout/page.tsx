@@ -35,6 +35,7 @@ export default async function CheckoutPage() {
       <CheckoutForm
         user={user ? { name: user.name, email: user.email, phone: user.phone ?? "", preferences: user.preferences } : null}
         addresses={addresses.filter((a) => a.neighborhoodId && neighborhoods.some((n) => n.id === a.neighborhoodId)).map((a) => ({ id: a.id, label: a.label, cep: a.cep ?? "", street: a.street, number: a.number, complement: a.complement ?? "", neighborhoodId: a.neighborhoodId!, reference: a.reference ?? "", isDefault: a.isDefault }))}
+        openDeliveryFeeCents={s.ordering.openDeliveryFeeCents}
         neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents, eta: n.etaMinMinutes && n.etaMaxMinutes ? `${n.etaMinMinutes}–${n.etaMaxMinutes} min` : null }))}
         deliveryEnabled={s.ordering.deliveryEnabled}
         pickupEnabled={s.ordering.pickupEnabled}

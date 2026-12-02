@@ -48,6 +48,8 @@ export const quoteSchema = z.object({
   items: z.array(lineConfigSchema).max(50, "Carrinho com itens demais."),
   fulfillment: z.enum(["delivery", "pickup"]).optional(),
   neighborhoodId: uuid.nullish(),
+  /** bairro digitado (só vale enquanto não há bairros cadastrados) */
+  neighborhoodName: text(80).nullish(),
   couponCode: text(40).optional(),
   rewardId: uuid.nullish(),
 });
@@ -63,7 +65,8 @@ export const addressSchema = z.object({
   street: text(160).min(3, "Informe a rua."),
   number: text(20).min(1, "Informe o número."),
   complement: text(80).optional(),
-  neighborhoodId: uuid,
+  neighborhoodId: uuid.nullish(),
+  neighborhoodName: text(80).optional(),
   reference: text(120).optional(),
 });
 

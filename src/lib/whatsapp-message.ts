@@ -1,4 +1,5 @@
 import { formatMoney, formatPhone } from "./utils";
+import { deliveryFeeToConfirm } from "./delivery-fee";
 import { formatSlotLabel } from "./time";
 
 type Item = { name: string; quantity: number; totalCents: number; notes?: string | null; details: { sizeName?: string; options?: { name: string }[]; removedIngredients?: string[]; combo?: { label: string; flavors: string[] }[] } };
@@ -38,6 +39,7 @@ export function buildOrderWhatsappMessage(order: Order, items: Item[], opts: { t
   L.push("");
   L.push(`Subtotal: ${formatMoney(order.subtotalCents)}`);
   if (order.deliveryFeeCents) L.push(`Entrega: ${formatMoney(order.deliveryFeeCents)}`);
+  else if (order.fulfillment === "delivery" && deliveryFeeToConfirm(order)) L.push("Entrega: a combinar");
   if (order.discountCents) L.push(`Descontos: -${formatMoney(order.discountCents)}`);
   L.push(`*Total: ${formatMoney(order.totalCents)}*`);
   L.push("");

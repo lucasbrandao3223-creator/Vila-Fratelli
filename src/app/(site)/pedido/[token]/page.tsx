@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { deliveryFeeToConfirm } from "@/lib/delivery-fee";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { CheckCircle2, MapPin, Store, CalendarClock, Wallet, MessageCircle, Repeat } from "lucide-react";
@@ -147,10 +148,10 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 <dt>Subtotal</dt>
                 <dd className="tabular-nums">{formatMoney(order.subtotalCents)}</dd>
               </div>
-              {order.deliveryFeeCents > 0 && (
+              {(order.deliveryFeeCents > 0 || deliveryFeeToConfirm(order)) && (
                 <div className="flex justify-between text-ink-600">
                   <dt>Entrega</dt>
-                  <dd className="tabular-nums">{formatMoney(order.deliveryFeeCents)}</dd>
+                  <dd className="tabular-nums">{order.deliveryFeeCents > 0 ? formatMoney(order.deliveryFeeCents) : "A combinar"}</dd>
                 </div>
               )}
               {order.discountCents > 0 && (

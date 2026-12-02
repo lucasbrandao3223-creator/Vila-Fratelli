@@ -65,7 +65,7 @@ export function CouponBox({ code, status }: { code?: string; status: { ok: boole
   );
 }
 
-export function CartView({ neighborhoods, deliveryEnabled, pickupEnabled, upsell, whatsapp }: { neighborhoods: { id: string; name: string; feeCents: number; eta?: string | null }[]; deliveryEnabled: boolean; pickupEnabled: boolean; upsell: MenuProduct[]; whatsapp?: string }) {
+export function CartView({ neighborhoods, deliveryEnabled, pickupEnabled, upsell, whatsapp, openDeliveryFeeCents = null }: { neighborhoods: { id: string; name: string; feeCents: number; eta?: string | null }[]; deliveryEnabled: boolean; pickupEnabled: boolean; upsell: MenuProduct[]; whatsapp?: string; openDeliveryFeeCents?: number | null }) {
   const state = useCart();
   const hydrated = useCartHydrated();
   const fulfillment = state.fulfillment ?? (deliveryEnabled ? "delivery" : "pickup");
@@ -172,7 +172,10 @@ export function CartView({ neighborhoods, deliveryEnabled, pickupEnabled, upsell
                 />
               </div>
             ) : (
-              <Alert tone="warning">Nenhum bairro de entrega cadastrado ainda. {pickupEnabled ? "Escolha retirada no local." : ""}</Alert>
+              <p className="rounded-2xl bg-cream-100 p-3 text-sm text-ink-700">
+                Você informa o endereço e o bairro na finalização.{" "}
+                {openDeliveryFeeCents == null ? "A taxa de entrega é confirmada pela pizzaria pelo WhatsApp." : `Taxa de entrega: ${formatMoney(openDeliveryFeeCents)}.`}
+              </p>
             ))}
           <CouponBox code={state.couponCode} status={quote?.coupon ?? null} />
           <TotalsList quote={quote} loading={loading} fulfillment={fulfillment} />

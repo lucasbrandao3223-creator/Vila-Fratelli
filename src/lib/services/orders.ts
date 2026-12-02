@@ -1,4 +1,5 @@
 import "server-only";
+import { FEE_TO_CONFIRM_NOTE } from "@/lib/delivery-fee";
 import { and, asc, eq, ne, or, sql } from "drizzle-orm";
 import { db, schema, type Tx } from "@/lib/db";
 import { priceLine, evaluateCoupon, computeTotal, type PricedLine } from "@/lib/pricing/engine";
@@ -31,7 +32,10 @@ export type QuoteResult = {
   minOrderCents: number;
   coupon: { code: string; description: string | null; ok: boolean; error?: string; freeDelivery?: boolean } | null;
   reward: { id: string; name: string; pointsCost: number; ok: boolean; error?: string } | null;
-  neighborhood: { id: string; name: string; feeCents: number; etaMinMinutes: number | null; etaMaxMinutes: number | null } | null;
+  /** id é null quando não há bairros cadastrados e o cliente digitou o bairro */
+  neighborhood: { id: string | null; name: string; feeCents: number; etaMinMinutes: number | null; etaMaxMinutes: number | null } | null;
+  /** taxa de entrega ainda a combinar com a pizzaria (entrega sem bairros cadastrados e sem taxa padrão) */
+  feeToConfirm: boolean;
   loyaltyBalance: number | null;
   errors: string[];
 };
@@ -82,9 +86,19 @@ export async function quoteOrder(input: QuoteInput, user: SessionUser | null, op
   let deliveryFeeCents = 0;
   let minOrderCents = settings.ordering.minOrderCents;
   let neighborhood: QuoteResult["neighborhood"] = null;
+  let feeToConfirm = false;
   if (input.fulfillment === "delivery") {
     if (!settings.ordering.deliveryEnabled) errors.push("Entrega indisponível no momento.");
-    if (input.neighborhoodId) {
+    if (neighborhoods.length === 0) {
+      // ainda sem bairros cadastrados: aceita o bairro digitado, com a taxa padrão ou a combinar
+      const name = input.neighborhoodName?.trim().replace(/\s+/g, " ");
+      const fee = settings.ordering.openDeliveryFeeCents;
+      feeToConfirm = fee == null;
+      if (name && name.length >= 2) {
+        neighborhood = { id: null, name, feeCents: fee ?? 0, etaMinMinutes: null, etaMaxMinutes: null };
+        deliveryFeeCents = fee ?? 0;
+      }
+    } else if (input.neighborhoodId) {
       const n = neighborhoods.find((x) => x.id === input.neighborhoodId);
       if (!n) errors.push("Não entregamos neste bairro no momento.");
       else {
@@ -138,7 +152,7 @@ export async function quoteOrder(input: QuoteInput, user: SessionUser | null, op
   const { discountCents, totalCents } = computeTotal({ subtotalCents, deliveryFeeCents, discountCents: couponDiscountCents + rewardDiscountCents });
   if (okLines.length > 0 && subtotalCents < minOrderCents) errors.push(`O pedido mínimo é de ${formatMoney(minOrderCents)}.`);
 
-  return { lines, subtotalCents, deliveryFeeCents, couponDiscountCents, rewardDiscountCents, discountCents, totalCents, minOrderCents, coupon, reward, neighborhood, loyaltyBalance, errors };
+  return { lines, subtotalCents, deliveryFeeCents, couponDiscountCents, rewardDiscountCents, discountCents, totalCents, minOrderCents, coupon, reward, neighborhood, feeToConfirm, loyaltyBalance, errors };
 }
 
 export type CreateOrderResult =
@@ -188,13 +202,13 @@ export async function createOrder(input: CheckoutInput, user: SessionUser | null
   try {
     const created = await db.transaction(async (tx) => {
       const quote = await quoteOrder(
-        { items: input.items, fulfillment: input.fulfillment, neighborhoodId: input.address?.neighborhoodId ?? null, couponCode: input.couponCode, rewardId: input.rewardId },
+        { items: input.items, fulfillment: input.fulfillment, neighborhoodId: input.address?.neighborhoodId ?? null, neighborhoodName: input.address?.neighborhoodName ?? null, couponCode: input.couponCode, rewardId: input.rewardId },
         user,
         { phone: input.customer.phone, ex: tx, lockCoupon: true },
       );
       const bad = quote.lines.find((l) => !l.ok);
       if (bad && !bad.ok) throw new CheckoutError(`Item do carrinho: ${bad.error}`);
-      if (input.fulfillment === "delivery" && !quote.neighborhood) throw new CheckoutError("Selecione um bairro atendido.", "address.neighborhoodId");
+      if (input.fulfillment === "delivery" && !quote.neighborhood) throw new CheckoutError(input.address?.neighborhoodId ? "Não entregamos neste bairro no momento." : "Informe o seu bairro.", "address.neighborhoodId");
       if (quote.errors.length) throw new CheckoutError(quote.errors[0]!);
       if (quote.coupon && !quote.coupon.ok) throw new CheckoutError(quote.coupon.error ?? "Cupom inválido.", "couponCode");
       if (quote.reward && !quote.reward.ok) throw new CheckoutError(quote.reward.error ?? "Recompensa inválida.", "rewardId");
@@ -235,7 +249,7 @@ export async function createOrder(input: CheckoutInput, user: SessionUser | null
           couponCode: quote.coupon?.ok ? quote.coupon.code : null,
           loyaltyRewardName: quote.reward?.ok ? quote.reward.name : null,
           loyaltyPointsSpent: quote.reward?.ok ? quote.reward.pointsCost : 0,
-          notes: input.notes || null,
+          notes: (input.fulfillment === "delivery" && quote.feeToConfirm ? `${FEE_TO_CONFIRM_NOTE} ${input.notes ?? ""}`.trim() : input.notes) || null,
         })
         .returning();
       if (!order) throw new Error("Falha ao gravar pedido.");
@@ -268,7 +282,7 @@ export async function createOrder(input: CheckoutInput, user: SessionUser | null
       }
       if (quote.reward?.ok && user) await redeemPoints(tx, user.id, quote.reward.pointsCost, order.id, `Resgate: ${quote.reward.name} (pedido #${order.number})`);
 
-      if (user && input.saveAddress && a && quote.neighborhood) {
+      if (user && input.saveAddress && a && quote.neighborhood?.id) {
         const dup = await tx.query.addresses.findFirst({
           where: and(eq(schema.addresses.userId, user.id), eq(schema.addresses.street, a.street), eq(schema.addresses.number, a.number)),
         });

@@ -21,6 +21,8 @@ type Props = {
   user: { name: string; email: string; phone: string; preferences: { favoriteFulfillment?: "delivery" | "pickup"; favoritePayment?: string } } | null;
   addresses: { id: string; label: string; cep: string; street: string; number: string; complement: string; neighborhoodId: string; reference: string; isDefault: boolean }[];
   neighborhoods: { id: string; name: string; feeCents: number; eta: string | null }[];
+  /** taxa quando ainda não há bairros cadastrados (null = a combinar) */
+  openDeliveryFeeCents?: number | null;
   deliveryEnabled: boolean;
   pickupEnabled: boolean;
   whatsapp?: string;
@@ -99,6 +101,8 @@ export function CheckoutForm(props: Props) {
 
   const noOrdering = !props.status.open && props.status.slots.length === 0;
   const selectedNeighborhood = props.neighborhoods.find((n) => n.id === state.neighborhoodId);
+  // sem bairros cadastrados: o cliente digita o bairro (taxa padrão ou a combinar)
+  const openArea = props.neighborhoods.length === 0;
 
   const pickAddress = (id: string) => {
     setAddressId(id);
@@ -113,6 +117,11 @@ export function CheckoutForm(props: Props) {
   const onCepFound = (a: CepAddress) => {
     if (a.street) setAddr((x) => ({ ...x, street: a.street }));
     setErrors((e) => ({ ...e, "address.cep": "" }));
+    if (openArea) {
+      if (a.neighborhood) cart.setMeta({ neighborhoodName: a.neighborhood });
+      window.setTimeout(() => document.getElementById(a.street ? "number" : "street")?.focus(), 50);
+      return;
+    }
     const exact = props.neighborhoods.find((n) => searchKey(n.name) === searchKey(a.neighborhood));
     const similar = exact ? [exact] : a.neighborhood ? matchNeighborhoods(props.neighborhoods, a.neighborhood) : [];
     if (similar.length === 1) {
@@ -132,7 +141,7 @@ export function CheckoutForm(props: Props) {
     if (ph.length < 10 || ph.length > 11) errs["customer.phone"] = "Informe um telefone com DDD.";
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs["customer.email"] = "E-mail inválido.";
     if (fulfillment === "delivery") {
-      if (!state.neighborhoodId) errs["address.neighborhoodId"] = "Digite e escolha o seu bairro na lista.";
+      if (openArea ? (state.neighborhoodName?.trim().length ?? 0) < 2 : !state.neighborhoodId) errs["address.neighborhoodId"] = openArea ? "Informe o seu bairro." : "Digite e escolha o seu bairro na lista.";
       if (addr.street.trim().length < 3) errs["address.street"] = "Informe a rua.";
       if (!addr.number.trim()) errs["address.number"] = "Informe o número.";
     }
@@ -161,7 +170,7 @@ export function CheckoutForm(props: Props) {
           items: state.lines.map((l) => l.config),
           customer: { name: name.trim(), phone: ph, email: email.trim() || undefined },
           fulfillment,
-          address: fulfillment === "delivery" ? { cep: addr.cep || undefined, street: addr.street, number: addr.number, complement: addr.complement || undefined, neighborhoodId: state.neighborhoodId, reference: addr.reference || undefined } : undefined,
+          address: fulfillment === "delivery" ? { cep: addr.cep || undefined, street: addr.street, number: addr.number, complement: addr.complement || undefined, neighborhoodId: openArea ? undefined : state.neighborhoodId, neighborhoodName: openArea ? state.neighborhoodName?.trim() : undefined, reference: addr.reference || undefined } : undefined,
           scheduledFor: when === "scheduled" ? slot : null,
           paymentMethod: method,
           changeForCents,
@@ -254,7 +263,11 @@ export function CheckoutForm(props: Props) {
 
           {fulfillment === "delivery" && (
             <div className="mt-5 space-y-4">
-              {props.neighborhoods.length === 0 && <Alert tone="warning">Ainda não há bairros de entrega cadastrados.</Alert>}
+              {openArea && (
+                <p className="rounded-2xl bg-cream-100 p-3 text-sm text-ink-700">
+                  {props.openDeliveryFeeCents == null ? "A taxa de entrega é confirmada pela pizzaria pelo WhatsApp, junto com o pedido." : `Taxa de entrega: ${formatMoney(props.openDeliveryFeeCents)}.`}
+                </p>
+              )}
               {props.addresses.length > 0 && (
                 <Field label="Endereço" htmlFor="addressId">
                   <Select id="addressId" value={addressId} onChange={(e) => pickAddress(e.target.value)}>
@@ -272,6 +285,16 @@ export function CheckoutForm(props: Props) {
                   <CepFinder id="cep" value={addr.cep} onChange={(cep) => setAddr((x) => ({ ...x, cep }))} onFound={onCepFound} city={props.storeCity} uf={props.storeUf} invalid={!!err("address.cep")} />
                 </Field>
                 <Field label="Bairro" htmlFor="neighborhood" error={err("address.neighborhoodId")} required className="sm:col-span-4">
+                  {openArea ? (
+                    <Input
+                      id="neighborhood"
+                      autoComplete="address-level3"
+                      value={state.neighborhoodName ?? ""}
+                      onChange={(e) => cart.setMeta({ neighborhoodName: e.target.value })}
+                      aria-invalid={!!err("address.neighborhoodId")}
+                      maxLength={80}
+                    />
+                  ) : (
                   <NeighborhoodPicker
                     id="neighborhood"
                     neighborhoods={props.neighborhoods}
@@ -281,6 +304,7 @@ export function CheckoutForm(props: Props) {
                     whatsapp={props.whatsapp}
                     pickupEnabled={props.pickupEnabled}
                   />
+                  )}
                   {cepHood && !state.neighborhoodId && (
                     <p className="mt-1.5 rounded-2xl bg-cream-100 p-3 text-sm text-ink-700" role="status">
                       Pelo CEP, seu bairro é <strong>{cepHood}</strong>. Ele não apareceu na nossa lista de entrega — procure acima com outro nome

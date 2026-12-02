@@ -13,7 +13,8 @@ export type ClientQuote = {
   minOrderCents: number;
   coupon: { code: string; description: string | null; ok: boolean; error?: string; freeDelivery?: boolean } | null;
   reward: { id: string; name: string; pointsCost: number; ok: boolean; error?: string } | null;
-  neighborhood: { id: string; name: string; feeCents: number; etaMinMinutes: number | null; etaMaxMinutes: number | null } | null;
+  neighborhood: { id: string | null; name: string; feeCents: number; etaMinMinutes: number | null; etaMaxMinutes: number | null } | null;
+  feeToConfirm?: boolean;
   loyaltyBalance: number | null;
   errors: string[];
 };
@@ -28,6 +29,7 @@ export function useQuote(state: CartState, enabled: boolean) {
     items: state.lines.map((l) => l.config),
     fulfillment: state.fulfillment,
     neighborhoodId: state.fulfillment === "delivery" ? state.neighborhoodId : null,
+    neighborhoodName: state.fulfillment === "delivery" ? state.neighborhoodName || null : null,
     couponCode: state.couponCode,
     rewardId: state.rewardId,
   });

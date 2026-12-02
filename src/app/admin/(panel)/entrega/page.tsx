@@ -59,6 +59,9 @@ export default async function DeliveryAdmin() {
             <Field label="Pedido mínimo geral (R$)" htmlFor="mo" hint="Cada bairro pode ter um mínimo maior.">
               <Input id="mo" name="minOrder" inputMode="decimal" defaultValue={o.minOrderCents ? centsToInput(o.minOrderCents) : ""} />
             </Field>
+            <Field label="Taxa de entrega sem bairros (R$)" htmlFor="odf" hint="Vale enquanto não houver bairros cadastrados: o cliente digita o bairro. Em branco = taxa a combinar pelo WhatsApp.">
+              <Input id="odf" name="openDeliveryFee" inputMode="decimal" defaultValue={o.openDeliveryFeeCents != null ? centsToInput(o.openDeliveryFeeCents) : ""} placeholder="A combinar" />
+            </Field>
             <Field label="Prazo para retirada (min)" htmlFor="pe" hint="Opcional">
               <Input id="pe" name="pickupEta" type="number" min={0} defaultValue={o.pickupEtaMinutes ?? ""} />
             </Field>
@@ -93,7 +96,7 @@ export default async function DeliveryAdmin() {
         </ActionForm>
       </Panel>
 
-      <Panel title="Bairros atendidos" description="Só é possível finalizar entregas para bairros ativos. Taxa 0 = entrega grátis.">
+      <Panel title="Bairros atendidos" description="Só é possível finalizar entregas para bairros ativos. Taxa 0 = entrega grátis. Enquanto não houver nenhum bairro cadastrado, o cliente digita o bairro e paga a “Taxa de entrega sem bairros” (em Regras de pedido).">
         <div className="space-y-3 divide-y divide-ink-200/60">
           {[...hoods, null].map((n) => (
             <div key={n?.id ?? "new"} className="flex flex-wrap items-end gap-2 pt-3 first:pt-0">

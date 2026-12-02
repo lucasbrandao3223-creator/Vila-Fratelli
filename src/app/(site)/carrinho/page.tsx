@@ -19,6 +19,7 @@ export default async function CartPage() {
       <h1 className="mt-3 text-4xl font-semibold text-ink-900 sm:text-5xl">Carrinho</h1>
       {s.legal.sellsAlcohol && <p className="mt-3 text-sm font-semibold text-ink-700">Venda de bebidas alcoólicas proibida para menores de 18 anos.</p>}
       <CartView
+        openDeliveryFeeCents={s.ordering.openDeliveryFeeCents}
         neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents, eta: n.etaMinMinutes && n.etaMaxMinutes ? `${n.etaMinMinutes}–${n.etaMaxMinutes} min` : null }))}
         whatsapp={s.contact.whatsapp}
         deliveryEnabled={s.ordering.deliveryEnabled}

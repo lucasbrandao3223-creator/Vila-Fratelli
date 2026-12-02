@@ -47,6 +47,8 @@ export const settingsSchema = z.object({
       pickupEnabled: z.boolean().default(true),
       pickupEtaMinutes: z.number().int().min(0).max(600).nullable().default(null),
       minOrderCents: z.number().int().min(0).default(0),
+      /** Sem bairros cadastrados, o cliente digita o bairro e paga esta taxa (null = taxa a combinar). */
+      openDeliveryFeeCents: z.number().int().min(0).max(100000).nullable().default(null),
       schedulingEnabled: z.boolean().default(false),
       schedulingMaxDays: z.number().int().min(0).max(14).default(2),
       schedulingLeadMinutes: z.number().int().min(0).max(1440).default(60),

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import postgres from "postgres";
 import { adminLogin } from "./helpers";
 
 // Roda por último: troca o cardápio de exemplo pelo cardápio real.
@@ -145,4 +146,49 @@ test("avisar cliente no WhatsApp com a mensagem da etapa", async ({ browser }) =
   expect(href).toMatch(/wa\.me\/55\d+/);
   expect(href).toMatch(/Olá, .+! Aqui é da Vila Fratelli/);
   expect(href).toContain("/pedido/");
+});
+
+test("sem bairros cadastrados: o cliente digita o bairro e a taxa fica a combinar (ou a taxa padrão)", async ({ page, browser }) => {
+  const sql = postgres(process.env.E2E_DATABASE_URL!, { max: 1, onnotice: () => {} });
+  await sql`update neighborhoods set active = false`;
+  try {
+    await page.route("https://viacep.com.br/ws/13184210/json/", (r) => r.fulfill({ json: { cep: "13184-210", logradouro: "Avenida Santana", bairro: "Jardim Amanda", localidade: "Hortolândia", uf: "SP" } }));
+    await page.goto("/cardapio");
+    await page.getByRole("tab", { name: "Refrigerantes e Água" }).click();
+    await page.getByRole("button", { name: /^Adicionar .* ao carrinho$/ }).first().click();
+    await page.goto("/carrinho");
+    const delivery = page.getByRole("radio", { name: "Entrega" });
+    if (await delivery.count()) await delivery.click();
+    await expect(page.getByText("Você informa o endereço e o bairro na finalização.")).toBeVisible();
+    await expect(page.getByText("Nenhum bairro de entrega cadastrado")).toHaveCount(0);
+    await page.getByRole("link", { name: "Finalizar pedido" }).click();
+
+    await page.getByRole("radio", { name: /Entrega/ }).first().click();
+    await page.getByLabel("Nome completo").fill("Cliente Sem Bairro");
+    await page.getByLabel("Telefone / WhatsApp").fill("11987650333");
+    await page.getByLabel("CEP").fill("13184210");
+    await expect(page.getByLabel("Bairro")).toHaveValue("Jardim Amanda"); // veio do CEP, dá para editar
+    await page.getByLabel("Número").fill("100");
+    await expect(page.getByRole("complementary").getByText("A combinar")).toBeVisible();
+    await page.getByRole("radio", { name: /Dinheiro/ }).check();
+    await page.getByRole("button", { name: /Confirmar pedido/ }).click();
+    await expect(page).toHaveURL(/\/pedido\//);
+    await expect(page.getByText("A combinar")).toBeVisible();
+
+    // a pizzaria define uma taxa padrão no painel
+    const admin = await (await browser.newContext()).newPage();
+    await adminLogin(admin);
+    await admin.goto("/admin/entrega");
+    await admin.getByLabel("Taxa de entrega sem bairros (R$)").fill("7,00");
+    await admin.getByRole("button", { name: "Salvar regras" }).click();
+    await expect(admin.getByText("Regras de pedido salvas.")).toBeVisible();
+    await page.goto("/cardapio");
+    await page.getByRole("tab", { name: "Refrigerantes e Água" }).click();
+    await page.getByRole("button", { name: /^Adicionar .* ao carrinho$/ }).first().click();
+    await page.goto("/carrinho");
+    await expect(page.getByText("Taxa de entrega: R$ 7,00.")).toBeVisible();
+  } finally {
+    await sql`update neighborhoods set active = true`;
+    await sql.end();
+  }
 });

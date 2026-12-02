@@ -17,6 +17,8 @@ export type CartState = {
   rewardId?: string;
   fulfillment?: "delivery" | "pickup";
   neighborhoodId?: string;
+  /** bairro digitado quando a pizzaria ainda não cadastrou bairros */
+  neighborhoodName?: string;
 };
 
 const KEY = "vf_cart_v1";
@@ -40,6 +42,7 @@ function sanitize(raw: unknown): CartState {
     rewardId: typeof r.rewardId === "string" ? r.rewardId : undefined,
     fulfillment: r.fulfillment === "delivery" || r.fulfillment === "pickup" ? r.fulfillment : undefined,
     neighborhoodId: typeof r.neighborhoodId === "string" ? r.neighborhoodId : undefined,
+    neighborhoodName: typeof r.neighborhoodName === "string" ? r.neighborhoodName.slice(0, 80) : undefined,
   };
 }
 
@@ -138,7 +141,7 @@ export const cart = {
     set({ ...state, ...meta });
   },
   clear() {
-    set({ lines: [], fulfillment: state.fulfillment, neighborhoodId: state.neighborhoodId });
+    set({ lines: [], fulfillment: state.fulfillment, neighborhoodId: state.neighborhoodId, neighborhoodName: state.neighborhoodName });
   },
   count: (s: CartState) => s.lines.reduce((a, l) => a + l.config.quantity, 0),
 };
