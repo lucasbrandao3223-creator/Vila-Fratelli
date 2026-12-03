@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/field";
  * - Cookies essenciais (sessão, carrinho) não dependem de consentimento.
  * - Medição (Google Analytics / Tag Manager) e publicidade (Meta Pixel) só carregam após o aceite,
  *   cada categoria separadamente. A escolha pode ser alterada a qualquer momento pelo rodapé.
- * - Nada é exibido se nenhuma ferramenta estiver configurada no painel.
+ * - Sem nenhuma ferramenta configurada no painel, mostra só um aviso informativo ("Entendi"): o site usa apenas cookies essenciais.
  */
 export type Consent = { analytics: boolean; marketing: boolean };
 
@@ -43,6 +43,15 @@ function readRaw(): string | null {
 function parse(raw: string | null): Consent | null {
   const m = raw?.match(/^a([01])m([01])$/);
   return m ? { analytics: m[1] === "1", marketing: m[2] === "1" } : null;
+}
+/** Ciência do aviso quando só há cookies essenciais. Não vale como consentimento: se ferramentas forem ligadas depois, o aviso completo aparece. */
+const NOTICE_SEEN = "seen";
+function saveRaw(raw: string) {
+  try {
+    localStorage.setItem(KEY, raw);
+  } catch {}
+  memory = raw;
+  listeners.forEach((l) => l());
 }
 function save(c: Consent) {
   const raw = `a${c.analytics ? 1 : 0}m${c.marketing ? 1 : 0}`;
@@ -81,7 +90,32 @@ export function Analytics({ ga4Id, gtmId, metaPixelId }: { ga4Id?: string; gtmId
     window.addEventListener(OPEN_EVENT, open);
     return () => window.removeEventListener(OPEN_EVENT, open);
   }, []);
-  if ((!hasAnalytics && !hasMarketing) || raw === "loading") return null;
+  if (raw === "loading") return null;
+  if (!hasAnalytics && !hasMarketing) {
+    if (!editing && raw !== null) return null;
+    return (
+      <div role="dialog" aria-label="Aviso de cookies" className="fixed inset-x-3 bottom-3 z-[90] mx-auto flex max-w-2xl animate-fade-up items-center gap-3 rounded-2xl border border-ink-200 bg-paper py-2.5 pr-2.5 pl-4 shadow-lift">
+        <p className="text-xs leading-snug text-ink-700 sm:text-sm">
+          Usamos apenas cookies essenciais (carrinho e login), sem propaganda nem rastreamento.{" "}
+          <Link href="/cookies" className="font-semibold whitespace-nowrap text-rosso-600 underline underline-offset-4">
+            Política de cookies
+          </Link>
+        </p>
+        <div className="shrink-0">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setEditing(false);
+              saveRaw(NOTICE_SEEN);
+            }}
+          >
+            Entendi
+          </Button>
+        </div>
+      </div>
+    );
+  }
   const consent = parse(raw);
   const showBanner = editing || consent === null;
   const decide = (c: Consent) => {

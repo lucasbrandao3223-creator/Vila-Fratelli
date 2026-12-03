@@ -86,9 +86,18 @@ test("páginas legais e rodapé", async ({ page }) => {
     await expect(page.getByText(/Última atualização/)).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Políticas" }).getByRole("link", { name: title })).toBeVisible();
   }
-  // sem ferramentas de medição configuradas, não há aviso nem botão de cookies
+  // sem ferramentas de medição configuradas: só o aviso informativo (sem aceitar/recusar) e nenhum botão de preferências
   await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Preferências de cookies" })).toHaveCount(0);
+  await page.evaluate(() => localStorage.removeItem("vf_consent_v2"));
+  await page.reload();
+  const notice = page.getByRole("dialog", { name: "Aviso de cookies" });
+  await expect(notice).toContainText("apenas cookies essenciais");
+  await notice.getByRole("button", { name: "Entendi" }).click();
+  await expect(notice).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(notice).toHaveCount(0);
 });
 
 test("aviso de cookies: recusar, personalizar e mudar de ideia", async ({ page, browser }) => {
