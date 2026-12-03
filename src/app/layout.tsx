@@ -4,6 +4,7 @@ import { ToastProvider } from "@/components/ui/toast";
 import { getSettings } from "@/lib/services/settings";
 import { parseSettings } from "@/lib/settings-schema";
 import { SITE_URL } from "@/lib/env";
+import { defaultDescription, defaultKeywords } from "@/lib/seo";
 import "./globals.css";
 
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display-face", axes: ["opsz"], display: "swap", preload: false });
@@ -13,12 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
   // Sem banco (ex.: build em CI), usa os padrões em vez de quebrar a página
   const s = await getSettings().catch(() => parseSettings({}));
   const title = s.seo.title || `${s.store.name} — ${s.store.slogan}`;
-  const description = s.seo.description || "Pizzas preparadas com ingredientes selecionados. Peça online para entrega ou retirada.";
+  const description = s.seo.description || defaultDescription(s);
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s | ${s.store.shortName}` },
     description,
-    keywords: s.seo.keywords ? s.seo.keywords.split(",").map((k) => k.trim()) : undefined,
+    keywords: s.seo.keywords ? s.seo.keywords.split(",").map((k) => k.trim()) : defaultKeywords(s),
     applicationName: s.store.name,
     openGraph: { type: "website", locale: "pt_BR", siteName: s.store.name, title, description, images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: s.store.name }] },
     twitter: { card: "summary_large_image", title, description, images: ["/images/og-default.jpg"] },

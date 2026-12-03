@@ -2,6 +2,19 @@ import type { Settings } from "./settings-schema";
 import type { HoursRow } from "./hours";
 import { SITE_URL } from "./env";
 
+/** Descrição padrão para o Google quando o painel não tem uma: cita cidade, delivery e retirada (o que as pessoas buscam). */
+export function defaultDescription(s: Settings) {
+  const where = s.address.city ? ` em ${s.address.city}${s.address.state ? `-${s.address.state}` : ""}` : "";
+  const modes = [s.ordering.deliveryEnabled && "delivery", s.ordering.pickupEnabled && "retirada no balcão"].filter(Boolean).join(" e ");
+  return `${s.store.name}${where}: pizzas, lanches, porções e bebidas${modes ? ` com ${modes}` : ""}. Veja o cardápio com preços e peça online.`.slice(0, 170);
+}
+
+/** Palavras-chave padrão (as buscas mais comuns de quem procura pizzaria na cidade). */
+export function defaultKeywords(s: Settings) {
+  const c = s.address.city;
+  return ["pizzaria", "pizza delivery", "pedir pizza online", s.store.shortName, ...(c ? [`pizzaria em ${c}`, `pizza ${c}`, `delivery ${c}`] : [])];
+}
+
 const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 /** Dados estruturados schema.org/Restaurant — só inclui o que foi configurado (nada inventado). */
