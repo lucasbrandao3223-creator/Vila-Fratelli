@@ -50,7 +50,7 @@ async function factualAbout(s: Settings) {
   const hhmm = (t: string) => t.replace(/^0?(\d{1,2}):00$/, "$1h").replace(/^0?(\d{1,2}):(\d{2})$/, "$1h$2");
   const groups = groupHours(hours);
   const when = groups.length === 1 && groups[0]!.label === "Seg a Dom" ? [`todos os dias, ${groups[0]!.text.split(", ").map((r) => `das ${r.split("–").map(hhmm).join(" às ")}`).join(" e ")}`] : groups.filter((g) => g.text !== "Fechado").map((g) => `${g.label.toLocaleLowerCase("pt-BR")}, ${g.text.split(", ").map((r) => `das ${r.split("–").map(hhmm).join(" às ")}`).join(" e ")}`);
-  lines.push(`A ${s.store.name}${address ? ` fica em ${address.replace(/ · /g, ", ")}` : ""}.${hours.length ? ` Atendemos ${when.join("; ")}.` : ""}`);
+  lines.push(`A ${s.store.name}${address ? ` fica ${/^(rua|avenida|av\.|alameda|travessa|estrada|rodovia|praça)/i.test(address) ? "na" : "em"} ${address.replace(/ · /g, ", ")}` : ""}.${hours.length ? ` Atendemos ${when.join("; ")}.` : ""}`);
   lines.push(
     `No cardápio, pizzas salgadas e doces${sizes.length ? ` nos tamanhos ${sizes.map((z) => z.name.toLocaleLowerCase("pt-BR")).join(", ").replace(/, ([^,]*)$/, " e $1")}` : ""}, com meio a meio e bordas recheadas${others.length ? `, além de ${others.slice(0, 8).join(", ").replace(/, ([^,]*)$/, " e $1")}` : ""}.`,
   );

@@ -96,7 +96,10 @@ export default async function DeliveryAreasPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-4 rounded-2xl bg-cream-100 p-4 text-ink-700">A lista de bairros atendidos será publicada em breve. Enquanto isso, fale com a pizzaria pelo WhatsApp.</p>
+            <p className="mt-4 rounded-2xl bg-cream-100 p-4 text-ink-700">
+              Entregamos {s.address.city ? `em ${s.address.city}` : "na região"}. Na finalização do pedido você informa o endereço e o bairro,{" "}
+              {s.ordering.openDeliveryFeeCents != null ? `e a taxa de entrega é de ${s.ordering.openDeliveryFeeCents ? formatMoney(s.ordering.openDeliveryFeeCents) : "R$ 0,00 (grátis)"}.` : "e a pizzaria confirma a taxa de entrega com você pelo WhatsApp."}
+            </p>
           )}
         </section>
       </div>

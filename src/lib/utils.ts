@@ -66,6 +66,25 @@ export function normalizeText(s: string) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 }
 
+/**
+ * Texto para busca: além de acentos, ignora as grafias diferentes que o cliente digita
+ * ("mussarela", "muçarela", "muzzarela", "mozarela"; "calabreza"; "file"/"filet").
+ */
+export function searchText(s: string) {
+  return s
+    .toLowerCase()
+    .replace(/ç/g, "s")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/z/g, "s")
+    .replace(/c(?=[ei])/g, "s")
+    .replace(/([a-z])\1+/g, "$1")
+    .replace(/\bmos/g, "mus")
+    .replace(/\bmucar/g, "musar")
+    .replace(/\bfilet\b/g, "file")
+    .trim();
+}
+
 export function pluralize(n: number, one: string, many: string) {
   return `${n} ${n === 1 ? one : many}`;
 }

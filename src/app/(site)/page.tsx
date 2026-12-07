@@ -84,7 +84,7 @@ export default async function HomePage() {
                 Conhecer cardápio
               </LinkButton>
             </div>
-            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-ink-200/70 pt-6 text-sm">
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-ink-200/70 pt-6 pr-16 text-sm sm:pr-0">
               <div>
                 <dt className="text-ink-500">Entrega</dt>
                 <dd className="mt-1 font-semibold text-ink-900">{s.ordering.deliveryEnabled ? "Disponível" : "Indisponível"}</dd>
@@ -93,10 +93,17 @@ export default async function HomePage() {
                 <dt className="text-ink-500">Retirada</dt>
                 <dd className="mt-1 font-semibold text-ink-900">{s.ordering.pickupEnabled ? "No balcão" : "Indisponível"}</dd>
               </div>
-              <div>
-                <dt className="text-ink-500">Avaliação</dt>
-                <dd className="mt-1 font-semibold text-ink-900">{stats.count ? `${stats.average.toFixed(1)} ★ (${stats.count})` : "Seja o 1º"}</dd>
-              </div>
+              {stats.count ? (
+                <div>
+                  <dt className="text-ink-500">Avaliação</dt>
+                  <dd className="mt-1 font-semibold text-ink-900">{`${stats.average.toFixed(1)} ★ (${stats.count})`}</dd>
+                </div>
+              ) : (
+                <div>
+                  <dt className="text-ink-500">Pagamento</dt>
+                  <dd className="mt-1 font-semibold text-ink-900">{(s.payments.pixEnabled || s.payments.pixOnDeliveryEnabled) && s.payments.cardOnDeliveryEnabled ? "Pix e cartão" : "Na entrega"}</dd>
+                </div>
+              )}
             </dl>
           </div>
 
@@ -253,7 +260,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ───────── Avaliações ───────── */}
+      {/* ───────── Avaliações (só aparece quando já há avaliações publicadas) ───────── */}
+      {reviews.length > 0 && (
       <section className="container-page py-20 md:py-24">
         <SectionHeading
           eyebrow="Avaliações"
@@ -261,7 +269,6 @@ export default async function HomePage() {
           description={stats.count ? `Nota média ${stats.average.toFixed(1)} de 5, com base em ${stats.count} ${stats.count === 1 ? "avaliação" : "avaliações"} de pedidos entregues.` : undefined}
           action={stats.count ? <LinkButton href="/avaliacoes" variant="secondary" size="sm">Ver todas</LinkButton> : undefined}
         />
-        {reviews.length ? (
           <div className="grid gap-5 md:grid-cols-3">
             {reviews.map((r, i) => (
               <Reveal key={r.id} delay={i * 80}>
@@ -274,13 +281,8 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
-        ) : (
-          <div className="rounded-3xl border border-dashed border-cream-400 bg-paper/60 p-10 text-center">
-            <p className="font-display text-2xl text-ink-900">Ainda não temos avaliações publicadas.</p>
-            <p className="mx-auto mt-2 max-w-lg text-ink-600">Depois de receber seu pedido, você pode avaliá-lo pela página de acompanhamento. Somente clientes com pedidos entregues podem avaliar.</p>
-          </div>
-        )}
       </section>
+      )}
 
       {/* ───────── CTA ───────── */}
       <section className="container-page">

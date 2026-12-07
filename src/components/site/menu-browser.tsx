@@ -7,7 +7,7 @@ import type { MenuCategory, MenuProduct } from "@/lib/services/catalog";
 import { ProductCard } from "./product-card";
 import { EmptyState } from "@/components/ui/misc";
 import { Button } from "@/components/ui/button";
-import { cn, formatMoney, normalizeText } from "@/lib/utils";
+import { cn, formatMoney, searchText } from "@/lib/utils";
 
 const SORTS = [
   { value: "popularidade", label: "Mais populares" },
@@ -56,8 +56,8 @@ export function MenuBrowser({ products, categories, initial }: { products: MenuP
 
   const matches = (p: MenuProduct, term: string) => {
     if (!term) return true;
-    const t = normalizeText(term);
-    return normalizeText(`${p.name} ${p.description} ${p.ingredients.join(" ")} ${p.categoryName} ${p.tags.join(" ")}`).includes(t);
+    const t = searchText(term);
+    return searchText(`${p.name} ${p.description} ${p.ingredients.join(" ")} ${p.categoryName} ${p.tags.join(" ")}`).includes(t);
   };
 
   const filtered = useMemo(() => {

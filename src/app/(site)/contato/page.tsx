@@ -99,7 +99,7 @@ export default async function ContactPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-ink-500">{s.ordering.deliveryEnabled ? "Áreas de entrega em breve." : "No momento trabalhamos apenas com retirada."}</p>
+            <p className="mt-3 text-ink-500">{s.ordering.deliveryEnabled ? `Entregamos ${s.address.city ? `em ${s.address.city}` : "na região"}: informe o seu bairro na finalização do pedido.` : "No momento trabalhamos apenas com retirada."}</p>
           )}
           {s.ordering.pickupEnabled && <p className="mt-4 text-sm text-ink-500">Também é possível retirar no local.</p>}
         </section>

@@ -8,7 +8,7 @@ import { lineSummary } from "@/lib/pricing/summary";
 import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/field";
-import { cn, formatMoney, normalizeText } from "@/lib/utils";
+import { cn, formatMoney, searchText } from "@/lib/utils";
 
 type Props = {
   productId: string;
@@ -124,7 +124,7 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
   const effectiveFlavors = isHalf ? [productId, ...others].slice(0, maxFlavors) : [productId];
   const halfCandidates = Object.values(catalog.products)
     .filter((p) => p.type === "pizza" && p.allowHalf && p.id !== productId && sizeId && typeof p.prices[sizeId] === "number")
-    .filter((p) => !flavorSearch || normalizeText(p.name).includes(normalizeText(flavorSearch)))
+    .filter((p) => !flavorSearch || searchText(p.name).includes(searchText(flavorSearch)))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const config: LineConfig = {
@@ -308,7 +308,7 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
                     disabled={!radio && g.maxSelect > 0 && selected.length >= g.maxSelect}
                     onSelect={() => toggleOption(g, o.id)}
                     title={o.name}
-                    right={`+ ${formatMoney(optionPrice(o, sizeId))}`}
+                    right={optionPrice(o, sizeId) > 0 ? `+ ${formatMoney(optionPrice(o, sizeId))}` : undefined}
                   />
                 ))}
               </div>
@@ -369,7 +369,7 @@ export function Customizer({ productId, slug, imageUrl, catalog, storeOpen }: Pr
               {priced.details.options.map((o) => (
                 <div key={o.id} className="flex justify-between text-ink-600">
                   <dt>{o.name}</dt>
-                  <dd className="tabular-nums">+ {formatMoney(o.priceCents)}</dd>
+                  <dd className="tabular-nums">{o.priceCents > 0 ? `+ ${formatMoney(o.priceCents)}` : "incluso"}</dd>
                 </div>
               ))}
             </dl>

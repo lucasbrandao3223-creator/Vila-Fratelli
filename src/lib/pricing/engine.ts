@@ -257,8 +257,8 @@ export function priceLine(config: LineConfig, catalog: PricingCatalog, now: Date
     const g = catalog.groups[gid];
     if (!g) continue;
     const n = selectedByGroup.get(gid) ?? 0;
-    if (n < g.minSelect) return fail(`Escolha pelo menos ${g.minSelect} opção(ões) em "${g.name}".`);
-    if (g.maxSelect > 0 && n > g.maxSelect) return fail(`Escolha no máximo ${g.maxSelect} opção(ões) em "${g.name}".`);
+    if (n < g.minSelect) return fail(g.minSelect === 1 ? `Escolha uma opção em “${g.name}”.` : `Escolha pelo menos ${g.minSelect} opções em “${g.name}”.`);
+    if (g.maxSelect > 0 && n > g.maxSelect) return fail(g.maxSelect === 1 ? `Escolha só uma opção em “${g.name}”.` : `Escolha no máximo ${g.maxSelect} opções em “${g.name}”.`);
   }
   if (opts.length) details.options = opts;
   if (original !== unit) details.originalUnitPriceCents = original;
