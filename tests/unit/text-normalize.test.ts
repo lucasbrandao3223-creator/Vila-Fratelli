@@ -27,3 +27,17 @@ describe("correções da importação", () => {
   });
   it("corrige erro de digitação conhecido", () => expect(normalizeDescription("Contra Fiet com Ovos e Cebola, Arroz")).toBe("Contra filet com ovos e cebola, arroz"));
 });
+
+describe("descrições com maiúscula no meio da lista", () => {
+  it("deixa só a primeira palavra e as marcas com maiúscula", () => {
+    expect(normalizeDescription("Molho de tomate, Fatias de abobrinha refogadas no alho e azeite, Muçarela, Parmesão")).toBe("Molho de tomate, fatias de abobrinha refogadas no alho e azeite, muçarela, parmesão");
+    expect(normalizeDescription("Molho de tomate, Costela desfiada com cebola roxa e tomates picados, Cream cheese, Rucúla, Orégano e Azeitona")).toBe(
+      "Molho de tomate, costela desfiada com cebola roxa e tomates picados, Cream Cheese, rúcula, orégano e azeitona",
+    );
+  });
+  it("não mexe quando a única maiúscula é uma marca", () => {
+    const ok = "Molho de tomate, muçarela, frango, Catupiry, orégano, azeitona";
+    expect(normalizeDescription(ok)).toBe(ok);
+    expect(normalizeDescription("Creme de leite, Nutella, confete")).toBe("Creme de leite, Nutella, confete");
+  });
+});

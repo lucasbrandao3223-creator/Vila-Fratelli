@@ -62,8 +62,9 @@ export default async function RefundPage() {
         </li>
       </ul>
       <p>
-        Prazo para a pizzaria fazer a devolução: até <L v={s.legal.refundDays ? `${s.legal.refundDays} dia${s.legal.refundDays > 1 ? "s" : ""}` : ""} label="Prazo de reembolso" /> depois de confirmado o
-        problema.
+        {s.legal.refundDays
+          ? `Prazo para a pizzaria fazer a devolução: até ${s.legal.refundDays} dia${s.legal.refundDays > 1 ? "s" : ""} depois de confirmado o problema.`
+          : "A pizzaria faz a devolução assim que o problema for confirmado, pelo mesmo canal combinado com você."}
       </p>
 
       <h2>6. Cupons e pontos</h2>
