@@ -3,6 +3,7 @@ import { db, schema } from "@/lib/db";
 import { json } from "@/lib/api";
 import { pruneRateLimits } from "@/lib/auth/rate-limit";
 import { pruneAccessLogs } from "@/lib/services/audit";
+import { pruneSiteStats } from "@/lib/services/site-stats";
 import { advanceDueOrders } from "@/lib/services/order-automation";
 import { logger } from "@/lib/logger";
 
@@ -28,6 +29,7 @@ export async function GET(req: Request) {
   await step("orders", () => advanceDueOrders());
   await step("rateLimits", () => pruneRateLimits());
   await step("accessLogs", () => pruneAccessLogs());
+  await step("siteStats", () => pruneSiteStats());
   await step("sessions", () => db.delete(schema.sessions).where(lt(schema.sessions.expiresAt, new Date())));
   await step("resetTokens", () => db.delete(schema.passwordResetTokens).where(lt(schema.passwordResetTokens.expiresAt, new Date(Date.now() - 86_400_000))));
   logger.info("cron_daily", done);

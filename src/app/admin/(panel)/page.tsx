@@ -13,7 +13,8 @@ import { applyAdjustmentsAction } from "../actions/admin-misc";
 import { ActionForm } from "@/components/admin/action-form";
 import { Checkbox } from "@/components/ui/field";
 import { PushToggle } from "@/components/admin/push-toggle";
-import { getDashboard, PERIOD_LABELS, type Period } from "@/lib/services/dashboard";
+import { getDashboard, periodRange, PERIOD_LABELS, type Period } from "@/lib/services/dashboard";
+import { dayKey, getSiteStats } from "@/lib/services/site-stats";
 import { PAYMENT_LABELS, STATUS_LABELS } from "@/lib/services/orders";
 import { setupChecklist } from "@/lib/settings-schema";
 import { AdminHeader, Panel, StatTile, OrderStatusBadge, Empty } from "@/components/admin/ui";
@@ -22,6 +23,21 @@ import { formatMoney, cn } from "@/lib/utils";
 import { formatTime } from "@/lib/time";
 
 export const metadata = { title: "Dashboard" };
+
+const PAGE_NAMES: Record<string, string> = {
+  "/": "Página inicial",
+  "/cardapio": "Cardápio",
+  "/carrinho": "Carrinho",
+  "/checkout": "Finalizar pedido",
+  "/pedido": "Acompanhamento de pedido",
+  "/promocoes": "Promoções",
+  "/sobre": "Sobre",
+  "/contato": "Contato",
+  "/entrega": "Entrega",
+  "/avaliacoes": "Avaliações",
+  "/acompanhar": "Acompanhar pedido",
+  "/conta": "Minha conta",
+};
 
 /** Dias desde uma data (renderizado no servidor a cada visita). */
 function ageInDays(d: Date) {
@@ -34,8 +50,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const period: Period = (["hoje", "7d", "30d", "mes"] as const).find((p) => p === sp.periodo) ?? "7d";
   const s = await getSettings();
   await advanceDueOrders({ settings: s });
-  const [d, counts] = await Promise.all([
+  const [d, visits, productNames, counts] = await Promise.all([
     getDashboard(period, s.timezone),
+    getSiteStats(dayKey(periodRange(period, s.timezone).start, s.timezone)).catch(() => null),
+    db.select({ slug: schema.products.slug, name: schema.products.name }).from(schema.products),
     db.execute<{ n: number; h: number; p: number }>(sql`select (select count(*) from ${schema.neighborhoods} where active)::int as n, (select count(*) from ${schema.businessHours})::int as h, (select count(*) from ${schema.products} where active)::int as p`),
   ]);
   const c = counts.rows[0]!;
@@ -132,6 +150,50 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <StatTile label="Ticket médio" value={formatMoney(d.avgTicket)} />
         <StatTile label="Pedidos em andamento" value={String(d.pending)} hint="Agora, todos os períodos" href="/admin/pedidos?status=ativos" />
       </div>
+
+      {visits && (
+        <Panel title="Visitas ao site" description="Contadas pelo próprio site, sem cookies e sem dados pessoais. Visitas da equipe logada no painel não entram.">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div>
+              <p className="text-sm text-ink-500">Pessoas que visitaram</p>
+              <p className="font-display text-3xl text-ink-900 tabular-nums">{visits.visitors}</p>
+            </div>
+            <div>
+              <p className="text-sm text-ink-500">Páginas vistas</p>
+              <p className="font-display text-3xl text-ink-900 tabular-nums">{visits.views}</p>
+            </div>
+            <div>
+              <p className="text-sm text-ink-500">Viraram pedido</p>
+              <p className="font-display text-3xl text-ink-900 tabular-nums">{visits.visitors ? `${Math.min(100, Math.round((d.count / visits.visitors) * 100))}%` : "—"}</p>
+              <p className="text-xs text-ink-500">{d.count} pedido(s) para {visits.visitors} visitante(s)</p>
+            </div>
+          </div>
+          {(visits.topPages.length > 0 || visits.topProducts.length > 0) && (
+            <div className="mt-6 grid gap-6 border-t border-ink-200/70 pt-5 md:grid-cols-2">
+              {[
+                { title: "Páginas mais vistas", rows: visits.topPages.map((r) => ({ label: PAGE_NAMES[r.path] ?? r.path, views: r.views })) },
+                { title: "Produtos mais vistos", rows: visits.topProducts.map((r) => ({ label: productNames.find((p) => `/cardapio/${p.slug}` === r.path)?.name ?? r.path.replace("/cardapio/", ""), views: r.views })) },
+              ].map((g) => (
+                <div key={g.title}>
+                  <p className="mb-2 text-sm font-semibold text-ink-800">{g.title}</p>
+                  {g.rows.length ? (
+                    <ol className="space-y-1.5 text-sm">
+                      {g.rows.map((r) => (
+                        <li key={r.label} className="flex justify-between gap-3">
+                          <span className="truncate text-ink-700">{r.label}</span>
+                          <span className="font-semibold text-ink-900 tabular-nums">{r.views}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="text-sm text-ink-500">Ainda sem visitas.</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </Panel>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <Panel title="Faturamento por dia">{d.count ? <RevenueChart data={d.days} /> : <Empty>Sem pedidos no período.</Empty>}</Panel>

@@ -70,3 +70,19 @@ export function Switch({ label, description, name, defaultChecked, checked, onCh
     </label>
   );
 }
+
+/**
+ * Campo "pega-robô": invisível para pessoas (e para leitores de tela), mas robôs de spam
+ * costumam preencher todos os campos. Se vier preenchido, o servidor descarta o envio.
+ */
+export const HONEYPOT_FIELD = "website";
+export function Honeypot() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0">
+      <label>
+        Não preencha este campo
+        <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+      </label>
+    </div>
+  );
+}

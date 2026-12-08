@@ -70,7 +70,7 @@ export function HeaderClient({ logoUrl, userName, storeOpen, showPromos = true }
     <>
     <header className={cn("sticky top-0 z-50 border-b transition-[background,box-shadow,border-color] duration-300", scrolled || open ? "border-ink-200/60 bg-paper/95 shadow-[0_6px_24px_-16px_rgb(43_29_22/0.35)] backdrop-blur" : "border-transparent bg-cream-50")}>
       <div className="container-page flex h-[4.5rem] items-center gap-4">
-        <Link href="/" className="shrink-0" aria-label="Vila Fratelli — página inicial">
+        <Link href="/" className="shrink-0" title="Página inicial">
           <Logo logoUrl={logoUrl} />
         </Link>
         <nav className="ml-6 hidden flex-1 items-center gap-1 lg:flex" aria-label="Principal">

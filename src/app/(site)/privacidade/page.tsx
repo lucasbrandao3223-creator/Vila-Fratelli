@@ -53,6 +53,11 @@ export default async function PrivacyPage() {
         <li>Prevenir fraudes e proteger o site (limite de tentativas, registros de acesso) — <em>legítimo interesse</em> (art. 7º, IX) e cumprimento de obrigação legal.</li>
         <li>Enviar promoções e novidades — somente com o seu <em>consentimento</em> (art. 7º, I), que pode ser retirado a qualquer momento na sua conta.</li>
         <li>Guardar registros de vendas exigidos pela legislação fiscal e de defesa do consumidor — <em>cumprimento de obrigação legal</em> (art. 7º, II).</li>
+        <li>
+          Contar visitas ao site de forma anônima (quantas pessoas entraram e quais páginas foram vistas), para melhorar o cardápio e o site — <em>legítimo interesse</em> (art. 7º, IX). Essa contagem
+          não usa cookies, não guarda seu IP nem identifica você: o código diário usado para não contar a mesma pessoa duas vezes é embaralhado, trocado a cada dia e apagado em até 2 dias. Se o seu
+          navegador estiver com “Não rastrear” ligado, a visita nem é contada.
+        </li>
         <li>Medir visitas e anúncios (cookies de medição/publicidade) — somente com o seu <em>consentimento</em>. Veja a <Link href="/cookies">Política de cookies</Link>.</li>
       </ul>
 

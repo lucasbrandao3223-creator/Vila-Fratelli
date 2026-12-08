@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { FloatingActions } from "@/components/site/floating-actions";
 import { assistantEnabled } from "@/lib/services/assistant";
 import { Analytics } from "@/components/site/analytics";
+import { PageViewBeacon } from "@/components/site/page-view-beacon";
 import { getSettings } from "@/lib/services/settings";
 import { getCurrentUser } from "@/lib/auth/session";
 import { isStaff } from "@/lib/auth/permissions";
@@ -30,6 +31,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="conteudo">{children}</main>
       <SiteFooter />
       <FloatingActions whatsapp={s.contact.whatsapp} assistant={await assistantEnabled(s)} />
+      {!isStaff(user?.role) && <PageViewBeacon />}
       <Analytics ga4Id={s.analytics.ga4Id} gtmId={s.analytics.gtmId} metaPixelId={s.analytics.metaPixelId} />
     </>
   );

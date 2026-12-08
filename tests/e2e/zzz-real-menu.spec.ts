@@ -35,7 +35,7 @@ test("importa o cardápio real pelo painel e faz um pedido com ele", async ({ pa
   // porção com escolha obrigatória: o cartão leva à tela do produto
   await page.goto("/cardapio");
   await page.getByRole("tab", { name: "Porções" }).click();
-  await page.getByRole("button", { name: "Personalizar Fritas", exact: true }).click();
+  await page.getByRole("button", { name: "Escolher Fritas", exact: true }).click();
   await expect(page).toHaveURL(/\/cardapio\/fritas/);
   await page.getByText("Porção inteira", { exact: false }).click();
   await expect(page.locator("aside")).toContainText("R$ 34,90");

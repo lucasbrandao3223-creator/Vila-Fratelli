@@ -14,7 +14,7 @@ export function ProductCard({ p, priority, className, showCategory }: { p: MenuP
     <article className={cn("group relative flex flex-col overflow-hidden rounded-3xl border border-ink-200/60 bg-paper shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift", className)}>
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-cream-200" tabIndex={-1} aria-hidden>
         {p.imageUrl ? (
-          <Image src={p.imageUrl} alt="" fill sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 92vw" priority={priority} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          <Image src={p.imageUrl} alt={p.imageAlt || p.name} fill sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 92vw" priority={priority} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         ) : (
           <PizzaPlaceholder name={p.name} sweet={p.categorySlug.includes("doce")} category={p.type === "pizza" ? "pizza" : p.categorySlug} />
         )}

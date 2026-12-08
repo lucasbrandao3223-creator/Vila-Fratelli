@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /** Logotipo oficial da Vila Fratelli (fundo transparente). Proporção 414 × 56. */
-const WORDMARK = { src: "/logo-vila-fratelli.png", w: 414, h: 56 };
+const WORDMARK = { src: "/logo-vila-fratelli.webp", w: 414, h: 56 };
 
 /** Selo redondo oficial (círculo vermelho com o nome) — usado em ícones e no chat. */
 export function LogoMark({ className }: { className?: string }) {
@@ -22,7 +22,7 @@ export function Logo({ className, light = false, logoUrl, tagline = true }: { cl
     <span className={cn("inline-flex flex-col items-start leading-none", light && "rounded-2xl bg-white px-3.5 py-2.5 shadow-soft", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={WORDMARK.src} alt="Vila Fratelli Pizzaria" width={WORDMARK.w} height={WORDMARK.h} className="h-7 w-auto sm:h-8" />
-      {tagline && <span className="mt-1 pl-0.5 text-[0.6rem] font-bold tracking-[0.38em] text-rosso-600 uppercase">Pizzaria</span>}
+      {tagline && <span aria-hidden className="mt-1 pl-0.5 text-[0.6rem] font-bold tracking-[0.38em] text-rosso-600 uppercase">Pizzaria</span>}
     </span>
   );
 }

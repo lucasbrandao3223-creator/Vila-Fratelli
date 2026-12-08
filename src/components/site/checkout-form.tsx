@@ -10,7 +10,7 @@ import { useQuote } from "@/lib/cart/use-quote";
 import { TotalsList } from "./order-summary";
 import { CouponBox } from "./cart-view";
 import { Button, LinkButton } from "@/components/ui/button";
-import { Field, Input, Select, Textarea, Checkbox } from "@/components/ui/field";
+import { Field, Input, Select, Textarea, Checkbox, Honeypot, HONEYPOT_FIELD } from "@/components/ui/field";
 import { Alert, EmptyState } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { cn, formatMoney, onlyDigits, parseMoney, formatPhone } from "@/lib/utils";
@@ -131,8 +131,9 @@ export function CheckoutForm(props: Props) {
     window.setTimeout(() => document.getElementById(a.street ? "number" : "street")?.focus(), 50);
   };
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const trap = (e.currentTarget.elements.namedItem(HONEYPOT_FIELD) as HTMLInputElement | null)?.value || undefined;
     if (submitting) return;
     setFormError(null);
     const errs: Record<string, string> = {};
@@ -179,6 +180,7 @@ export function CheckoutForm(props: Props) {
           notes: notes.trim() || undefined,
           saveAddress: !!props.user && addressId === "new" && saveAddress,
           ageConfirmed: hasAlcohol ? ageOk : undefined,
+          [HONEYPOT_FIELD]: trap,
         }),
       });
       const data = await res.json().catch(() => ({ ok: false, error: "Resposta inválida do servidor." }));
@@ -202,7 +204,8 @@ export function CheckoutForm(props: Props) {
   const err = (k: string) => errors[k] || undefined;
 
   return (
-    <form onSubmit={submit} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
+    <form onSubmit={submit} noValidate className="relative mt-8 grid gap-8 lg:grid-cols-[1fr_24rem] lg:items-start">
+      <Honeypot />
       <div className="space-y-6">
         {noOrdering && (
           <Alert tone="warning" title={props.status.reason ?? "Loja fechada"}>

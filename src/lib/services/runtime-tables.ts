@@ -16,7 +16,11 @@ export function ensureRuntimeTables() {
           create table if not exists push_subscriptions (endpoint text primary key, user_id uuid not null references users(id) on delete cascade, p256dh text not null, auth text not null, user_agent text, created_at timestamptz not null default now());
           alter table push_subscriptions enable row level security;
           create table if not exists user_totp (user_id uuid primary key references users(id) on delete cascade, secret text not null, enabled boolean not null default false, recovery jsonb not null default '[]'::jsonb, created_at timestamptz not null default now());
-          alter table user_totp enable row level security;`,
+          alter table user_totp enable row level security;
+          create table if not exists site_page_views (day date not null, path text not null, views integer not null default 0, primary key (day, path));
+          alter table site_page_views enable row level security;
+          create table if not exists site_daily_visitors (day date not null, visitor text not null, primary key (day, visitor));
+          alter table site_daily_visitors enable row level security;`,
     )
     .then(() => undefined)
     .catch((e) => {

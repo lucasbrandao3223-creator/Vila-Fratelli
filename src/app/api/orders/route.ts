@@ -18,6 +18,11 @@ export async function POST(req: Request) {
   } catch {
     return apiError("Requisição inválida.");
   }
+  // campo invisível preenchido = robô de spam: responde como erro genérico, sem criar pedido
+  if (body && typeof body === "object" && (body as Record<string, unknown>).website) {
+    logger.warn("order_honeypot", { ip });
+    return apiError("Não foi possível finalizar. Tente novamente.", 400);
+  }
   const parsed = checkoutSchema.safeParse(body);
   if (!parsed.success) return apiError(firstError(parsed.error), 422, { fields: fieldErrors(parsed.error) });
 

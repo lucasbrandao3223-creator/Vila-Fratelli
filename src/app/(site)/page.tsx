@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bike, HeartHandshake, ShieldCheck, Wheat, Quote, Store } from "lucide-react";
@@ -12,10 +13,22 @@ import { realPizzaPhotos, STOCK } from "@/lib/real-photos";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading, Stars, Badge } from "@/components/ui/misc";
-import { JsonLd, restaurantJsonLd } from "@/lib/seo";
+import { JsonLd, defaultDescription, restaurantJsonLd } from "@/lib/seo";
+import { parseSettings } from "@/lib/settings-schema";
 import { WEEKDAYS_SHORT, formatDate } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings().catch(() => parseSettings({}));
+  const title = s.seo.title || `${s.store.name} — ${s.store.slogan}`;
+  const description = s.seo.description || defaultDescription(s);
+  const image = { url: "/images/og-default.jpg", width: 1200, height: 630, alt: s.store.name };
+  return {
+    openGraph: { type: "website", locale: "pt_BR", siteName: s.store.name, title, description, url: "/", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+  };
+}
 
 const PILLARS = [
   { icon: Wheat, title: "Ingredientes selecionados", text: "Escolhemos cada ingrediente pensando em sabor e frescor." },
@@ -184,7 +197,7 @@ export default async function HomePage() {
                     <Link href={`/cardapio?categoria=${c.slug}`} className="group block text-center">
                       <div className="arch relative mx-auto aspect-[3/4] overflow-hidden border-[6px] border-paper bg-cream-300 shadow-soft transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:shadow-lift">
                         {img ? (
-                          <Image src={img} alt="" fill sizes="(min-width:1024px) 220px, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                          <Image src={img} alt={c.name} fill sizes="(min-width:1024px) 220px, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                         ) : (
                           <PizzaPlaceholder name={c.name} category={c.kind === "pizza" ? "pizza" : c.slug} sweet={c.slug.includes("doce")} />
                         )}

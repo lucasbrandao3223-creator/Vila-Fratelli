@@ -3,7 +3,7 @@ import { useFormAction } from "@/lib/use-form-action";
 import Link from "next/link";
 import { loginAction, registerAction, forgotPasswordAction, resetPasswordAction } from "./actions";
 import { Button } from "@/components/ui/button";
-import { Field, Input, Checkbox } from "@/components/ui/field";
+import { Field, Input, Checkbox, Honeypot } from "@/components/ui/field";
 import { Alert } from "@/components/ui/misc";
 
 export function LoginForm({ next }: { next?: string }) {
@@ -34,7 +34,8 @@ export function RegisterForm({ next }: { next?: string }) {
   const [state, action, pending] = useFormAction(registerAction, null);
   const f = state?.fields ?? {};
   return (
-    <form onSubmit={action} className="space-y-4" noValidate>
+    <form onSubmit={action} className="relative space-y-4" noValidate>
+      <Honeypot />
       {next && <input type="hidden" name="next" value={next} />}
       <Field label="Nome completo" htmlFor="name" error={f.name} required>
         <Input id="name" name="name" autoComplete="name" required maxLength={80} aria-invalid={!!f.name} defaultValue={state?.values?.name} key={`n-${state?.values?.name ?? ""}`} />

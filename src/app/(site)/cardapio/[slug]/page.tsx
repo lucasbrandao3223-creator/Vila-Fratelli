@@ -31,7 +31,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${product.type === "pizza" ? `Pizza ${product.name}` : product.name}${city ? ` em ${city}` : ""}`,
     description: `${kind} ${product.name} da ${s?.store.name ?? "Vila Fratelli"}${city ? ` em ${city}` : ""}${product.description ? `: ${product.description}` : ""}.${price} Peça online para entrega.`.replace(/\.\./g, ".").slice(0, 160),
     alternates: { canonical: `/cardapio/${product.slug}` },
-    openGraph: { title: product.name, description: product.description, images: product.imageUrl ? [{ url: product.imageUrl }] : undefined },
+    openGraph: {
+      type: "website",
+      locale: "pt_BR",
+      siteName: s?.store.name,
+      title: `${product.name} | ${s?.store.shortName ?? "Vila Fratelli"}`,
+      description: product.description || undefined,
+      url: `/cardapio/${product.slug}`,
+      images: [{ url: product.imageUrl ?? "/images/og-default.jpg", alt: product.imageAlt ?? product.name }],
+    },
+    twitter: { card: "summary_large_image", images: [product.imageUrl ?? "/images/og-default.jpg"] },
   };
 }
 

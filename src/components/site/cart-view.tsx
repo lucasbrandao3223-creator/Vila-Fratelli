@@ -106,7 +106,7 @@ export function CartView({ neighborhoods, deliveryEnabled, pickupEnabled, upsell
               return (
                 <li key={l.id} className="flex gap-4 p-4 sm:p-5">
                   <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-cream-200 sm:size-24">
-                    {l.snapshot.imageUrl ? <Image src={l.snapshot.imageUrl} alt="" fill sizes="96px" className="object-cover" /> : <PizzaPlaceholder name="" />}
+                    {l.snapshot.imageUrl ? <Image src={l.snapshot.imageUrl} alt={l.snapshot.name} fill sizes="96px" className="object-cover" /> : <PizzaPlaceholder name="" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">

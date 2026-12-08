@@ -21,8 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     keywords: s.seo.keywords ? s.seo.keywords.split(",").map((k) => k.trim()) : defaultKeywords(s),
     applicationName: s.store.name,
-    openGraph: { type: "website", locale: "pt_BR", siteName: s.store.name, title, description, images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: s.store.name }] },
-    twitter: { card: "summary_large_image", title, description, images: ["/images/og-default.jpg"] },
+    // Sem título/descrição aqui: cada página usa o próprio <title> e descrição na prévia das redes sociais
+    // (o Next substitui o openGraph inteiro de uma página, então um título fixo aqui apareceria em todas).
+    openGraph: { type: "website", locale: "pt_BR", siteName: s.store.name, images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: s.store.name }] },
+    twitter: { card: "summary_large_image", images: ["/images/og-default.jpg"] },
     verification: s.analytics.googleSiteVerification ? { google: s.analytics.googleSiteVerification } : undefined,
     formatDetection: { telephone: false },
   };

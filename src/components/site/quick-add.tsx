@@ -11,7 +11,7 @@ export function QuickAdd({ product }: { product: { id: string; slug: string; nam
   const toast = useToast();
   if (product.type !== "simple" || product.needsChoice)
     return (
-      <Button size="sm" onClick={() => router.push(`/cardapio/${product.slug}`)} aria-label={`Personalizar ${product.name}`}>
+      <Button size="sm" onClick={() => router.push(`/cardapio/${product.slug}`)} aria-label={`Escolher ${product.name}`}>
         Escolher
       </Button>
     );

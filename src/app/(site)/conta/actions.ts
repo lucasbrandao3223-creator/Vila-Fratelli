@@ -36,6 +36,7 @@ export async function loginAction(_: FormState, fd: FormData): Promise<FormState
 }
 
 export async function registerAction(_: FormState, fd: FormData): Promise<FormState> {
+  if (fd.get("website")) return { error: "Não foi possível criar a conta. Tente novamente." }; // campo pega-robô preenchido
   const parsed = z
     .object({
       name: z.string().trim().min(3, "Informe seu nome completo.").max(80),
