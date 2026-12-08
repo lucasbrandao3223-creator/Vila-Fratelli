@@ -1,7 +1,10 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { AssistantChat } from "./assistant-chat";
+import dynamic from "next/dynamic";
 import { whatsappLink, cn } from "@/lib/utils";
+
+// O chat só é baixado quando está ligado no painel; desligado, não pesa nada na página.
+const AssistantChat = dynamic(() => import("./assistant-chat").then((m) => m.AssistantChat), { ssr: false });
 
 /**
  * Botões flutuantes (assistente com IA e WhatsApp) empilhados no canto.
