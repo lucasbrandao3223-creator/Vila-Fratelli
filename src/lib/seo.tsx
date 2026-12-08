@@ -1,4 +1,4 @@
-import type { Settings } from "./settings-schema";
+import { siteWhatsapp, type Settings } from "./settings-schema";
 import type { HoursRow } from "./hours";
 import { SITE_URL } from "./env";
 
@@ -46,7 +46,7 @@ export function restaurantJsonLd(s: Settings, hours: HoursRow[], reviews?: { cou
   const geo = s.address.mapsUrl.match(/(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/);
   if (geo) data.geo = { "@type": "GeoCoordinates", latitude: Number(geo[1]), longitude: Number(geo[2]) };
   if (s.address.mapsUrl) data.hasMap = s.address.mapsUrl;
-  if (!data.telephone && s.contact.whatsapp) data.telephone = `+55${s.contact.whatsapp.replace(/\D/g, "")}`;
+  if (!data.telephone && siteWhatsapp(s)) data.telephone = `+55${siteWhatsapp(s).replace(/\D/g, "")}`;
   if (s.address.city) data.areaServed = (extra.neighborhoods?.length ? extra.neighborhoods.map((n) => ({ "@type": "Place", name: `${n}, ${s.address.city}` })) : [{ "@type": "City", name: s.address.city }]);
   if (extra.priceRange) data.priceRange = extra.priceRange;
   data.currenciesAccepted = "BRL";

@@ -147,6 +147,18 @@ export const settingsSchema = z.object({
 
 export type Settings = z.infer<typeof settingsSchema>;
 
+/**
+ * Números cadastrados que não existem no WhatsApp: os botões de WhatsApp somem do site enquanto o
+ * número da loja for um destes. Quando a pizzaria cadastrar o número certo no painel, eles voltam sozinhos.
+ */
+const NOT_ON_WHATSAPP = new Set(["19992132183"]);
+
+/** WhatsApp que pode aparecer para o cliente ("" = esconder os botões). */
+export function siteWhatsapp(s: Settings): string {
+  const digits = s.contact.whatsapp.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+  return NOT_ON_WHATSAPP.has(digits) ? "" : s.contact.whatsapp;
+}
+
 export function parseSettings(data: unknown): Settings {
   const r = settingsSchema.safeParse(data ?? {});
   if (r.success) return r.data;

@@ -49,7 +49,10 @@ test("importa o cardápio real pelo painel e faz um pedido com ele", async ({ pa
   // dados da loja vieram junto
   await page.goto("/contato");
   await expect(page.getByText("Avenida Santana", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("(19) 99213-2183").first()).toBeVisible();
+  await expect(page.getByText("(19) 2042-3554").first()).toBeVisible();
+  // o WhatsApp importado não existe: nenhum botão de WhatsApp aparece até cadastrarem o número certo
+  await expect(page.getByText("(19) 99213-2183")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Fale conosco pelo WhatsApp" })).toHaveCount(0);
 });
 
 test("agendamento pelo ajuste recomendado + bebida alcoólica exige confirmar 18 anos", async ({ page, browser }) => {

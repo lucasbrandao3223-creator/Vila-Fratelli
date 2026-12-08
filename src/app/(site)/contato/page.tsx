@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MapPin, MessageCircle, Phone, Clock, Bike } from "lucide-react";
 import { getSettings } from "@/lib/services/settings";
 import { getActiveNeighborhoods, getHours, getStoreStatus } from "@/lib/services/store";
-import { storeAddressLine } from "@/lib/settings-schema";
+import { storeAddressLine, siteWhatsapp } from "@/lib/settings-schema";
 import { groupHours } from "@/components/site/footer";
 import { StoreStatusPill } from "@/components/site/store-status";
 import { InstagramIcon } from "@/components/ui/brand-icons";
@@ -20,7 +20,7 @@ export default async function ContactPage() {
   const [s, hours, neighborhoods, status] = await Promise.all([getSettings(), getHours(), getActiveNeighborhoods(), getStoreStatus()]);
   const address = storeAddressLine(s);
   const channels = [
-    s.contact.whatsapp && { icon: MessageCircle, title: "WhatsApp", value: formatPhone(s.contact.whatsapp), href: whatsappLink(s.contact.whatsapp, "Olá! Vim pelo site."), external: true },
+    siteWhatsapp(s) && { icon: MessageCircle, title: "WhatsApp", value: formatPhone(siteWhatsapp(s)), href: whatsappLink(siteWhatsapp(s), "Olá! Vim pelo site."), external: true },
     s.contact.phone && { icon: Phone, title: "Telefone", value: formatPhone(s.contact.phone), href: `tel:+55${s.contact.phone.replace(/\D/g, "")}` },
     s.contact.email && { icon: Mail, title: "E-mail", value: s.contact.email, href: `mailto:${s.contact.email}` },
     s.contact.instagram && { icon: InstagramIcon, title: "Instagram", value: s.contact.instagram.startsWith("http") ? "Perfil no Instagram" : `@${s.contact.instagram.replace("@", "")}`, href: s.contact.instagram.startsWith("http") ? s.contact.instagram : `https://instagram.com/${s.contact.instagram.replace("@", "")}`, external: true },

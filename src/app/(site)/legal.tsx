@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Settings } from "@/lib/settings-schema";
-import { storeAddressLine } from "@/lib/settings-schema";
+import { storeAddressLine, siteWhatsapp } from "@/lib/settings-schema";
 import { formatPhone } from "@/lib/utils";
 
 /** Data da versão atual dos textos legais. Atualize ao mudar o conteúdo das políticas. */
@@ -17,7 +17,7 @@ export function companyOf(s: Settings) {
     cnpj: s.legal.cnpj,
     email: s.legal.privacyEmail || s.contact.email,
     contactEmail: s.contact.email,
-    phone: s.contact.whatsapp || s.contact.phone ? formatPhone(s.contact.whatsapp || s.contact.phone) : "",
+    phone: siteWhatsapp(s) || s.contact.phone ? formatPhone(siteWhatsapp(s) || s.contact.phone) : "",
     address: storeAddressLine(s),
   };
 }

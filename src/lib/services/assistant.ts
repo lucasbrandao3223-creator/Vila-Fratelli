@@ -2,7 +2,7 @@ import "server-only";
 import { getCatalog } from "./catalog";
 import { getSettings, onlinePaymentAvailable } from "./settings";
 import { getActiveNeighborhoods, getHours, getStoreStatus } from "./store";
-import { storeAddressLine, type Settings } from "@/lib/settings-schema";
+import { storeAddressLine, type Settings, siteWhatsapp } from "@/lib/settings-schema";
 import { formatMoney, formatPhone } from "@/lib/utils";
 import { formatDate, WEEKDAYS, zonedParts } from "@/lib/time";
 import { isPromotionActive, optionPrice } from "@/lib/pricing/engine";
@@ -45,7 +45,7 @@ export async function buildAssistantContext() {
   const address = storeAddressLine(s);
   L.push(`Endereço: ${address || "não informado"}.`);
   const contacts = [
-    s.contact.whatsapp && `WhatsApp ${formatPhone(s.contact.whatsapp)}`,
+    siteWhatsapp(s) && `WhatsApp ${formatPhone(siteWhatsapp(s))}`,
     s.contact.phone && `telefone ${formatPhone(s.contact.phone)}`,
     s.contact.email && `e-mail ${s.contact.email}`,
     s.contact.instagram && `Instagram ${s.contact.instagram}`,

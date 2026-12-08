@@ -268,7 +268,7 @@ export function CheckoutForm(props: Props) {
             <div className="mt-5 space-y-4">
               {openArea && (
                 <p className="rounded-2xl bg-cream-100 p-3 text-sm text-ink-700">
-                  {props.openDeliveryFeeCents == null ? "A taxa de entrega é confirmada pela pizzaria pelo WhatsApp, junto com o pedido." : `Taxa de entrega: ${formatMoney(props.openDeliveryFeeCents)}.`}
+                  {props.openDeliveryFeeCents == null ? "A taxa de entrega é confirmada pela pizzaria por telefone ou WhatsApp, junto com o pedido." : `Taxa de entrega: ${formatMoney(props.openDeliveryFeeCents)}.`}
                 </p>
               )}
               {props.addresses.length > 0 && (

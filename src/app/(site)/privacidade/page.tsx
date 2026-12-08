@@ -111,7 +111,7 @@ export default async function PrivacyPage() {
       </ul>
       <p>
         Na área <Link href="/conta">Minha conta</Link> você pode baixar uma cópia dos seus dados, corrigir cadastro e excluir a conta. Para outros pedidos, fale com{" "}
-        {s.legal.privacyOfficer ? `${s.legal.privacyOfficer}, ` : ""}nosso canal de privacidade: <L v={c.email || (c.phone ? `WhatsApp ${c.phone}` : "")} label="E-mail de privacidade" />. Responderemos no prazo da lei.
+        {s.legal.privacyOfficer ? `${s.legal.privacyOfficer}, ` : ""}nosso canal de privacidade: <L v={c.email || (c.phone ? `telefone ${c.phone}` : "")} label="E-mail de privacidade" />. Responderemos no prazo da lei.
       </p>
 
       <h2>8. Crianças e adolescentes</h2>

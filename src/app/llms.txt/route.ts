@@ -3,6 +3,7 @@ import { getHours } from "@/lib/services/store";
 import { getSettings } from "@/lib/services/settings";
 import { defaultDescription } from "@/lib/seo";
 import { SITE_URL } from "@/lib/env";
+import { siteWhatsapp } from "@/lib/settings-schema";
 
 /**
  * /llms.txt — resumo do site em Markdown para assistentes de IA (ChatGPT, Claude, Gemini, Perplexity).
@@ -21,8 +22,8 @@ export async function GET() {
   const info: string[] = [];
   if (a.street) info.push(`- Endereço: ${a.street}${a.number ? `, ${a.number}` : ""}${a.neighborhood ? ` — ${a.neighborhood}` : ""}${a.city ? `, ${a.city}${a.state ? `-${a.state}` : ""}` : ""}${a.cep ? `, CEP ${a.cep}` : ""}`);
   if (a.mapsUrl) info.push(`- Mapa: ${a.mapsUrl}`);
-  if (s.contact.whatsapp) info.push(`- WhatsApp: ${s.contact.whatsapp}`);
-  if (s.contact.phone && s.contact.phone !== s.contact.whatsapp) info.push(`- Telefone: ${s.contact.phone}`);
+  if (siteWhatsapp(s)) info.push(`- WhatsApp: ${siteWhatsapp(s)}`);
+  if (s.contact.phone && s.contact.phone !== siteWhatsapp(s)) info.push(`- Telefone: ${s.contact.phone}`);
   if (s.contact.instagram) info.push(`- Instagram: ${s.contact.instagram}`);
   const modes = [s.ordering.deliveryEnabled && "delivery", s.ordering.pickupEnabled && "retirada no balcão"].filter(Boolean);
   if (modes.length) info.push(`- Atendimento: ${modes.join(" e ")}, com pedido online pelo site`);

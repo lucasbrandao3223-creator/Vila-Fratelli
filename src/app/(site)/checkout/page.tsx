@@ -8,6 +8,7 @@ import { userAddresses } from "@/lib/services/customers";
 import { getBalance } from "@/lib/services/loyalty";
 import { CheckoutForm } from "@/components/site/checkout-form";
 import { alcoholicProductIds } from "@/lib/services/catalog";
+import { siteWhatsapp } from "@/lib/settings-schema";
 
 export const metadata: Metadata = { title: "Finalizar pedido", robots: { index: false } };
 
@@ -39,7 +40,7 @@ export default async function CheckoutPage() {
         neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents, eta: n.etaMinMinutes && n.etaMaxMinutes ? `${n.etaMinMinutes}–${n.etaMaxMinutes} min` : null }))}
         deliveryEnabled={s.ordering.deliveryEnabled}
         pickupEnabled={s.ordering.pickupEnabled}
-        whatsapp={s.contact.whatsapp}
+        whatsapp={siteWhatsapp(s)}
         alcoholIds={alcoholIds}
         storeCity={s.address.city || undefined}
         storeUf={s.address.state || undefined}

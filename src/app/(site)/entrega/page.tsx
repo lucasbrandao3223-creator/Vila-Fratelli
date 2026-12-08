@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Bike, Clock, MapPin, Store } from "lucide-react";
 import { getSettings } from "@/lib/services/settings";
 import { getActiveNeighborhoods, getHours, getStoreStatus } from "@/lib/services/store";
-import { storeAddressLine } from "@/lib/settings-schema";
+import { storeAddressLine, siteWhatsapp } from "@/lib/settings-schema";
 import { groupHours } from "@/components/site/footer";
 import { StoreStatusPill } from "@/components/site/store-status";
 import { LinkButton } from "@/components/ui/button";
@@ -48,7 +48,7 @@ export default async function DeliveryAreasPage() {
       <JsonLd data={faqJsonLd(faq)} />
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-6">
-          {list.length > 0 && <DeliveryLookup neighborhoods={list.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents, eta: eta(n) }))} whatsapp={s.contact.whatsapp} pickupEnabled={s.ordering.pickupEnabled} />}
+          {list.length > 0 && <DeliveryLookup neighborhoods={list.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents, eta: eta(n) }))} whatsapp={siteWhatsapp(s)} pickupEnabled={s.ordering.pickupEnabled} />}
           <div className="space-y-3 rounded-3xl bg-cream-100 p-5 text-sm text-ink-700 sm:p-6">
             {address && (
               <p className="flex gap-2">
@@ -98,7 +98,7 @@ export default async function DeliveryAreasPage() {
           ) : (
             <p className="mt-4 rounded-2xl bg-cream-100 p-4 text-ink-700">
               Entregamos {s.address.city ? `em ${s.address.city}` : "na região"}. Na finalização do pedido você informa o endereço e o bairro,{" "}
-              {s.ordering.openDeliveryFeeCents != null ? `e a taxa de entrega é de ${s.ordering.openDeliveryFeeCents ? formatMoney(s.ordering.openDeliveryFeeCents) : "R$ 0,00 (grátis)"}.` : "e a pizzaria confirma a taxa de entrega com você pelo WhatsApp."}
+              {s.ordering.openDeliveryFeeCents != null ? `e a taxa de entrega é de ${s.ordering.openDeliveryFeeCents ? formatMoney(s.ordering.openDeliveryFeeCents) : "R$ 0,00 (grátis)"}.` : "e a pizzaria confirma a taxa de entrega com você por telefone ou WhatsApp."}
             </p>
           )}
         </section>

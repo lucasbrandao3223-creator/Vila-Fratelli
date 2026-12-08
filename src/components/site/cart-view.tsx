@@ -174,7 +174,7 @@ export function CartView({ neighborhoods, deliveryEnabled, pickupEnabled, upsell
             ) : (
               <p className="rounded-2xl bg-cream-100 p-3 text-sm text-ink-700">
                 Você informa o endereço e o bairro na finalização.{" "}
-                {openDeliveryFeeCents == null ? "A taxa de entrega é confirmada pela pizzaria pelo WhatsApp." : `Taxa de entrega: ${formatMoney(openDeliveryFeeCents)}.`}
+                {openDeliveryFeeCents == null ? "A taxa de entrega é confirmada pela pizzaria por telefone ou WhatsApp." : `Taxa de entrega: ${formatMoney(openDeliveryFeeCents)}.`}
               </p>
             ))}
           <CouponBox code={state.couponCode} status={quote?.coupon ?? null} />

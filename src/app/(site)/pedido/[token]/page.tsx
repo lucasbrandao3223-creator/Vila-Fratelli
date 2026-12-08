@@ -11,7 +11,7 @@ import { OrderTracker } from "@/components/site/order-tracker";
 import { CopyButton } from "@/components/site/copy-button";
 import { ReviewForm } from "@/components/site/review-form";
 import { GoogleReviewPrompt } from "@/components/site/google-review-prompt";
-import { googleReviewTarget } from "@/lib/settings-schema";
+import { googleReviewTarget, siteWhatsapp } from "@/lib/settings-schema";
 import { ReorderButton } from "@/components/site/reorder-button";
 import { LinkButton, buttonClass } from "@/components/ui/button";
 import { Alert, Badge, Stars } from "@/components/ui/misc";
@@ -50,8 +50,8 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           </span>
           <h1 className="mt-5 text-3xl font-semibold text-ink-900 sm:text-4xl">Pedido #{order.number} recebido!</h1>
           <p className="mt-2 max-w-md text-ink-600">Obrigado, {order.customerName.split(" ")[0]}! Você pode acompanhar cada etapa por esta página — ela se atualiza sozinha.</p>
-          {s.contact.whatsapp && (
-            <a href={whatsappLink(s.contact.whatsapp, waText)} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "lg", "mt-6 !bg-[#1f9d55] !shadow-none hover:!bg-[#188046]")}>
+          {siteWhatsapp(s) && (
+            <a href={whatsappLink(siteWhatsapp(s), waText)} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "lg", "mt-6 !bg-[#1f9d55] !shadow-none hover:!bg-[#188046]")}>
               <MessageCircle className="size-5" /> Enviar pedido pelo WhatsApp
             </a>
           )}
@@ -210,8 +210,8 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
 
           <div className="flex flex-col gap-2">
             <ReorderButton items={items.map((i) => ({ config: i.config }))} />
-            {!sp.novo && s.contact.whatsapp && (
-              <a href={whatsappLink(s.contact.whatsapp, `Olá! Tenho uma dúvida sobre o pedido #${order.number}.`)} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "md")}>
+            {!sp.novo && siteWhatsapp(s) && (
+              <a href={whatsappLink(siteWhatsapp(s), `Olá! Tenho uma dúvida sobre o pedido #${order.number}.`)} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "md")}>
                 <MessageCircle className="size-4" /> Falar com a pizzaria
               </a>
             )}

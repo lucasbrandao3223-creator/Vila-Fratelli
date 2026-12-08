@@ -3,6 +3,7 @@ import { getActiveNeighborhoods } from "@/lib/services/store";
 import { getSettings } from "@/lib/services/settings";
 import { getCatalog } from "@/lib/services/catalog";
 import { CartView } from "@/components/site/cart-view";
+import { siteWhatsapp } from "@/lib/settings-schema";
 
 export const metadata: Metadata = { title: "Carrinho", robots: { index: false } };
 
@@ -21,7 +22,7 @@ export default async function CartPage() {
       <CartView
         openDeliveryFeeCents={s.ordering.openDeliveryFeeCents}
         neighborhoods={neighborhoods.map((n) => ({ id: n.id, name: n.name, feeCents: n.feeCents, eta: n.etaMinMinutes && n.etaMaxMinutes ? `${n.etaMinMinutes}–${n.etaMaxMinutes} min` : null }))}
-        whatsapp={s.contact.whatsapp}
+        whatsapp={siteWhatsapp(s)}
         deliveryEnabled={s.ordering.deliveryEnabled}
         pickupEnabled={s.ordering.pickupEnabled}
         upsell={drinks}

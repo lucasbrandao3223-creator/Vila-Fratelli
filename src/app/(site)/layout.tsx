@@ -8,6 +8,7 @@ import { PageViewBeacon } from "@/components/site/page-view-beacon";
 import { getSettings } from "@/lib/services/settings";
 import { getCurrentUser } from "@/lib/auth/session";
 import { isStaff } from "@/lib/auth/permissions";
+import { siteWhatsapp } from "@/lib/settings-schema";
 
 // Todo o site depende de dados ao vivo (cardápio, preços, horários, sessão): sempre renderizado na hora,
 // nunca durante o build (o build não precisa nem deve acessar o banco).
@@ -30,7 +31,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <SiteHeader />
       <main id="conteudo">{children}</main>
       <SiteFooter />
-      <FloatingActions whatsapp={s.contact.whatsapp} assistant={await assistantEnabled(s)} />
+      <FloatingActions whatsapp={siteWhatsapp(s)} assistant={await assistantEnabled(s)} />
       {!isStaff(user?.role) && <PageViewBeacon />}
       <Analytics ga4Id={s.analytics.ga4Id} gtmId={s.analytics.gtmId} metaPixelId={s.analytics.metaPixelId} />
     </>
